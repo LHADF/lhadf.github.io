@@ -285,6 +285,9 @@ svg.Exsurge .translation,svg.Exsurge .translation tspan{fill:var(--glosa)!import
    al tocarla, la lista de las partes flota a su izquierda. Mide 23 px de ancho (cabe en el margen); la zona táctil, 36 × 44 px como mínimo. */
 .partes{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:15;padding-right:env(safe-area-inset-right,0px)}
 .partes[hidden]{display:none}
+.partes{transition:transform .25s ease,opacity .25s ease,visibility 0s linear 0s}
+/* se va y vuelve con la barra de arriba (Juana, 1/12/2026): sale hacia la derecha mientras la barra sube */
+.top.oculta ~ .partes{transform:translate(100%,-50%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
 .partes-b{display:flex;align-items:center;justify-content:flex-end;min-width:36px;min-height:44px;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rail{display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding:10px 4px 10px 6px;border:1px solid var(--line);border-right:0;border-radius:var(--r-1) 0 0 var(--r-1);
   background:color-mix(in srgb,var(--paper) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:.7;transition:opacity .2s ease}
@@ -305,7 +308,7 @@ svg.Exsurge .translation,svg.Exsurge .translation tspan{fill:var(--glosa)!import
 .partes-l button[aria-current]{color:var(--rubric);background:var(--rubric-soft);font-weight:600}
 @keyframes partes-entra{from{opacity:0;transform:translateY(-50%) scale(.96)}to{opacity:1;transform:translateY(-50%) scale(1)}}
 @media (prefers-contrast:more){.rail{opacity:1;border-color:var(--line2)}.rail i{background:var(--muted)}}
-@media (prefers-reduced-motion:reduce){.sheet,.capa,.entra-sig,.entra-ant{animation:none}.toast{transition:none}.top,.barra{transition:none}.partes-l{animation:none}.rail,.rail i{transition:none}}
+@media (prefers-reduced-motion:reduce){.sheet,.capa,.entra-sig,.entra-ant{animation:none}.toast{transition:none}.top,.barra{transition:none}.partes-l{animation:none}.partes,.rail,.rail i{transition:none}}
 .sheet-h{display:flex;align-items:center;gap:8px;padding:14px max(16px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line)}
 /* manija: indica que la hoja se puede deslizar hacia abajo para cerrarla; en pantallas anchas la hoja va centrada y no la lleva */
 .asa{flex:none;width:36px;height:5px;border-radius:3px;background:var(--line2);margin:7px auto 0}
