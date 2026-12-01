@@ -1049,3 +1049,25 @@ test('correcciones del 1/12/2026: preces, rúbricas, Pater noster, color, lectur
   const L = CP._.marcarLectura('Que el mismo Dios de la paz os consagre totalmente y que todo vuestro ser —espíritu, alma y cuerpo— sea custodiado sin reproche hasta la Parusía de nuestro Señor Jesucristo. Fiel es a sus promesas el que os ha convocado; y él las cumplirá.');
   assert.match(L[0].t, /cuerpo—$/); assert.equal(L[0].sg, '†');
 });
+
+// ---------- Conmemoraciones (1/12/2026; IGLH 239) ----------
+test('conmemoraciones: Cuaresma y 17 al 24 de diciembre, con los textos del santo', () => {
+  const W = ctx.window;
+  assert.equal(CP.conmemoraciones('2027-03-17', '').map(f => f.n).join('|'), 'San Patricio, obispo');
+  assert.equal(CP.conmemoraciones('2026-12-21', '').map(f => f.n).join('|'), 'San Pedro Canisio, presbítero y doctor de la Iglesia');
+  assert.equal(CP.conmemoraciones('2027-06-15', '').length, 0);
+  // no se ofrecen como celebración del día
+  assert.equal(CP.diaCal('2027-03-17', '').n, 'Miércoles de la V semana de Cuaresma');
+  // la oración del día, sin la conclusión larga (entera o abreviada); si está dentro de la frase, igual
+  const sc = CP.sinConclusion;
+  assert.equal(sc('Concédenos esto. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'), 'Concédenos esto.');
+  assert.equal(sc('Escúchanos. Por nuestro Señor Jesucristo.'), 'Escúchanos.');
+  assert.equal(sc('Danos la gloria de aquel que vive y reina contigo.'), 'Danos la gloria de aquel que vive y reina contigo.');
+  // los textos del santo (del libro): Laudes con su oración; el Oficio, con su lectura
+  const conSanto = (A, f, n) => { CP._.modo.conm = true; try { return A.armar(f, { cal: '', dia: { [f]: n } }); } finally { CP._.modo.conm = false; } };
+  const L = conSanto(W.Laudes, '2027-03-17', 'San Patricio, obispo'), i = L.secciones.findIndex(s => s.k === 'sec' && s.id === 'oracion');
+  assert.match(L.secciones[i + 1].t.es, /san Patricio/);
+  // Vísperas del 21 de diciembre: la antífona del santo, no la «Oh»
+  const V = conSanto(W.Visperas, '2026-12-21', 'San Pedro Canisio, presbítero y doctor de la Iglesia');
+  assert.match(V.secciones.find(s => s.k === 'ant' && s.id === 'ab').t.es, /doctor admirable/);
+});

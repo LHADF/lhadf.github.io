@@ -137,7 +137,8 @@ function propio(hora, fecha, region){
     }
     if(!P.salmodia) P.salmodia=(semana[dia]||L.salterio.semana_1.domingo).salmodia;
     // Antífonas «Oh» (del 17 al 23 de diciembre): se dicen todas las tardes, también en las I Vísperas del domingo
-    if(hora==='visperas'){ const O=L.tiempo[X.fechaClave(fecha)]; if(O && O.ant_magnificat && /^Oh /.test(O.ant_magnificat)) P.ant_magnificat=O.ant_magnificat; }
+    // (no al buscar la antífona del santo para la conmemoración, X.modo.conm: esa es la suya, 1/12/2026)
+    if(hora==='visperas' && !X.modo.conm){ const O=L.tiempo[X.fechaClave(fecha)]; if(O && O.ant_magnificat && /^Oh /.test(O.ant_magnificat)) P.ant_magnificat=O.ant_magnificat; }
     return {P, dia, nota, dos:dosUsado, hoy:ref, fRef, primeras, completo:!!(P[CE] && P.oracion && !P.pendiente)};
   };
   // Vísperas: si mañana tiene I Vísperas (domingo o solemnidad) y hoy no es de mayor rango, se rezan las primeras de mañana.

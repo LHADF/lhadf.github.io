@@ -308,6 +308,20 @@ function opcionesDia(fecha, sel){
   return [{tipo:'b', siglas:sig(base), f:base}, ...variantesDe(fecha)].map(o=>({...o, actual:o.f.n===act.n&&o.f.g===act.g}));
 }
 const enRango=f=>f>=CAL.desde && f<=CAL.hasta;
+// Conmemoraciones del día (Cuaresma, 17 al 24 de diciembre, Octava de Navidad; IGLH 239): las memorias que solo se
+// pueden conmemorar. Las del calendario general y de ADF, y las del calendario elegido o su país (1/12/2026)
+function conmemoraciones(fecha, sel){
+  const c=(sel&&typeof sel==='object')?sel.cal:(sel||''), mio=['CRG','ADF']; for(let x=c; x; x=CAL.padres[x]) mio.push(x);
+  return variantesDe(fecha).filter(v=>v.tipo==='c' && v.siglas.some(s=>mio.includes(s))).map(v=>v.f);
+}
+// La oración del día, sin la conclusión larga (antes de la conmemoración, IGLH 239): «Por nuestro Señor Jesucristo…»,
+// «Él, que vive y reina…». Si la conclusión está dentro de la frase («…de aquel que vive y reina contigo»), queda igual.
+function sinConclusion(t){
+  const s=String(t||''), re=/\s*(?:Por nuestro Señor Jesucristo|Por Jesucristo|Él,? que vive y reina|Que vive y reina|Tú que vives y reinas)\b/g;
+  let m, k=-1; while((m=re.exec(s))) k=m.index;
+  // la conclusión es la última frase: entera («…por los siglos de los siglos») o abreviada, como en el libro («Por nuestro Señor Jesucristo.»)
+  return k>0 && /^[^.]*\.?\s*(Amén\.?)?\s*$/i.test(s.slice(k).trim()) ? s.slice(0,k).trim() : s;
+}
 // La entrada de la base para una fecha fija del Propio del tiempo («17 de diciembre»)
 // Año del ciclo bienal (Oficio de lectura): años impares, el I; pares, el II. Cuenta el año litúrgico, que empieza en
 // Adviento: el Adviento y la Navidad de 2026 son del año 2027 (año I).
@@ -1033,6 +1047,6 @@ function himnosComun(comunes, id, nombre, sub, actual, hs){
   const l=opcionesComun(comunes, id, nombre, false, 'himno', sub).map(a=>a.t).filter(x=>typeof x==='string' && hs && hs[x]);
   return l.includes(actual) ? l.filter(x=>x!==actual) : [];
 }
-window.Completas={armar, diaCal, opcionesDia, enRango, iso, deIso, masDias, ciclo, ilustracion, franjaHoraria, calendarios:CAL.calendarios,
+window.Completas={armar, diaCal, opcionesDia, conmemoraciones, sinConclusion, enRango, iso, deIso, masDias, ciclo, ilustracion, franjaHoraria, calendarios:CAL.calendarios,
   _:{modo, marcarLectura, marcarPrece, marcarOracion, pausasOracion, partesOracion, tonoOracion, asteriscoAnt, comunConCaso, pasion, parecido, NO_GLORIA, sinGloriaResp, esGloriaLa, domPascua, COMUNES_SANTOS, comunSantos, opcionesComun, elegirComun, himnosComun, himnosLatinos, comunDelHimno, virgenMartir, dosComunes, delComunElegido, etiquetaComun,oracionElegida, textosPascua, notaHora, fuentesComun, fuenteFeria, tienePropio, deCelebracion, oracionComun, comunDe, esDoctor, comun, rubricaVale, enPascua, turno, alternativas, fechaClave, anioBienal, invocacionGabc, recInvocacion, gregPropio, enLineas, recitado, versosDe, oracionCase, pares, enVersos, DIAS, DIAS_TXT, MESES, TIEMPO_TXT, ROMANO}};   // para las otras horas (laudes.js)
 })();

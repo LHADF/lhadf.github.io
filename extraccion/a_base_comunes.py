@@ -86,11 +86,17 @@ def aleluia(x):
 SAL_BASE = {p.stem for p in (BASE / 'salmos').glob('*.yaml')}
 SAL_LIBRO = {}
 for f in sorted(AQUI.glob('**/salmos.json')):
-    for s in json.loads(f.read_text(encoding='utf-8')):
+    lista = json.loads(f.read_text(encoding='utf-8'))
+    if not isinstance(lista, list):   # latin/salmos.json (Breviarium) va por clave: no es del libro
+        continue
+    for s in lista:
         SAL_LIBRO.setdefault(s['id'], s)
 HIM_LIBRO = {}
 for f in sorted(AQUI.glob('**/himnos.json')):
-    for h in json.loads(f.read_text(encoding='utf-8')):
+    lista = json.loads(f.read_text(encoding='utf-8'))
+    if not isinstance(lista, list):
+        continue
+    for h in lista:
         HIM_LIBRO.setdefault(h['id'], h)
 HIM_BASE = {h: leer(BASE / 'himnos' / f'{h}.yaml') or {} for h in ('laudes', 'visperas', 'oficio', 'tercia', 'sexta', 'nona')}
 HIM_NUEVOS = {h: {} for h in HIM_BASE}

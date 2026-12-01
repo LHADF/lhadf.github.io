@@ -3444,3 +3444,425 @@ San Artémides Zatti, religioso:
 Santa Teresa de los Andes, religiosa:
   fuente: Misal Romano, Propio de los santos (curas.com.ar, Misal3), oración colecta; enviada por CRU (19/11/2026).
   oracion: Dios misericordioso, alegría de los santos, que encendiste el corazón juvenil de santa Teresa de Jesús de los Andes con el fuego del amor virginal a Cristo y a su Iglesia y la hiciste testigo gozoso de la caridad, aun en medio de los sufrimientos; concédenos, por su intercesión, que también nosotros proclamemos de palabra y de obra el Evangelio de la caridad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
+# Memorias que en Cuaresma y del 17 al 24 de diciembre (y en la Octava de Navidad) solo se conmemoran (1/12/2026;
+# extraccion/a_base_santoral.py, solo estas): oración, segunda lectura con su responsorio y, si el libro la trae, la antífona.
+Santas Perpetua y Felicidad, mártires:
+  nombre_libro: Santa Perpetua y Santa Felicidad, Mártires
+  comun_libro: un-martir
+  indicacion: Del Común de mártires.
+  oracion: Señor, tus santas mártires Perpetua y Felicidad, a instancias de tu amor, pudieron resistir al que las perseguía y superar el suplicio de la muerte; concédenos, por su intercesión, crecer constantemente en nuestro amor a ti. Por Jesucristo nuestro Señor.
+  oficio:
+    lectura2:
+      titulo: LLAMADOS Y ELEGIDOS PARA GLORIA DEL SEÑOR
+      texto: |-
+        Brilló por fin el día de la victoria de los mártires y marchaban de la cárcel al anfiteatro, como si fueran al cielo, con el rostro resplandeciente de alegría, y sobrecogidos no por el temor, sino por el gozo.
+
+        La primera en ser lanzada en alto fue Perpetua y cayó de espaldas. Se levantó, y como viera a Felicidad tendida en el suelo, se acercó, le dio la mano y la levantó. Ambas juntas se mantuvieron de pie y, doblegada la crueldad del pueblo, fueron llevadas a la puerta llamada Sanavivaria. Allí Perpetua fue recibida por un tal Rústico, que por entonces era catecúmeno, y que la acompañaba. Ella, como si despertara de un sueño (tan fuera de sí había estado su espíritu), comenzó a mirar alrededor suyo y, asombrando a todos, dijo:
+
+        «¿Cuándo nos arrojarán esa vaca, no sé cuál?»
+
+        Como le dijeran que ya se la habían arrojado, no quiso creerlo hasta que comprobó en su cuerpo y en su vestido las marcas de la embestida. Después, haciendo venir a su hermano, también catecúmeno, dijo:
+
+        «Permaneced firmes en la fe, amaos los unos a los otros y no os escandalicéis de nuestros padecimientos.»
+
+        Del mismo modo Saturo, junto a la otra puerta, exhortaba al soldado Prudente, diciéndole:
+
+        «En resumen, como presentía y predije, hasta ahora no he sentido ninguna de las bestias. Ahora créeme de todo corazón: cuando salga de nuevo, seré abatido por una única dentellada de leopardo.»
+
+        Cuando el espectáculo se acercaba a su fin, fue arrojado a un leopardo y de una dentellada quedó tan cubierto de sangre, que el pueblo, cuando el leopardo intentaba morderle de nuevo, como dando testimonio de aquel segundo bautismo, gritaba:
+
+        «Salvo, el que está lavado; salvo, el que está lavado.» Y ciertamente estaba salvado por haber sido lavado de esta forma.
+
+        Entonces Saturo dijo al soldado Prudente:
+
+        «Adiós, y acuérdate de la fe y de mí; que estos padecimientos no te turben, sino que te confirmen.»
+
+        Luego le pidió un anillo que llevaba al dedo y, empapándolo en su sangre, se lo entregó como si fuera su herencia, dejándoselo como prenda y recuerdo de su sangre. Después, exánime, cayó en tierra, donde se encontraban todos los demás que iban a ser degollados en el lugar acostumbrado.
+
+        Pero el pueblo exigió que fueran llevados al centro del anfiteatro para ayudar, con sus ojos homicidas, a la espada que iba a atravesar sus cuerpos. Ellos se levantaron y se colocaron allí donde el pueblo quería, y se besaron unos a otros para sellar el martirio con el rito solemne de la paz.
+
+        Todos, inmóviles y en silencio, recibieron el golpe de la espada; especialmente Saturo, que había subido el primero, pues ayudaba a Perpetua, fue el primero en entregar su espíritu.
+
+        Perpetua dio un salto al recibir el golpe de la espada entre los huesos, sin duda para que sufriera algún dolor. Y ella misma trajo la mano titubeante del gladiador inexperto hasta su misma garganta. Quizás una mujer de este temple, que era temida por el mismo espíritu inmundo, no hubiera podido ser muerta de otra forma, si ella misma no lo hubiese querido.
+
+        ¡Oh valerosos y felices mártires! ¡Oh, vosotros, que de verdad habéis sido llamados y elegidos para gloria de nuestro Señor Jesucristo!
+      autor: |-
+        De la Historia del martirio de los santos mártires cartagineses
+        (Caps. 18. 20-21: edición van Beek, Nimega 1936, pp. 42. 46-52)
+    resp2:
+      ref: Rm 8, 34-35. 37
+      vr:
+      - - R
+        - Cristo Jesús está a la diestra de Dios intercediendo por nosotros. * ¿Quién podrá apartarnos del amor de Cristo? ¿La aflicción, la angustia, el hambre, la desnudez, el peligro, la persecución, la espada?
+      - - V
+        - En todo esto vencemos fácilmente por aquel que nos ha amado.
+      - - R
+        - ¿Quién podrá apartarnos del amor de Cristo? ¿La aflicción, la angustia, el hambre, la desnudez, el peligro, la persecución, la espada?
+Santa Francisca Romana, religiosa:
+  nombre_libro: Santa Francisca Romana, Religiosa
+  comun_libro: santas-mujeres
+  indicacion: 'Del Común de santas mujeres: para los santos religiosos.'
+  oracion: Oh Dios, que nos diste en santa Francisca Romana un modelo singular de vida matrimonial y monástica; concédenos vivir en tu servicio con tal perseverancia, que podamos descubrirte y seguirte en todas las circunstancias de nuestra vida. Por Jesucristo nuestro Señor.
+  oficio:
+    lectura2:
+      titulo: LA PACIENCIA Y CARIDAD DE SANTA FRANCISCA
+      texto: |-
+        Dios probó la paciencia de Francisca no sólo en su fortuna, sino también en su mismo cuerpo, haciéndola experimentar largas y graves enfermedades, como se ha dicho antes y se dirá luego. Sin embargo, no se pudo observar en ella ningún acto de impaciencia, ni mostró el menor signo de desagrado por la torpeza con que a veces la atendían.
+
+        Francisca manifestó su entereza en la muerte prematura de sus hijos, a los que amaba tiernamente; siempre aceptó con serenidad la voluntad de Dios, dando gracias por todo lo que le acontecía. Con la misma paciencia soportaba a los que la criticaban, calumniaban y hablaban mal de su forma de vivir. Nunca se adivinó en ella ni el más leve indicio de aversión respecto de aquellas personas que hablaban mal de ella y de sus asuntos; al contrario, devolviendo bien por mal, rogaba a Dios continuamente por dichas personas.
+
+        Y ya que Dios no la había elegido para que se preocupara exclusivamente de su santificación, sino para que emplease los dones que él le había concedido para la salud espiritual y corporal del prójimo, la había dotado de tal bondad que, a quien le acontecía ponerse en contacto con ella, se sentía inmediatamente cautivado por su amor y su estima, y se hacía dócil a todas sus indicaciones. Es que, por el poder de Dios, sus palabras poseían tal eficacia que con una breve exhortación consolaba a los afligidos y desconsolados; tranquilizaba a los desasosegados, calmaba a los iracundos, reconciliaba a los enemigos, extinguía odios y rencores inveterados, en una palabra, moderaba las pasiones de los hombres y las orientaba hacia su recto fin.
+
+        Por esto todo el mundo recurría a Francisca como a un asilo seguro, y todos encontraban consuelo, aunque reprendía severamente a los pecadores y censuraba sin timidez a los que habían ofendido o eran ingratos a Dios.
+
+        Francisca, entre las diversas enfermedades mortales y pestes que abundaban en Roma, despreciando todo peligro de contagio, ejercitaba su misericordia con todos los desgraciados y todos los que necesitaban ayuda de los demás. Fácilmente los encontraba; en primer lugar les incitaba a la expiación uniendo sus padecimientos a los de Cristo, después les atendía con todo cuidado, exhortándoles amorosamente a que aceptasen gustosos todas las incomodidades como venidas de la mano de Dios, y a que las soportasen por el amor de aquel que había sufrido tanto por ellos.
+
+        Francisca no se contentaba con atender a los enfermos que podía recoger en su casa, sino que los buscaba en sus chozas y hospitales públicos. Allí calmaba su sed, arreglaba sus camas y curaba sus úlceras con tanto mayor cuidado cuanto más fétidas o repugnantes eran.
+
+        Acostumbraba también a ir al hospital de Camposanto y allí distribuía entre los más necesitados alimentos y delicados manjares. Cuando volvía a casa, llevaba consigo los harapos y los paños sucios y los lavaba cuidadosamente y planchaba con esmero, colocándolos entre aromas, como si fueran a servir para su mismo Señor.
+
+        Durante treinta años desempeñó Francisca este servicio a los enfermos, es decir, mientras vivió en casa de su marido, y también durante este tiempo realizaba frecuentes visitas a los hospitales de Santa María, de Santa Cecilia en el Trastevere, del Espíritu Santo y de Camposanto. Y, como durante este tiempo en el que abundaban las enfermedades contagiosas, era muy difícil encontrar no sólo médicos que curasen los cuerpos, sino también sacerdotes que se preocupasen de lo necesario para el alma, ella misma los buscaba y los llevaba a los enfermos que ya estaban preparados para recibir la penitencia y la eucaristía. Para poder actuar con más libertad, ella misma retribuía de su propio peculio a aquellos sacerdotes que atendían en los hospitales a los enfermos que ella les indicaba.
+      autor: |-
+        De la Vida de santa Francisca Romana, escrita por María Magdalena Anguillaria, superiora de las Oblatas de Tor de' Specchi
+        (Caps. 6-7: Acta Sanctorum Martii 2, *188—*189)
+    resp2:
+      ref: Rt 3, 10. 11; Jdt 13, 25
+      vr:
+      - - R
+        - Bendita seas del Señor; * todo el pueblo sabe que eres una mujer virtuosa.
+      - - V
+        - El Señor ha glorificado tanto tu nombre, que tu alabanza no se apartará de la boca de los hombres.
+      - - R
+        - Todo el pueblo sabe que eres una mujer virtuosa.
+San Juan de Dios, religioso:
+  nombre_libro: San Juan de Dios, Religioso
+  comun_libro: santos-varones
+  indicacion: 'Del Común de santos varones: para los santos religiosos, o para los santos que se distinguieron en la práctica de la caridad.'
+  oracion: Señor, tú que infundiste en san Juan de Dios espíritu de misericordia, haz que nosotros, practicando las obras de caridad, merezcamos encontrarnos un día entre los elegidos de tu reino. Por Jesucristo nuestro Señor.
+  oficio:
+    lectura2:
+      titulo: 18-19. 48-50) JESUCRISTO ES FIEL, LO PROVEE TODO
+      texto: |-
+        Si mirásemos cuán grande es la misericordia de Dios, nunca dejaríamos de hacer bien mientras pudiésemos: pues que, dando nosotros, por su amor, a los pobres lo que él mismo nos da, nos promete ciento por uno en la bienaventuranza. ¡Oh bienaventurado logro y ganancia! ¿Quién no da lo que tiene a este bendito mercader, pues hace con nosotros tan buena mercancía y nos ruega, los brazos abiertos, que nos convirtamos y lloremos nuestros pecados y hagamos caridad primero a nuestras ánimas y después a los prójimos? Porque, así como el agua mata al fuego, así la caridad al pecado.
+
+        Son tantos los pobres que aquí se llegan, que yo mismo muchas veces estoy espantado cómo se pueden sustentar, mas Jesucristo lo provee todo y les da de comer. Como la ciudad es grande y muy fría, especialmente ahora en invierno, son muchos los pobres que se llegan a esta casa de Dios. Entre todos, enfermos y sanos, gente de servicio y peregrinos, hay más de ciento diez. Como esta casa es general, reciben en ella generalmente de todas enfermedades y suerte de gentes, así que aquí hay tullidos, mancos, leprosos, mudos, locos, paralíticos, tiñosos, y otros muy viejos y muy niños, y, sin estos, otros muchos peregrinos y viandantes, que aquí se allegan, y les dan fuego y agua, sal y vasijas para guisar de comer. Para todo esto no hay renta, mas Jesucristo lo provee todo.
+
+        De esta manera, estoy aquí empeñado y cautivo por solo Jesucristo. Viéndome tan empeñado, muchas veces no salgo de casa por las deudas que debo, y viendo padecer tantos pobres, mis hermanos y prójimos, y con tantas necesidades, así al cuerpo como al ánima, como no los puedo socorrer, estoy muy triste, mas empero confío en Jesucristo; que él me desempeñará, pues él sabe mi corazón. Y, así, digo que maldito el hombre que fía de los hombres, sino de solo Jesucristo; de los hombres has de ser desamparado, que quieras o no; mas Jesucristo es fiel y durable, y pues que Jesucristo lo provee todo, a él sean dadas las gracias por siempre jamás. Amén.
+      autor: |-
+        De las cartas de san Juan de Dios, religioso
+        (Archivo general de la Orden Hospitalaria, Cuaderno: De las cartas..., ff. 23v-24r, 27rv: O. Marcos, Cartas y escritos de nuestro glorioso padre san Juan de Dios, Madrid 1935, pp.
+    resp2:
+      ref: Is 58, 7-8
+      vr:
+      - - R
+        - Parte tu pan con el que tiene hambre, da hospedaje a los pobres que no tienen techo; * entonces brillará tu luz como la aurora, y tu justicia te abrirá camino.
+      - - V
+        - Cuando veas a alguien desnudo, cúbrelo, y no desprecies a tu semejante.
+      - - R
+        - Entonces brillará tu luz como la aurora, y tu justicia te abrirá camino.
+San Patricio, obispo:
+  nombre_libro: San Patricio, Obispo
+  comun_libro: pastores
+  indicacion: 'En los lugares donde se celebra como fiesta o solemnidad: Del Común de pastores.'
+  oracion: Oh Dios, que elegiste a tu obispo san Patricio para que anunciara tu gloria a los pueblos de Irlanda, concede, por su intercesión y sus méritos, a cuantos se glorían de llamarse cristianos, la gracia de proclamar siempre tus maravillas delante de los hombres. Por nuestro Señor Jesucristo.
+  oficio:
+    lectura2:
+      titulo: MUCHOS PUEBLOS RENACIERON A DIOS POR MÍ
+      texto: |-
+        Sin cesar doy gracias a Dios que me mantuvo fiel en el día de la prueba. Gracias a él puedo hoy ofrecer con toda confianza a Cristo, quien me liberó de todas mis tribulaciones, el sacrificio de mi propia alma como víctima viva, y puedo decir: ¿Quién soy yo, y cuál es la excelencia de mi vocación, Señor, que me has revestido de tanta gracia divina? Tú me has concedido exultar de gozo entre los gentiles y proclamar por todas partes tu nombre, lo mismo en la prosperidad que en la adversidad. Tú me has hecho comprender que cuanto me sucede, lo mismo bueno que malo, he de recibirlo con idéntica disposición, dando gracias a Dios que me otorgó esta fe inconmovible y que constantemente me escucha. Tú has concedido a este ignorante el poder realizar en estos tiempos esta obra tan piadosa y maravillosa, imitando a aquellos de los que el Señor predijo que anunciarían su Evangelio para que llegue a oídos de todos los pueblos. ¿De dónde me vino después este don tan grande y tan saludable: conocer y amar a Dios, perder a mi patria y a mis padres y llegar a esta gente de Irlanda, para predicarles el Evangelio, sufrir ultrajes de parte de los incrédulos, ser despreciado como extranjero, sufrir innumerables persecuciones hasta ser encarcelado y verme privado de mi condición de hombre libre, por el bien de los demás?
+
+        Si Dios me juzga digno de ello, estoy dispuesto a dar mi vida gustoso y sin vacilar por su nombre, gastándola hasta la muerte. Mucho es lo que debo a Dios, que me concedió gracia tan grande de que muchos pueblos renacieron a Dios por mí. Y después les dio crecimiento y perfección. Y también porque pude ordenar en todos aquellos lugares a los ministros para el servicio del pueblo recién convertido; pueblo que Dios había llamado desde los confines de la tierra, como lo había prometido por los profetas: A ti vendrán los paganos, de los extremos del orbe, diciendo: «Qué engañoso es el legado de nuestros padres, qué vaciedad sin provecho.» Y también: Te hago luz de las naciones, para que mi salvación alcance hasta el confín de la tierra.
+
+        Allí quiero esperar el cumplimiento de su promesa infalible, como afirma en el Evangelio: Vendrán de Oriente y Occidente y se sentarán con Abrahán, Isaac y Jacob. Como lo afirma nuestra fe, los creyentes vendrán de todas partes del mundo.
+      autor: |-
+        De la Confesión de san Patricio, obispo
+        (Caps. 14-16: PL 53, 808-809)
+    resp2:
+      ref: Rm 15, 15-16; 1, 9
+      vr:
+      - - R
+        - Me ha sido otorgada por Dios la gracia de ser ministro de Cristo Jesús para los gentiles, ejerciendo la sagrada tarea de anunciar la Buena Nueva de Dios, * a fin de que el ofrecimiento que se hace de los gentiles a Dios sea aceptado y santificado en el Espíritu Santo.
+      - - V
+        - Sirvo a Dios con toda mi alma, anunciando el mensaje evangélico de su Hijo.
+      - - R
+        - A fin de que el ofrecimiento que se hace de los gentiles a Dios sea aceptado y santificado en el Espíritu Santo.
+San Cirilo de Jerusalén, obispo y doctor de la Iglesia:
+  nombre_libro: San Cirilo de Jerusalén, Obispo y Doctor de la Iglesia
+  comun_libro: pastores
+  indicacion: 'En los lugares donde se celebra como fiesta o solemnidad: Del Común de pastores o del Común de doctores de la Iglesia.'
+  oracion: Señor, Dios nuestro, que has permitido a tu Iglesia penetrar con mayor profundidad en los sacramentos de salvación, por la predicación de san Cirilo, obispo de Jerusalén, concédenos, por su intercesión, llegar a conocer de tal modo a tu Hijo que podamos participar con mayor abundancia de su vida divina. Por nuestro Señor Jesucristo.
+  oficio:
+    lectura2:
+      titulo: PREPARAD LIMPIOS LOS VASOS PARA RECIBIR AL ESPÍRITU SANTO
+      texto: |-
+        Alégrese el cielo, goce la tierra, por estos que van a ser rociados con el hisopo y purificados con el hisopo espiritual, por el poder de aquel que en su pasión bebió desde la cruz por medio de la caña de hisopo. Alégrense las virtudes de los cielos; y prepárense las almas que van a desposarse con el Esposo. Una voz grita en el desierto: «Preparad el camino del Señor.»
+
+        Comportaos, pues, rectamente, oh hijos de la justicia, recordando la exhortación de Juan: Allanad sus senderos: Retirad todos los estorbos e impedimentos para llegar directamente a la vida eterna. Por la fe sincera, preparad limpios los vasos de vuestra alma para recibir al Espíritu Santo. Comenzad por lavar vuestros vestidos con la penitencia, a fin de que os encuentren limpios, ya que habéis sido llamados al tálamo del Esposo.
+
+        El Esposo llama a todos sin distinción, pues su gracia es liberal y abundante; sus pregoneros reúnen a todos a grandes voces, pero luego él segrega a aquellos que no son dignos de entrar a las bodas, figura del bautismo.
+
+        Que ninguno de los inscritos tenga que oír aquella voz: Amigo, ¿cómo has entrado aquí sin vestirte de fiesta?
+
+        Ojalá que todos escuchéis aquellas palabras: Muy bien. Eres un empleado fiel y cumplidor; como has sido fiel en lo poco, te daré un cargo importante; pasa al banquete de tu Señor.
+
+        Hasta ahora os habéis quedado fuera de la puerta, pero deseo que todos podáis decir: El rey me introdujo en su cámara. Me alegro con mi Dios: porque me ha vestido un traje de gala y me ha envuelto en un manto de triunfo, como novio que se pone la corona, o novia que se adorna con sus joyas.
+
+        Que vuestra alma se encuentre sin mancha ni arruga, ni nada por el estilo; no digo antes de recibir la infusión de la gracia (¿para qué, entonces, habríais sido llamados a la remisión de los pecados?), pero sí que, cuando la gracia se os infunda, vuestra conciencia, estando libre de toda falta, concurra al efecto de la gracia.
+
+        El bautismo es algo sumamente valioso y debéis acercaros a él con la mejor preparación. Que cada uno se coloque ante la presencia de Dios, rodeado de todas las miradas de los ejércitos celestiales. El Espíritu Santo sellará vuestras almas, pues habéis sido elegidos para militar al servicio del gran rey.
+
+        Preparaos, pues, y disponeos para ello, no tanto con la blancura inmaculada de vuestra túnica, cuanto con un espíritu verdaderamente fervoroso.
+      autor: |-
+        De las catequesis de san Cirilo de Jerusalén, obispo
+        (Catequesis 3 1-3: PG 33, 426-430)
+    resp2:
+      ref: Ml 2, 6; Sal 88, 22
+      vr:
+      - - R
+        - «Una doctrina auténtica llevaba en su boca, y en sus labios no se hallaba maldad; * en paz y rectitud andaba conmigo», dice el Señor.
+      - - V
+        - Mi mano estuvo siempre con él y mi brazo lo hizo valeroso.
+      - - R
+        - En paz y rectitud andaba conmigo», dice el Señor.
+San Isidoro de Sevilla, obispo y doctor de la Iglesia:
+  nombre_libro: San Isidoro de Sevilla, Obispo y Doctor de la Iglesia
+  comun_libro: pastores
+  indicacion: Del Común de pastores o de doctores de la Iglesia.
+  oracion: Señor, Dios todopoderoso, tú elegiste a san Isidoro, obispo y doctor de la Iglesia, para que fuese testimonio y fuente del humano saber; concédenos, por su intercesión, una búsqueda atenta y una aceptación generosa de tu eterna verdad. Por nuestro Señor Jesucristo.
+  oficio:
+    lectura2:
+      titulo: EL OBISPO DEBE TENER SU PUERTA ABIERTA A TODO EL QUE LLEGUE
+      texto: |-
+        Es preciso que el obispo sobresalga en el conocimiento de las sagradas Escrituras, porque, si solamente puede presentar una vida santa, para sí exclusivamente aprovecha; pero, si es eminente en ciencia y pedagogía, podrá enseñar a los demás y refutar a los contestatarios, quienes, si no se les va a la mano y se les desenmascara, fácilmente seducen a los incautos.
+
+        El lenguaje del obispo debe ser limpio, sencillo, abierto, lleno de gravedad y corrección, dulce y suave. Su principal deber es estudiar la santa Biblia, repasar los cánones, seguir el ejemplo de los santos, moderarse en el sueño, comer poco y orar mucho, mantener la paz con los hermanos, a nadie tener en menos, no condenar a ninguno si no estuviere convicto, no excomulgar sino a los incorregibles.
+
+        Sobresalga tanto en la humildad como en la autoridad, para que, ni por apocamiento queden por corregir los desmanes, ni por exceso de autoridad atemorice a los súbditos. Esfuércese en abundar en la caridad, sin la cual toda virtud es nada. Ocúpese con particular diligencia del cuidado de los pobres, alimente a los hambrientos, vista al desnudo, acoja al peregrino, redima al cautivo, sea amparo de viudas y huérfanos.
+
+        Debe dar tales pruebas de hospitalidad que a todo el mundo abra sus puertas con caridad y benignidad. Si todo fiel cristiano debe procurar que Cristo le diga: Fui forastero y me hospedasteis, cuánto más el obispo, cuya residencia es la casa de todos. Un seglar cumple con el deber de hospitalidad abriendo su casa a algún que otro peregrino. El obispo, si no tiene su puerta abierta a todo el que llegue, es un hombre sin corazón.
+      autor: |-
+        Del tratado de san Isidoro, obispo, sobre los oficios eclesiásticos
+        (Cap. 5,1. 2: PL 83, 785)
+    resp2:
+      ref: Mt 13, 52; Pr 14, 33
+      vr:
+      - - R
+        - Un letrado que entiende del reino de los cielos * es como un padre de familia que va sacando del arca lo nuevo y lo antiguo.
+      - - V
+        - En corazón sensato habita la sabiduría, aun en medio de necios se da a conocer.
+      - - R
+        - Es como un padre de familia que va sacando del arca lo nuevo y lo antiguo.
+    opciones:
+      lectura2:
+      - titulo: SUPERABA A TODO EL MUNDO EN SABIDURÍA Y, MÁS AÚN, EN OBRAS DE CARIDAD
+        texto: |-
+          Isidoro, hermano y sucesor de Leandro en la sede hispalense, fue el egregio varón, refugio del saber de las generaciones antiguas y pedagogo de las nuevas. El número y profundidad de sus escritos dan fe del caudal de sus conocimientos, que edifican a toda la Iglesia.
+
+          No parece sino que Dios lo suscitó en estos calamitosos tiempos nuestros como canal de la antigua sabiduría, para que España no se hundiera en la barbarie. Exactamente definen su obra los divulgados elogios.
+
+          Peregrinos en nuestro propio suelo, sus libros nos condujeron a la patria: Ellos nos señalan el origen y el destino. Redactó los fastos nacionales. Su pluma describe las diócesis, las regiones, las comarcas.
+
+          Investigó los nombres, géneros, causas y fines de todo lo divino y lo humano. Cual fuera el torrente de su elocuencia y su dominio de la sagrada Escritura lo demuestran las actas de los concilios por él presididos. Superaba a todo el mundo en sabiduría y, más aún, en obras de caridad.
+        autor: |-
+          Del prólogo de san Braulio de Zaragoza, obispo, a las obras de san Isidoro
+          (PL 81,15-17)
+    pascua:
+      resp2:
+        ref: Mt 13, 52; Pr 14, 33
+        vr:
+        - - R
+          - Un letrado que entiende del reino de los cielos * es como un padre de familia que va sacando del arca lo nuevo y lo antiguo.
+        - - V
+          - En corazón sensato habita la sabiduría, aun en medio de necios se da a conocer. Aleluia.
+        - - R
+          - Es como un padre de familia que va sacando del arca lo nuevo y lo antiguo.
+  laudes:
+    ant_benedictus: Los sabios brillarán con esplendor de cielo, y los que enseñan la justicia a las multitudes serán corno estrellas por toda la eternidad.
+  visperas:
+    ant_magnificat: Oh doctor admirable, luz de la Iglesia santa, san Isidoro, fiel cumplidor de la ley, ruega por nosotros al Hijo de Dios.
+San Vicente Ferrer, presbítero:
+  nombre_libro: San Vicente Ferrer, Presbítero
+  comun_libro: pastores
+  indicacion: Del Común de pastores.
+  oracion: Dios todopoderoso, tú que elegiste a san Vicente Ferrer ministro de la predicación evangélica, concédenos la gracia de ver glorioso en el cielo a nuestro Señor Jesucristo, cuya venida a este mundo, como juez, anunció san Vicente en su predicación. Por nuestro Señor Jesucristo.
+  oficio:
+    lectura2:
+      titulo: DEL MODO DE PREDICAR
+      texto: |-
+        En la predicación y exhortación debes usar un lenguaje sencillo y un estilo familiar, bajando a los detalles concretos. Utiliza ejemplos, todos los que puedas, para que cualquier pecador se vea retratado en la exposición que haces de su pecado; pero de tal manera que no des la impresión de soberbia o indignación, sino que lo haces llevado de la caridad y espíritu paternal, como un padre que se compadece de sus hijos cuando los ve en pecado o gravemente enfermos o que han caído en un hoyo, esforzándose por sacarlos del peligro y acariciándoles como una madre. Hazlo alegrándote del bien que obtendrán los pecadores y del cielo que les espera si se convierten.
+
+        Este modo de hablar suele ser de gran utilidad para el auditorio. Hablar en abstracto de las virtudes y los vicios no produce impacto en los oyentes.
+
+        En el confesionario debes mostrar igualmente sentimientos de caridad, lo mismo si tienes que animar a los pusilánimes que si tienes que amenazar a los contumaces; el pecador ha de sentir siempre que tus palabras proceden exclusivamente de tu caridad. Las palabras caritativas han de preceder siempre a las recomendaciones punzantes.
+
+        Si quieres ser útil a las almas de tus prójimos, recurre primero a Dios de todo corazón y pídele con sencillez que te conceda esa caridad, suma de todas las virtudes y la mejor garantía de éxito en tus actividades.
+      autor: |-
+        Del tratado de san Vicente Ferrer, presbítero, sobre la vida espiritual
+        (Cap. 13: edición Garganta-Forcada, pp. 513-514)
+    resp2:
+      ref: 2 Tm 4, 2; Hch 26, 20
+      vr:
+      - - R
+        - Proclama la palabra, insiste con oportunidad o sin ella, persuade, reprende, exhorta, * armado de toda paciencia y doctrina.
+      - - V
+        - He predicado a los pueblos que se arrepientan y se conviertan a Dios.
+      - - R
+        - Armado de toda paciencia y doctrina.
+    pascua:
+      resp2:
+        ref: 2 Tm 4, 2; Hch 26, 20
+        vr:
+        - - R
+          - Proclama la palabra, insiste con oportunidad o sin ella, persuade, reprende, exhorta, * armado de toda paciencia y doctrina.
+        - - V
+          - He predicado a los pueblos que se arrepientan y se conviertan a Dios. Aleluia.
+        - - R
+          - Armado de toda paciencia y doctrina.
+  laudes:
+    ant_benedictus: No sois vosotros los que habláis, sino el Espíritu de vuestro Padre quien habla por vosotros.
+  visperas:
+    ant_magnificat: Me he hecho todo para todos, para salvarlos a todos.
+San Pedro Canisio, presbítero y doctor de la Iglesia:
+  nombre_libro: San Pedro Canisio, Presbítero y Doctor de la Iglesia
+  comun_libro: doctores
+  indicacion: Del Común de doctores de la Iglesia.
+  oracion: Señor, Dios nuestro, que fortaleciste a san Pedro Canisio con la virtud y la ciencia para salvaguardar la unidad de la fe, concede a la comunidad de creyentes perseverar en la confesión de tu nombre, y a todos los que buscan la verdad, el gozo de encontrarte. Por nuestro Señor Jesucristo.
+  oficio:
+    lectura2:
+      titulo: 53-55) UNA PLEGARIA DE SAN PEDRO CANISIO
+      texto: |-
+        San Pedro Canisio, llamado con razón el segundo apóstol de Alemania, antes de marchar para este país, y recibida la bendición del Papa, tuvo una profunda experiencia espiritual, que describe él mismo con estas palabras:
+
+        «Tuviste a bien, Pontífice eterno, que yo encomendase solícitamente el efecto y la confirmación de aquella bendición apostólica a tus Apóstoles del Vaticano, que tantas maravillas operan bajo tu dirección. Allí sentí un gran consuelo y la presencia de tu gracia, que me venía por medio de tales intercesores. Pues me bendecían y confirmaban mi misión a Alemania, y me pareció que me prometían su favor como a apóstol de Alemania. Ya sabes, Señor, cómo y cuántas veces pusiste aquel día Alemania en mis manos, esa Alemania que había de ser mi preocupación constante y por la cual deseaba vivir y morir.
+
+        Tú, Señor, me ordenaste, finalmente, beber del caudal que manaba de tu santísimo corazón, invitándome a sacar las aguas de mi salvación de tu fuente, Salvador mío. Lo que yo más deseaba es que de ahí derivaran torrentes de fe, esperanza y caridad, en mi persona. Tenía sed de pobreza, castidad y obediencia, y te pedía que me purificaras y vistieras por completo. Por eso, tras haberme atrevido a acercarme a tu dulcísimo corazón, calmando en él mi sed, me prometías un vestido de tres piezas con que cubrir mi alma desnuda y realizar con éxito mi misión: las piezas eran la paz, el amor y la perseverancia. Revestido con este ornamento saludable, confiaba en que nada habría de faltarme, y que todo acontecería para tu gloria.»
+      autor: |-
+        De los escritos de san Pedro Canisio, presbítero
+        (Edición O. Braunsberger, Petri Canisii Epistulae et Acta, I, Friburgo de Brisgovia 1896, pp.
+    resp2:
+      ref: Mt 13, 52; Pr 14, 33
+      vr:
+      - - R
+        - Un letrado que entiende del reino de los cielos * es como un padre de familia que va sacando del arca lo nuevo y lo antiguo.
+      - - V
+        - En corazón sensato habita la sabiduría, aun en medio de necios se da a conocer.
+      - - R
+        - Es como un padre de familia que va sacando del arca lo nuevo y lo antiguo.
+  laudes:
+    ant_benedictus: Los sabios brillarán con esplendor de cielo, y los que enseñan la justicia a las multitudes serán como estrellas por toda la eternidad.
+  visperas:
+    ant_magnificat: Oh doctor admirable, luz de la Iglesia santa, bienaventurado Pedro, fiel cumplidor de la ley, ruega por nosotros al Hijo de Dios.
+San Juan de Kety, presbítero:
+  nombre_libro: San Juan de Kety, Presbítero
+  comun_libro: pastores
+  indicacion: Del Común de pastores.
+  oracion: Dios todopoderoso, concédenos crecer en santidad a ejemplo de san Juan de Kety, tu presbítero, para que, ejerciendo el amor y la misericordia con el prójimo, obtengamos nosotros tu perdón. Por nuestro Señor Jesucristo.
+  oficio:
+    lectura2:
+      titulo: DIOS ERA EL MISMO EN SU CORAZÓN Y EN SUS LABIOS
+      texto: |-
+        Nadie duda que san Juan de Kety debe ser contado entre aquellos excelentes varones que fueron eximios por su santidad y doctrina, porque practicaban lo que enseñaban, y por la defensa de la fe ortodoxa, impugnada por los herejes. Mientras en las regiones vecinas pululaban las herejías y los cismas, el bienaventurado Juan enseñaba en la universidad de Cracovia la doctrina tomada de su más pura fuente, y confirmaba la más auténtica doctrina moral, que con mucho empeño explicaba al pueblo en sus sermones, con la humildad, castidad, misericordia, penitencia y todas las otras virtudes propias de un santo sacerdote y de un celoso ministro.
+
+        Así, pues, constituye no sólo una honra y gloria para los profesores de aquella universidad, sino que dejó un ejemplo maravilloso, que producirá abundantes frutos, para todos aquellos que se dedican a este ministerio, es decir, para que no cesen en su empeño de conseguir ser unos doctores perfectos, y para que se esfuercen en enseñar, con las palabras y con las obras, la ciencia de Dios, junto con las restantes disciplinas, para alabanza y gloria de Dios.
+
+        A la piedad con que se ocupaba de las cosas de Dios, se añadía su humildad, y, aunque aventajaba a todos en ciencia, se anonadaba a sí mismo y no se anteponía a nadie; más aún, deseaba ser despreciado y pospuesto por todos; y llegaba tan lejos que trataba con la misma equidad a los que lo despreciaban y denigraban.
+
+        A su humildad acompañaba una extraordinaria sencillez, propia de un niño, y por esto en sus hechos y dichos no había ni ambigüedad ni fingimiento; lo que tenía en el corazón lo proclamaba con sus labios. Si sospechaba que casualmente, al decir la verdad, había ofendido a alguien, antes de acercarse a celebrar, pedía perdón no tanto por su error como por el ajeno. Durante el día, una vez cumplido su deber de enseñar, se dirigía directamente a la iglesia, donde, por largo tiempo, se dedicaba a la oración y a la contemplación ante Cristo, escondido en la Eucaristía. Dios era el mismo en su corazón y en sus labios.
+      autor: |-
+        De las cartas del papa Clemente trece
+        (2 de febrero de 1767: Bullarii romani continuatio IV parte II, Prato 1843, pp.1314-1316)
+    resp2:
+      ref: Is 58, 7-8
+      vr:
+      - - R
+        - Parte tu pan con el que tiene hambre, da hospedaje a los pobres que no tienen techo; * entonces brillará tu luz como la aurora, y tu justicia te abrirá camino.
+      - - V
+        - Cuando veas a alguien desnudo, cúbrelo, y no desprecies a tu semejante.
+      - - R
+        - Entonces brillará tu luz como la aurora, y tu justicia te abrirá camino.
+  laudes:
+    ant_benedictus: La señal por la que conocerán que sois discípulos míos será que os améis unos a otros.
+  visperas:
+    ant_magnificat: Os aseguro que lo que hicisteis con uno de estos mis humildes hermanos, conmigo lo hicisteis. Venid, benditos de mi Padre, heredad el reino preparado para vosotros desde la creación del mundo.
+Santo Tomás Becket, obispo y mártir:
+  nombre_libro: Santo Tomás Becket, Obispo y Mártir
+  comun_libro: pastores
+  indicacion: Del Común de pastores o del Común de un mártir.
+  oracion: Señor, tú que concediste a tu santo obispo y mártir Tomás Becket una gran fortaleza de ánimo para que sacrificara su vida por defender la justicia y, la libertad de la Iglesia, concédenos, por su intercesión, estar dispuestos a entregar nuestra vida por Cristo en este mundo, para que podamos volver a encontrarla para siempre en el cielo. Por nuestro Señor Jesucristo.
+  oficio:
+    lectura2:
+      titulo: NADIE RECIBE EL PREMIO SI NO COMPITE CONFORME AL REGLAMENTO
+      texto: |-
+        Si nos preocupamos por ser lo que decimos ser y queremos conocer la significación de nuestro nombre —nos designan obispos y pontífices—, es necesario que consideremos e imitemos con gran solicitud las huellas de aquel que, constituido por Dios Sumo Sacerdote eterno, se ofreció por nosotros al Padre en el ara de la cruz. Él es el que, desde lo más alto de los cielos, observa atentamente todas las acciones y sus correspondientes intenciones para dar a cada uno según sus obras.
+
+        Nosotros hacemos su vez en la tierra, hemos conseguido la gloria del nombre y el honor de la dignidad, y poseemos temporalmente el fruto de los trabajos espirituales; sucedemos a los apóstoles y a los varones apostólicos en la más alta responsabilidad de las Iglesias, para que, por medio de nuestro ministerio, sea destruido el imperio del pecado y de la muerte, y el edificio de Cristo, ensamblado por la fe y el progreso de las virtudes, se levante hasta formar un templo consagrado al Señor.
+
+        Ciertamente que es grande el número de los obispos. En la consagración prometimos ser solícitos en el deber de enseñar, de gobernar y de ser más diligentes en el cumplimiento de nuestra obligación, y así lo profesamos cada día con nuestra boca; pero, ¡ojalá que la fe prometida se desarrolle por el testimonio de las obras! La mies es abundante y, para recogerla y almacenarla en el granero del Señor, no sería suficiente ni uno ni pocos obispos.
+
+        ¿Quién se atreve a dudar de que la Iglesia de Roma es la cabeza de todas las Iglesias y la fuente de la doctrina católica? ¿Quién ignora que las llaves del reino de los cielos fueron entregadas a Pedro? ¿Acaso no se edifica toda la Iglesia sobre la fe y la doctrina de Pedro, hasta que lleguemos todos al hombre perfecto en la unidad en la fe y en el conocimiento del Hijo de Dios?
+
+        Es necesario, sin duda, que sean muchos los que planten, muchos los que rieguen, pues lo exige el avance de la predicación y el crecimiento de los pueblos. El mismo pueblo del antiguo Testamento, que tenía un solo altar necesitaba de muchos servidores; ahora, cuando han llegado los gentiles, a quienes no sería suficiente para sus inmolaciones toda la leña del Líbano y para sus holocaustos no sólo los animales del Líbano, sino, incluso, los de toda Judea, será mucho más necesario la pluralidad de ministros.
+
+        Sea quien fuere el que planta y el que riega, Dios no da crecimiento sino a aquel que planta y riega sobre la fe de Pedro y sigue su doctrina.
+
+        Pedro es quien ha de pronunciarse sobre las causas más graves, que deben ser examinadas por el pontífice romano, y por los magistrados de la santa madre Iglesia que él designa, ya que, en cuanto participan de su solicitud, ejercen la potestad que se les confía.
+
+        Recordad, finalmente, cómo se salvaron nuestros padres, cómo y en medio de cuántas tribulaciones fue creciendo la Iglesia; de qué tempestades salió incólume la nave de Pedro, que tiene a Cristo como timonel; cómo nuestros antepasados recibieron su galardón y cómo su fe se manifestó más brillante en medio de la tribulación.
+
+        Éste fue el destino de todos los santos, para que se cumpla aquello de que nadie recibe el premio si no compite conforme al reglamento.
+      autor: |-
+        De las cartas de santo Tomás Becket, obispo y mártir
+        (Carta 74: PL 190, 533-536)
+    resp2:
+      ref: null
+      vr:
+      - - R
+        - 'El Señor te coronó con la corona de justicia: * te vistió con un vestido de gloria; en ti habita Dios, el Santo de Israel.'
+      - - V
+        - Has combatido bien tu combate, has corrido hasta la meta; ahora te aguarda la corona merecida.
+      - - R
+        - Te vistió con un vestido de gloria; en ti habita Dios, el Santo de Israel.
+  laudes:
+    ant_benedictus: El que se aborrece a sí mismo en este mundo se guardará para la vida eterna.
+  visperas:
+    ant_magnificat: Los santos tienen su morada en el reino de Dios y allí han encontrado descanso eterno.
+San Silvestre I, papa:
+  nombre_libro: San Silvestre I, Papa
+  comun_libro: pastores
+  indicacion: 'Del Común de pastores: papa.'
+  oracion: Socorre, Señor, a tu pueblo que se acoge a la intercesión del papa san Silvestre, para que, pasando esta vida bajo tu pastoreo, pueda alcanzar en la gloria la vida que no acaba. Por nuestro Señor Jesucristo.
+  oficio:
+    lectura2:
+      titulo: LA PAZ DE CONSTANTINO
+      texto: |-
+        A Dios todopoderoso y rey del universo, gracias por todas las cosas; y también gracias plenas a Jesucristo salvador y redentor de nuestras almas, por quien rogamos que se conserve perfectamente nuestra paz firme y estable, libre de los peligros exteriores y de todas las perturbaciones y adversas disposiciones del espíritu.
+
+        El día sereno y claro, no oscurecido por ninguna nube, iluminaba, con su luz celeste, las Iglesias de Cristo, difundidas por todo el mundo. Incluso aquellos que no participaban en nuestra comunión gozaban, si no tan plenamente como nosotros, al menos de algún modo, de los bienes que Dios nos había concedido.
+
+        Para nosotros, los que hemos colocado nuestra esperanza en Cristo, una alegría indescriptible y un gozo divino iluminaba nuestros rostros, al contemplar cómo todos aquellos lugares que habían sido arrasados por la impiedad de los tiranos revivían como si resurgieran de una larga y mortal devastación. Veíamos los templos levantarse de sus ruinas hasta una altura infinita y resplandecer con un culto y un esplendor mucho mayor que el de aquellos que habían sido destruidos.
+
+        Además, se nos ofrecía el espectáculo, deseado y anhelado, de las fiestas de dedicación en todas las ciudades y de consagración de iglesias recientemente construidas.
+
+        Para estas festividades, concurrían numerosos obispos y peregrinos innumerables, venidos de todas partes, incluso de las más lejanas regiones; se manifestaban los sentimientos de amistad y caridad de unos pueblos con otros. Ya que todos los miembros del cuerpo de Cristo se unían en una idéntica armonía.
+
+        Era el cumplimiento del anuncio profético, que, con antelación y de una manera recóndita, predecía lo que había de suceder: Los huesos se juntaron hueso con hueso, y también de otras muchas palabras proféticas oscuramente enigmáticas.
+
+        La misma fuerza del Espíritu divino circulaba por todos los miembros; todos pensaban y sentían lo mismo; idéntico ardor en la fe, y única la armonía para glorificar a Dios.
+
+        Los obispos celebraban solemnes ceremonias, y los sacerdotes ofrecían los puros sacrificios, conforme a los augustos ritos de la Iglesia; se cantaban los salmos, se escuchaban las palabras que Dios nos ha transmitido, se ejecutaban los divinos y arcanos ministerios, y se comunicaban los místicos símbolos de la pasión salvadora.
+
+        Una festiva multitud de gente de toda edad y sexo glorificaba a Dios, autor de todos los bienes, con oraciones y acciones de gracias.
+      autor: |-
+        De la Historia eclesiástica de Eusebio de Cesarea, obispo
+        (Lib. 10,1-3: PG 20, 842-847)
+    resp2:
+      ref: Col 3, 15; Ga 3, 28; Sal 149, 1
+      vr:
+      - - R
+        - 'Que la paz de Cristo actúe de árbitro en vuestro corazón: a ella habéis sido convocados, en un solo cuerpo; y vivid siempre agradecidos, * pues todos sois uno en Cristo Jesús.'
+      - - V
+        - Cantad al Señor un cántico nuevo, resuene su alabanza en la asamblea de los fieles.
+      - - R
+        - Pues todos sois uno en Cristo Jesús.
+  laudes:
+    ant_benedictus: No sois vosotros los que habláis, sino el Espíritu de vuestro Padre quien habla por vosotros.

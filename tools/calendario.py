@@ -137,6 +137,14 @@ def main():
                 if f['n'] in vistos: continue
                 vistos.add(f['n'])
                 vs.append(['l', [x.strip() for x in f['cal'].split(',') if x.strip()] or ['CRG'], f])
+        # Conmemoraciones (Cuaresma, 17 al 24 de diciembre, Octava de Navidad; IGLH 239): las memorias que ese día solo se
+        # pueden conmemorar. No se eligen como celebración: la hora es del tiempo y un botón agrega la conmemoración (1/12/2026)
+        for c in CALS:
+            for m in D[c].conmemoraciones:
+                f = ficha(D[c], m, libre=True)
+                if f['n'] in vistos: continue
+                vistos.add(f['n'])
+                vs.append(['c', [x.strip() for x in f['cal'].split(',') if x.strip()] or ['CRG'], f])
         # Día con memoria libre: también se puede celebrar la feria (opción «Feria»)
         if any(F[c]['g'] == 'Memoria libre' for c in CALS):
             fe = ficha(D[''], D[''].principal, libre=True)
@@ -160,7 +168,7 @@ def main():
         'campos': ['t', 'sem', 'sal', 'n', 'g', 'c', 'sol', 'dom', 'fer', 'pv', 'oct', 'cal', 'nota', 'bio'],
         'tabla': tabla,
         'dias': [comp(dias[k]) for k in sorted(dias)],                                   # calendario ADF (sin país)
-        'var': {k: [[t, ' '.join(s), comp(f)] for t, s, f in v] for k, v in sorted(var.items())},   # 'r': otro calendario; 'l': memoria libre
+        'var': {k: [[t, ' '.join(s), comp(f)] for t, s, f in v] for k, v in sorted(var.items())},   # 'r': otro calendario; 'l': memoria libre; 'c': conmemoración
     }
     destino = os.path.join(RAIZ, 'src', 'datos', 'calendario.js')
     with open(destino, 'w', encoding='utf-8') as f:

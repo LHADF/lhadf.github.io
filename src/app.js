@@ -77,6 +77,61 @@ function fichasCal(){
   return out;
 }
 const claveElige=()=>S.fecha+(S.difuntos?'|dif':'');
+/* ---------- Conmemoración (Juana, 1/12/2026; IGLH 239) ----------
+   En Cuaresma, del 17 al 24 de diciembre y en la Octava de Navidad, las memorias solo se pueden conmemorar. Todo es del
+   tiempo; un botón, como el de «Conclusión de Completas», agrega la conmemoración (S.conm = {f: fecha, n: celebración}):
+   - Laudes y Vísperas: la oración del día sin la conclusión larga; después, la antífona del santo (la del Benedictus o la
+     del Magníficat, propia o del común) y su oración, con la conclusión.
+   - Oficio de lectura: después de la segunda lectura y su responsorio, la lectura del santo con su responsorio; la oración,
+     la del santo.
+   Solo si la base tiene algo del santo distinto de lo del día; nunca en las I Vísperas, ni en el Oficio de difuntos, ni
+   en el modo común, ni en «Solo latín». */
+function conmemorar(H, hora){
+  if(!H || !/^(laudes|visperas|oficio)$/.test(hora) || H.primeras || CP._.modo.difuntos || CP._.modo.comun || SOLO_LA()) return H;
+  const cms=CP.conmemoraciones(S.fecha, SEL()); if(!cms.length) return H;
+  const Sx=H.secciones, idx=id=>Sx.findIndex(x=>x.k==='sec'&&x.id===id);
+  const conSanto=n=>{ const s=SEL(), M=CP._.modo; M.conm=true; try{ return window[MAYORES[hora]].armar(S.fecha, {...s, dia:{...(s.dia||{}), [S.fecha]:n}}); } finally{ M.conm=false; } };
+  const tras=(L,id)=>{ const i=L.findIndex(x=>x.k==='sec'&&x.id===id); return i<0?null:L[i+1]; };   // lo que sigue al título
+  const txtEs=x=>x&&x.t&&(x.t.es!=null?x.t.es:x.t);
+  // de cada conmemoración, lo que tiene propio (o del común) que no es lo del día
+  const ops=cms.map(f=>{ const Hs=conSanto(f.n); if(!Hs) return null;
+    const or=tras(Hs.secciones,'oracion'), orDia=tras(Sx,'oracion');
+    const o={n:f.n, oracion: or && txtEs(or)!==txtEs(orDia) ? or : null};
+    if(hora==='oficio'){ const a=Hs.secciones.findIndex(x=>x.k==='sec'&&x.id==='lectura2'); let b=a+1; while(b<Hs.secciones.length && !(Hs.secciones[b].k==='sec' && !/^lectura2-r$/.test(Hs.secciones[b].id))) b++;
+      const lec=a>=0 ? Hs.secciones.slice(a,b) : [], lecDia=tras(Sx,'lectura2'), l1=lec.find(x=>x.k==='lectura_larga');
+      o.lectura = l1 && lecDia && l1.t!==lecDia.t ? lec : null; }
+    else { const ab=Hs.secciones.find(x=>x.k==='ant'&&x.id==='ab'), abDia=Sx.find(x=>x.k==='ant'&&x.id==='ab');
+      o.ant = ab && txtEs(ab)!==txtEs(abDia) ? txtEs(ab) : null; }
+    return (o.oracion || o.ant || o.lectura) ? o : null; }).filter(Boolean);
+  if(!ops.length) return H;
+  const on=S.conm && S.conm.f===S.fecha ? ops.find(o=>o.n===S.conm.n) : null;
+  const btn={k:'conmbtn', ops:ops.map(o=>o.n), on:on?on.n:''};
+  const L=[...Sx];
+  if(hora==='oficio'){
+    const a=idx('lectura2'); if(a<0) return H;
+    let b=a+1; while(b<L.length && !(L[b].k==='sec' && L[b].id!=='lectura2-r')) b++;
+    const ins=[btn];
+    if(on){
+      if(on.lectura){ const [s0,...resto]=on.lectura;
+        ins.push({k:'sec', id:'conm', t:'Conmemoración', ref:s0.ref||''}, {k:'rub', t:on.n}, ...resto.map(x=>x.k==='sec'?{...x, id:'conm-r'}:x)); }
+      else ins.push({k:'sec', id:'conm', t:'Conmemoración'}, {k:'rub', t:on.n});
+      const io=L.findIndex(x=>x.k==='sec'&&x.id==='oracion');   // la oración, la del santo
+      if(io>=0 && on.oracion) L[io+1]={...L[io+1], t:on.oracion.t};
+    }
+    L.splice(b, 0, ...ins);
+  } else {
+    const io=idx('oracion'), ib=idx('bendicion'); if(io<0 || ib<0) return H;
+    const ins=[btn];
+    if(on){
+      L[io+1]={...L[io+1], t:{...L[io+1].t, es:CP.sinConclusion(txtEs(L[io+1]))}, amen:null};   // la del día, sin la conclusión larga
+      ins.push({k:'sec', id:'conm', t:'Conmemoración'}, {k:'rub', t:on.n});
+      if(on.ant) ins.push({k:'ant', id:'conm-ant', es:true, n:'Ant.', t:{es:on.ant}});
+      if(on.oracion) ins.push({...on.oracion});
+    }
+    L.splice(ib, 0, ...ins);
+  }
+  return {...H, secciones:L};
+}
 function cargarDia(){
   if(!CP.enRango(S.fecha)) S.fecha=fechaHoy();
   const MODO=CP._.modo;
@@ -95,6 +150,7 @@ function cargarDia(){
   // para todas las horas de ese día (S.comunDia = {f: fecha de la celebración, id}; se guarda)
   MODO.comunDia = S.comunDia || null;
   DH = (MAYORES[S.hora] && cargada(S.hora)) ? window[MAYORES[S.hora]].armar(S.fecha, SEL(), {complementaria:!!S.compl}) : null;
+  if(DH) DH=conmemorar(DH, S.hora);   // conmemoración (Cuaresma, 17 al 24 de diciembre): el botón y, si se eligió, sus textos
   // Oficio de lectura unido a Laudes: después de las lecturas (y del Te Deum) siguen las Laudes desde la salmodia,
   // sin su invocación inicial ni su himno; el Oficio no tiene oración ni conclusión propias.
   // Oficio de lectura como primera oración del día: empieza con el invitatorio (el de Laudes de ese día)
@@ -104,7 +160,7 @@ function cargarDia(){
     if(a>=0 && b>a) DH={...DH, secciones:[...Li.secciones.slice(a,b), ...DH.secciones]};
   }
   if(DH && S.hora==='oficio' && S.unirLaudes && window.LAUDES && !SOLO_LA()){
-    const O=DH.secciones, corte=O.findIndex(s=>s.k==='sec'&&s.id==='oracion'), Lh=window.Laudes.armar(S.fecha, SEL());
+    const O=DH.secciones, corte=O.findIndex(s=>s.k==='sec'&&s.id==='oracion'), Lh=conmemorar(window.Laudes.armar(S.fecha, SEL()), 'laudes');
     if(Lh){ const i=Lh.secciones.findIndex(s=>s.k==='sec'&&s.id==='salmodia');
       // El Oficio pasa a ser la primera hora del día: empieza como Laudes (Dómine, lábia mea e invitatorio), no con «Deus in adiutórium»
       const iniL=S.invOficio ? O.slice(0, O.findIndex(s=>s.k==='sec'&&s.id==='himno')) : Lh.secciones.slice(0, Lh.secciones.findIndex(s=>s.k==='sec'&&s.id==='himno')), iniO=O.findIndex(s=>s.k==='sec'&&s.id==='himno');
@@ -833,6 +889,7 @@ function horaHTML(){
     if(sec.k==='rub' && pleg && !S.examen) return;
     switch(sec.k){
       case 'rub': h+=`<p class="rub">${esc(sec.t)}</p>`; break;
+      case 'conmbtn': h+=`<div class="opciones unir conm" role="group" aria-label="Conmemoración">${sec.ops.map(n=>`<button data-act="conm" data-v="${esc(n)}" aria-pressed="${sec.on===n}">Conmemoración de ${esc(corto(n.split(',')[0]))}</button>`).join('')}</div>`; break;
       case 'aviso': h+=`<p class="aviso">${esc(sec.t)}</p>`; break;
       case 'lectura_larga': h+=lecturaLargaHTML(sec); break;
       case 'salop': h+=`<div class="opciones" role="group" aria-label="Salmodia">${[['dia','Salmodia del día'],['comp','Complementaria']].map(([v,n])=>`<button data-act="salop" data-v="${v}" aria-pressed="${(v==='comp')===sec.comp}">${n}</button>`).join('')}</div>`; break;
@@ -1381,6 +1438,7 @@ document.addEventListener('click',e=>{
       cargarDia(); cambio(); break; }
     case 'salop': { const c=v==='comp'; if(!!S.compl===c) break; S.compl=c; cargarDia(); cambio(); break; }
     case 'unir': S.unirCompletas=!S.unirCompletas; cargarDia(); cambio(); break;
+    case 'conm': S.conm = (S.conm && S.conm.f===S.fecha && S.conm.n===v) ? null : {f:S.fecha, n:v}; cargarDia(); cambio(); break;
     case 'cantado': { const c=v==='si'; if(CANTA()===c) break; S.cantado=c; cambio(); break; }
     case 'examen': S.examen=!S.examen; guardar(); refrescarHoja(); break;
     case 'menos': case 'mas': { const z=Math.min(2,Math.max(.8,Math.round((S.zoom+(a==='mas'?.1:-.1))*10)/10)); if(z===S.zoom) break; S.zoom=z; cambio(); break; }
