@@ -21,14 +21,14 @@ HORA = {1: 'INVITATORIUM', 2: 'OFFICIUM LECTIONIS', 3: 'LAUDES', 4: 'TERTIA',
         9: 'I VESPERAE', 12: 'VIGILIAE'}
 
 RE_NOMBRE = re.compile(r'(\d{4}-\d\d-\d\d)_a(\d+)_k(.*)\.html$')
-RE_HEAD = re.compile(r'<font color="#FF0000"><font size=-1>(.*?)</font></font>', re.S)
+RE_HEAD = re.compile(r'<font color=[\"\']#FF0000[\"\']><font size=-1>(.*?)</font></font>', re.S)
 RE_ANT = re.compile(
-    r'<p><b><font color="#FF0000">((?:Ant\.[^<]*)|(?:Ad (?:Benedictus|Magnificat|Nunc dimittis)[^<]*))</font>(?:</b>)?\s*(?:<b>)?')
-RE_PSALM = re.compile(r'<center><b><font color="#FF0000">((?:Psalmus|Canticum)[^<]*)</font></b>(.*?)</center>', re.S)
-RE_PSALM2 = re.compile(r'<p align="center"><font color="#FF0000"><b>((?:Psalmus|Canticum)[^<]*)</b>(.*?)</p>', re.S)
-RE_PARS = re.compile(r'<center><b><font color="#FF0000">([IVX]+)</font></b></center>')
-RE_CEV = re.compile(r'<p><center><font color="#FF0000">([^<]*)</font></center></p>')
-RE_FIN_ANT = re.compile(r'<p\b|<center>|<div|<br>\s*<font color="#FF0000"><font size=-1>')
+    r'<p><b><font color=[\"\']#FF0000[\"\']>((?:Ant\.[^<]*)|(?:Ad (?:Benedictus|Magnificat|Nunc dimittis)[^<]*))</font>(?:</b>)?\s*(?:<b>)?')
+RE_PSALM = re.compile(r'<center>\s*(?:<p>)?\s*(?:<b>)?\s*<font color=[\"\']#FF0000[\"\']>((?:Psalmus|Canticum)[^<]*)</font>\s*(?:</b>)?(.*?)</center>', re.S)
+RE_PSALM2 = re.compile(r'<p align="center"><font color=[\"\']#FF0000[\"\']><b>((?:Psalmus|Canticum)[^<]*)</b>(.*?)</p>', re.S)
+RE_PARS = re.compile(r'<center><b><font color=[\"\']#FF0000[\"\']>\s*([IVX]+)\s*(?:<sup>.*?</sup>)?\s*</font></b></center>', re.S)
+RE_CEV = re.compile(r'<p><center><font color=[\"\']#FF0000[\"\']>([^<]*)</font></center></p>')
+RE_FIN_ANT = re.compile(r'<p\b|<center>|<div|<br>\s*<font color=[\"\']#FF0000[\"\']><font size=-1>')
 RE_OBSAH = re.compile(r'/obsah/([\w.-]+?)\.htm')
 
 
@@ -145,6 +145,12 @@ def piezas_de_seccion(seccion, cuerpo):
                         'html': limpio(cuerpo[b:e]), '_fin': e})
             pos = e
         elif tipo == 'PARS':
+            # «Psalmus 16 (17)» con solo título y epígrafe, seguido de «I»: se fusiona con la parte
+            previo_vacio = out and out[-1]['tipo'] in ('PSALMUS', 'CANTICUM') and ultimo \
+                and out[-1]['etiqueta'] == ultimo.get('etiqueta') and not re.search(r'^\d', out[-1]['texto'], re.M)
+            if previo_vacio:
+                epi = out.pop()['texto']
+                ultimo['subtitulo'] = (ultimo.get('subtitulo', '') + '\n' + epi).strip()
             base = dict(ultimo) if ultimo else {'tipo': 'PSALMUS', 'seccion': seccion, 'etiqueta': '?',
                                                'subtitulo': '', 'obsah': '', 'alternativa': alternativa}
             base['etiqueta'] = re.sub(r' (?:[IVX]+|\(cont\.\))$', '', base['etiqueta']) + ' ' + val
