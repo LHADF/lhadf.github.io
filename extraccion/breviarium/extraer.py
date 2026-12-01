@@ -180,6 +180,7 @@ def procesar(ruta):
     i = s.find("<div class='eight columns'>")
     s = s[i:]
     s = re.sub(r'<(script|style)\b.*?</\1>', '', s, flags=re.S)
+    s = re.sub(r'<!--.*?-->', '', s, flags=re.S)   # lo que el sitio esconde (Te Deum, «Allelúia» fuera de Pascua…)
     f = s.find("<p class=pouzetisk style='margin:40")
     if f > 0:
         s = s[:f]

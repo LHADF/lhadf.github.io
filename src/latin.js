@@ -1,5 +1,6 @@
 /* ================== «Solo latín» (26/11/2026) ==================
-   La hora latina de Universalis (src/carga/latin-AAAA-MM.js, de extraccion/latin/) sobre el armado de la app: la hora
+   La hora latina de Universalis (src/carga/latin-AAAA-MM.js, de extraccion/latin/; completada con breviarium.info,
+   extraccion/breviarium/, 1/12/2026) sobre el armado de la app: la hora
    que arma la app (con el calendario ADF) da el esqueleto y las piezas que ya están en latín con su traducción literal
    (invocación, Dómine, lábia mea, himnos gregorianos y latinos, cántico evangélico, Pater noster, conclusión, Completas);
    lo que la app tiene en español (salmodia, lecturas, responsorios, preces, oración) se cambia por el latín del día.
@@ -16,6 +17,7 @@ const mesDe=f=>f.slice(0,7);
 function hay(fecha){ return (window.BASE.latin_meses||[]).includes(mesDe(fecha)); }
 function cargado(fecha){ return !!(window.LATIN && window.LATIN[mesDe(fecha)]); }
 function dia(fecha){ const M=window.LATIN && window.LATIN[mesDe(fecha)]; return M ? M.dias[fecha] : null; }
+function tieneDia(fecha){ return !!dia(fecha); }   // un mes cargado puede no tener un día (8/8/2027: Breviarium solo trae el propio dominicano)
 // Renglones de un bloque: [{t, sang, est, cur, neg, p}]
 function lineas(M, b){ return (b.l || M.T[b.n] || []).map(([t,f])=>({t, sang:!!(f&1), est:!!(f&2), cur:!!(f&4), neg:!!(f&8), p:!!(f&16)})); }
 
@@ -35,7 +37,7 @@ function papeles(fecha, hora, compl){
     if(/^Introductio \(cum/.test(t)){ P.labia=ls; continue; }
     if(/^Ps 94/.test(t)){ P.inv=ls; continue; }
     if(/^Introductio|^INTRODUCTIO/.test(t)) continue;
-    if(t==='Hymnus'){ P.himno=ls; continue; }
+    if(t==='Hymnus'){ (P.himnos=P.himnos||[]).push(ls); continue; }   // Universalis y, si es otro, el de Breviarium
     if(/^(Ps|Psalmus) \d/.test(s[0]||'') || (t==='Canticum' && b.r)){
       P.salmos.push({ref: t==='Canticum' ? b.r : s[0], titulo: t==='Canticum' ? (s[0]||'') : (s[1]||''), ls}); continue; }
     if(t==='Lectio brevis'){ P.lectura={ref:b.r||'', t:ls.map(l=>l.t).join(' ')}; previo='lectura'; continue; }
@@ -129,7 +131,11 @@ function armar(r, fecha, hora, opc){
       if(s.k==='ant' && s.rep){ out.push({k:'antla', la:(P.inv.find(l=>l.cur)||{}).t||'', es:null}); continue; }
       if(s.k==='rub') continue;
     }
-    if(s.k==='himno' && sec==='himno'){ const ops=himnoLatino(P.himno, s.opciones, latinos); out.push(ops ? {...s, opciones:ops, sinBotones:true, efimera:false} : s); continue; }
+    if(s.k==='himno' && sec==='himno'){
+      // Cada himno latino del día (Universalis y Breviarium, si traen otro: Juana, 1/12/2026, las dos opciones)
+      const ops=[]; (P.himnos||[]).forEach((ls,j)=>{ (himnoLatino(ls, s.opciones, latinos)||[]).forEach(o=>{
+        if(ops.some(x=>norm(x.n)===norm(o.n))) return; ops.push(o.id==='lat' ? {...o, id:'lat'+j} : o); }); });
+      out.push(ops.length ? {...s, opciones:ops, sinBotones:ops.length<2, efimera:false} : s); continue; }
     if(sec==='tedeum' && s.k==='himno'){ const ops=s.opciones.filter(o=>o.lat); if(!P.tedeum) continue; out.push(ops.length?{...s, opciones:ops, sinBotones:true}:s); continue; }
     if(sec==='tedeum' && s.k==='rub' && !P.tedeum) continue;
     // salmodia: toda la latina, una sola vez
@@ -176,5 +182,5 @@ function armar(r, fecha, hora, opc){
     dia:{...r.dia, titulo:P.cel||r.dia.titulo, nota: mismo ? '' : `En latín se reza lo del calendario general: ${P.cel}.`}};
 }
 
-window.Latin={hay, cargado, armar, mesDe};
+window.Latin={hay, cargado, tieneDia, armar, mesDe};
 })();

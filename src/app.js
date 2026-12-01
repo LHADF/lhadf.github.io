@@ -123,9 +123,11 @@ function cargarDia(){
   if(DH && MODO.comun) DH={...DH, comun:true, alts:MODO.comun.alts, dia:{...DH.dia, titulo:MODO.comun.titulo, grado:MODO.comun.grado, nota:''}};
   D=enEspanol(D); DH=enEspanol(DH);
   if(SOLO_LA()){ const f=S.fecha;
-    if(!window.Latin.hay(f)){ const a='No hay texto latino para esta fecha (por ahora, del 29 de noviembre de 2026 al 16 de mayo de 2027): va como «Español y latín».';
-      if(D) D={...D, dia:{...D.dia, nota:a}}; if(DH) DH={...DH, dia:{...DH.dia, nota:a}}; }
+    const sinLatin=()=>{ const a='No hay texto latino para esta fecha (por ahora, del 29 de noviembre de 2026 al 30 de noviembre de 2027): va como «Español y latín».';
+      if(D) D={...D, dia:{...D.dia, nota:a}}; if(DH) DH={...DH, dia:{...DH.dia, nota:a}}; };
+    if(!window.Latin.hay(f)) sinLatin();
     else if(!window.Latin.cargado(f)) cargarLatin(f).then(()=>{ if(S.fecha===f){ cargarDia(); refrescarHoja(); } }, ()=>toast('No se pudo cargar el latín. Revisá la conexión.', 6000));
+    else if(!window.Latin.tieneDia(f)) sinLatin();
     else { D=window.Latin.armar(D, f, 'completas'); if(DH) DH=window.Latin.armar(DH, f, S.hora, {complementaria:!!S.compl}); } }
   S._marDia={}; // la antífona mariana elegida a mano vale solo para ese día
 }
@@ -136,7 +138,7 @@ function cargarDia(){
    en español se sigue cantando en el modo del día (también el Benedictus y el Magníficat). El Sacrosanctæ queda en latín. */
 const SOLO_ES=()=>S.idioma==='es';
 const SOLO_LA=()=>S.idioma==='la';
-// «Solo latín»: la hora latina de Universalis, un archivo por mes (src/latin.js)
+// «Solo latín»: la hora latina de Universalis y breviarium.info, un archivo por mes (src/latin.js)
 const _cargaLat={};
 function cargarLatin(f){ const m='latin-'+window.Latin.mesDe(f);
   if(!_cargaLat[m]) _cargaLat[m]=new Promise((ok,mal)=>{ const sc=document.createElement('script'); sc.src=(window.HORAS_URL||{})[m]||m+'.js'; sc.onload=ok; sc.onerror=()=>{ _cargaLat[m]=null; mal(); }; document.head.appendChild(sc); });
@@ -1142,7 +1144,7 @@ function hojaOpciones(){
     <div class="grupo"><h3>Tamaño</h3><div class="tam"><button data-act="menos" aria-label="Achicar" ${S.zoom<=.8?'disabled':''}>A−</button><span>${Math.round(S.zoom*100)} %</span><button data-act="mas" aria-label="Agrandar" ${S.zoom>=2?'disabled':''}>A+</button></div></div>
     <div class="grupo"><h3>Aspecto</h3>${seg('theme',[['light','Claro'],['dark','Oscuro']],S.theme)}</div>
     <div class="grupo"><h3>Lengua</h3>${seg('idioma',[['adf','Español y latín'],['es','Solo español'],['la','Solo latín']],SOLO_ES()?'es':SOLO_LA()?'la':'adf')}
-      <p class="hint">${SOLO_LA()?'En prueba. La hora latina de la Liturgia Horarum (Universalis, calendario general). Por ahora, del 29 de noviembre de 2026 al 16 de mayo de 2027.':SOLO_ES()?'Todo el oficio en español, también la invocación, el Benedictus y el Magníficat, el Padre nuestro, la conclusión y la antífona de la Virgen.':'Como en ADF: el oficio en español, con la invocación, el cántico evangélico, el Padre nuestro, la conclusión y la antífona de la Virgen en latín.'}</p></div>
+      <p class="hint">${SOLO_LA()?'En prueba. La hora latina de la Liturgia Horarum (Universalis y breviarium.info, calendario general). Por ahora, del 29 de noviembre de 2026 al 30 de noviembre de 2027.':SOLO_ES()?'Todo el oficio en español, también la invocación, el Benedictus y el Magníficat, el Padre nuestro, la conclusión y la antífona de la Virgen.':'Como en ADF: el oficio en español, con la invocación, el cántico evangélico, el Padre nuestro, la conclusión y la antífona de la Virgen en latín.'}</p></div>
     <div class="grupo"><h3>Canto</h3>
       ${seg('cantado',[['si','Cantado'],['no','Recitado']],CANTA()?'si':'no')}
       ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas')}</div>

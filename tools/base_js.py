@@ -97,7 +97,8 @@ def gregoriano_propios():
 
 
 def latin():
-    """«Solo latín» (26/11/2026): la extracción de Universalis (extraccion/latin/dias/) → src/carga/latin-AAAA-MM.js, uno por
+    """«Solo latín» (26/11/2026): la extracción de Universalis (extraccion/latin/dias/), completada con Breviarium.info
+    (extraccion/breviarium/dias/, 1/12/2026) → src/carga/latin-AAAA-MM.js, uno por
     mes, que la app carga al abrir una hora en latín. Por día: celebración (c), datos (d) y horas (h), cada una con sus bloques
     (t: título, r: cita, s: subtítulos, a: alternativa, u: rúbricas; l: renglones [texto, marcas] o n: número en la tabla T de
     renglones repetidos). Marcas: 1 sangría, 2 empieza estrofa, 4 cursiva, 8 negrita, 16 párrafo. R: cita latina → clave de
@@ -106,11 +107,36 @@ def latin():
     if not os.path.isdir(os.path.join(D, 'dias')): return []
     sal = json.load(open(os.path.join(D, 'salmos.json'), encoding='utf-8')) if os.path.exists(os.path.join(D, 'salmos.json')) else {}
     R = {v['ref']: k for k, v in sal.items() if v.get('ref')}
+    # Breviarium.info (1/12/2026): completa lo que Universalis no trae (desde el 17/5/2027) y, dentro de su período,
+    # reemplaza las horas cuyos salmos coinciden con los de la app y los de Universalis no («reemplaza»), y suma sus
+    # himnos como otra opción («himnos»). Ver extraccion/breviarium/juntar.py.
+    DB = os.path.join(RAIZ, 'extraccion', 'breviarium')
+    if os.path.exists(os.path.join(DB, 'citas.json')):
+        R.update(json.load(open(os.path.join(DB, 'citas.json'), encoding='utf-8')))
+    porMes = {}
+    for f in sorted(glob.glob(os.path.join(D, 'dias', '*.json'))):
+        for d in json.load(open(f, encoding='utf-8'))['dias']:
+            porMes.setdefault(d['fecha'][:7], {})[d['fecha']] = d
+    for f in sorted(glob.glob(os.path.join(DB, 'dias', '*.json'))):
+        for b in json.load(open(f, encoding='utf-8'))['dias']:
+            m = porMes.setdefault(b['fecha'][:7], {})
+            u = m.get(b['fecha'])
+            if not u:
+                m[b['fecha']] = {'fecha': b['fecha'], 'celebracion': b['celebracion'], 'de_die': [], 'horas': b['horas']}
+                continue
+            u = m[b['fecha']] = {**u, 'horas': dict(u['horas'])}
+            for h in b.get('reemplaza', []):
+                u['horas'][h] = b['horas'][h]
+            for h, hb in b.get('himnos', {}).items():
+                bl = u['horas'].get(h) or []
+                i = max((j for j, x in enumerate(bl) if x.get('titulo') == 'Hymnus'), default=-1)
+                if i >= 0:
+                    u['horas'][h] = bl[:i + 1] + hb + bl[i + 1:]
     meses = []
     os.makedirs(os.path.join(RAIZ, 'src', 'carga'), exist_ok=True)   # en un clon nuevo no existe (src/carga no va al repo)
-    for f in sorted(glob.glob(os.path.join(D, 'dias', '*.json'))):
-        mes = os.path.basename(f)[:-5]; T = {}; dias = {}
-        for d in json.load(open(f, encoding='utf-8'))['dias']:
+    for mes in sorted(porMes):
+        T = {}; dias = {}
+        for d in [porMes[mes][k] for k in sorted(porMes[mes])]:
             hs = {}
             for h, bl in d['horas'].items():
                 bb = []
