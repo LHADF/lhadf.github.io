@@ -245,7 +245,9 @@ function capiTxt(t){ const s=String(t||''), m=/^\p{L}/u.exec(s); return m ? capi
 // Las marcas van solo en el modo cantado; recitada, el texto llano (Juana, 27/11/2026)
 function lecturaMarcada(p){
   const canta=CANTA();
-  return CP._.marcarLectura(p).map((x,i)=>(i?esc(x.t):capiTxt(x.t))+(canta&&x.sg?`&nbsp;<span class="sg">${x.sg}</span>`:'')).join(' ');
+  // la raya del inciso no se separa de la palabra que abraza (U+2060, unión de palabras)
+  const raya=h=>h.replace(/—(?=\p{L})/gu,'—\u2060').replace(/(\p{L}[.,;:!?»]?)—/gu,'$1\u2060—');
+  return CP._.marcarLectura(p).map((x,i)=>raya(i?esc(x.t):capiTxt(x.t))+(canta&&x.sg?`&nbsp;<span class="sg">${x.sg}</span>`:'')).join(' ');
 }
 function marcas(s){ // ℣ ℟ * † ✠ en rojo
   return esc(s).replace(/✠/g,'<span class="cruz">✠</span>').replace(/ \* /g,' <span class="k">*</span> ').replace(/ † /g,' <span class="k">†</span> ');
@@ -657,7 +659,7 @@ function himnoHTML(sec){
       return `<p class="est${c?' capi-on':''}">${num&&!c?`<span class="num">${ie+1}.</span>`:''}${c?capiHTML(c0):''}${e.map((l,il)=>`<span class="ln${c&&il<lado?' c':''}">${esc(c&&!il?l.slice(c0.length):l)}</span>${gl(o.lit[ie][il])}`).join('')}</p>`; }).join('')
       +(o.amen?`<p class="est amen-fin"><b>${esc(o.amen)}</b>${gl('Amén.')}</p>`:'')+'</div>'+(o.rub?`<p class="rub">${esc(o.rub)}</p>`:'');
   }
-  // rubGreg: rúbrica del himno gregoriano (Ave maris stella: «Aquí se arrodilla.»); cantado, arriba de la primera nota
+  // rubGreg: rúbrica del himno gregoriano (si la base la trae); cantado, arriba de la primera nota
   if(!CANTA() && o.rec) return h+(o.rubGreg?`<p class="rub">${esc(o.rubGreg)}</p>`:'')+recitadoHTML(o.rec,'estrofas');
   if(S.canto && o.gabc) return h+partituraHTML(o.rubGreg ? o.gabc.replace(/(%%[\s\S]*?\)\s*)(\S)/, (m,a,b)=>a+'<alt>¶'+o.rubGreg+'</alt>'+b) : o.gabc, S.trad?o.glosa:null);
   // Traducción anclada: cada par se ubica en la línea donde aparece su primera palabra latina, en orden

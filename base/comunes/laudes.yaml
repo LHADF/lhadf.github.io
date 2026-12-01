@@ -322,18 +322,18 @@ apostoles:
   - - R
     - Los nombrarás príncipes sobre toda la tierra.
   ant_benedictus: 'El muro de la ciudad tenía doce cimientos que llevaban doce nombres: los nombres de los apóstoles del Cordero: y su lámpara es el Cordero.'
-  preces:
-    intro: 'Queridos hermanos, habiendo recibido de los Apóstoles la herencia de los elegidos, demos gracias a nuestro Padre por todos sus dones, diciendo:'
-    respuesta: El coro de los apóstoles te ensalza, Señor.
+  preces:   # solo la versión latinoamericana (Juana, 1/12/2026); la de España se quitó
+    intro: 'Demos gracias a nuestro Padre que está en los cielos, porque por medio de los apóstoles nos ha dado parte en la herencia de los elegidos, y aclamémosle diciendo:'
+    respuesta: El coro de los apóstoles te alaba, Señor.
     preces:
-    - - Por la mesa de tu cuerpo y de tu sangre, que nos transmitieron los apóstoles,
-      - 'con la cual nos alimentamos y vivimos:'
-    - - Por la mesa de tu palabra, que nos transmitieron los apóstoles,
-      - 'con la cual se nos comunica la luz y el gozo:'
-    - - Por tu Iglesia santa, edificada sobre el fundamento de los apóstoles,
-      - 'por la cual nos integramos en la unidad:'
-    - - Por la purificación del bautismo y de la penitencia, confiada a los apóstoles,
-      - 'con la cual quedamos limpios de todos los pecados:'
+    - - Te alabamos, Señor, porque por medio de los apóstoles nos has dado la mesa de tu cuerpo y de tu sangre,
+      - en ella encontramos nuestra fuerza y nuestra vida.
+    - - Te alabamos, Señor, porque por medio de los apóstoles nos has preparado la mesa de tu palabra,
+      - por ella crecemos en el conocimiento de la verdad y se acrecienta nuestro gozo.
+    - - Te alabamos, Señor, porque por medio de los apóstoles has fundado tu Iglesia,
+      - por ella nos edificas en la unidad de tu pueblo.
+    - - Te alabamos, Señor, porque por medio de los apóstoles nos has dado el bautismo y la penitencia,
+      - por ellos nos purificas de todas nuestras culpas.
   padrenuestro_intro: ''
   pascua:
     salmodia:
@@ -357,21 +357,6 @@ apostoles:
     - - R
       - Los nombrarás príncipes sobre toda la tierra. Aleluia, aleluia.
     ant_benedictus: 'El muro de la ciudad tenía doce cimientos que llevaban doce nombres: los nombres de los apóstoles del Cordero: y su lámpara es el Cordero. Aleluia.'
-  variantes:
-    preces:
-    - etiqueta: 'Versión latinoamericana:'
-      texto:
-        intro: 'Demos gracias a nuestro Padre que está en los cielos, porque por medio de los apóstoles nos ha dado parte en la herencia de los elegidos, y aclamémosle diciendo:'
-        respuesta: El coro de los apóstoles te alaba, Señor.
-        preces:
-        - - Te alabamos, Señor, porque por medio de los apóstoles nos has dado la mesa de tu cuerpo y de tu sangre,
-          - en ella encontramos nuestra fuerza y nuestra vida.
-        - - Te alabamos, Señor, porque por medio de los apóstoles nos has preparado la mesa de tu palabra,
-          - por ella crecemos en el conocimiento de la verdad y se acrecienta nuestro gozo.
-        - - Te alabamos, Señor, porque por medio de los apóstoles has fundado tu Iglesia,
-          - por ella nos edificas en la unidad de tu pueblo.
-        - - Te alabamos, Señor, porque por medio de los apóstoles nos has dado el bautismo y la penitencia,
-          - por ellos nos purificas de todas nuestras culpas.
   inv_ant: Venid, adoremos al Señor, rey de los apóstoles.
 varios-martires:
   nombre: 'Común de mártires: para varios mártires'

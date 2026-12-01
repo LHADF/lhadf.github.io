@@ -176,7 +176,7 @@ virgen-maria:
   ant_magnificat: Dichosa tú, María, que has creído; porque lo que te ha dicho el Señor se cumplirá.
   preces:
     intro: 'Proclamemos las grandezas de Dios Padre todopoderoso, que quiso que todas las generaciones felicitaran a María, la madre de su Hijo, y supliquémosle diciendo:'
-    respuesta: Que la llena de gracia interceda por nosotros. / Mira a la llena de gracia y escúchanos.
+    respuesta: Que la llena de gracia interceda por nosotros.
     preces:
     - - Señor, Dios nuestro, admirable siempre en tus obras, que has querido que la inmaculada Virgen María participara en cuerpo y alma de la gloria de Jesucristo,
       - haz que todos tus hijos deseen y caminen hacia esta misma gloria.
@@ -211,7 +211,7 @@ virgen-maria:
     # - Todos te deben servir  # oculto 25/11/2026: del libro, y hay himno de sync
     preces:
     - intro: 'Proclamemos las grandezas de Dios Padre todopoderoso, que quiso que todas las generaciones felicitaran a María, la madre de su Hijo, y supliquémosle diciendo:'
-      respuesta: Que la llena de gracia interceda por nosotros. / Mira a la llena de gracia y escúchanos.
+      respuesta: Que la llena de gracia interceda por nosotros.
       preces:
       - - Tú que hiciste de María la madre de misericordia,
         - haz que los que viven en peligro o están tentados sientan su protección maternal.
@@ -275,7 +275,7 @@ virgen-maria:
     ant_magnificat: El Señor ha mirado mi humillación y el Poderoso ha hecho obras grandes por mí.
     preces:
       intro: 'Proclamemos las grandezas de Dios Padre todopoderoso, que quiso que todas las generaciones felicitaran a María, la Madre de su Hijo, y supliquémosle diciendo:'
-      respuesta: Que la llena de gracia interceda por nosotros. / Mira a la llena de gracia y escúchanos.
+      respuesta: Que la llena de gracia interceda por nosotros.
       preces:
       - - Señor, Dios nuestro, admirable siempre en tus obras, que has querido que la inmaculada Virgen María participara en cuerpo y alma de la gloria de Jesucristo,
         - haz que todos tus hijos deseen y caminen hacia esta misma gloria.
@@ -310,7 +310,7 @@ virgen-maria:
       - Me felicitarán todas las generaciones, porque Dios ha mirado la humillación de su esclava.
       preces:
       - intro: 'Proclamemos la grandeza de Dios Padre todopoderoso, que quiso que todas las generaciones felicitaran a María, la Madre de su Hijo, y supliquémosle diciendo:'
-        respuesta: Que la llena de gracia interceda por nosotros. / Mira a la llena de gracia y escúchanos.
+        respuesta: Que la llena de gracia interceda por nosotros.
         preces:
         - - Tú que hiciste de María la madre de misericordia,
           - haz que los que viven en peligro o están tentados sientan su protección maternal.

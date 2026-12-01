@@ -504,6 +504,9 @@ test('salmos en español: asterisco y flexa (de a dos; sobra uno: los tres últi
   const ef = ctx.window.VISPERAS.salmos['cantico-ef-1-3-10'], vs = X.versosDe(ef.texto).versos;
   assert.ok(vs.includes('que tan generosamente nos ha concedido ¶ en su querido Hijo, * redunde en alabanza suya.'));
   assert.ok(vs.includes('Éste es el plan † que había proyectado realizar por Cristo * cuando llegase el momento culminante:'));
+  // estrofa 4 con flexa (Juana, 1/12/2026)
+  assert.ok(vs.includes('Por este Hijo, por su sangre, † hemos recibido la redención, * el perdón de los pecados.'));
+  assert.ok(vs.includes('El tesoro de su gracia, sabiduría y prudencia † ha sido un derroche para con nosotros, * dándonos a conocer el misterio de su voluntad.'));
   assert.equal(X.versosDe(ctx.window.LAUDES.salmos['salmo-150'].texto).versos.at(-1), 'Todo ser que alienta, * alabe al Señor.');
 });
 
@@ -817,6 +820,7 @@ test('antífonas de salmos y cánticos: asterisco de la entonación (primera pal
     'Alégrate, María, llena de gracia, el Señor está contigo.': 'Alégrate,', 'En medio de la tempestad, Jesús dormía.': 'En medio',
     'Padre justo, si es verdad que el mundo no te ha conocido.': 'Padre', '¿Quién subirá al monte del Señor?': '¿Quién',
     'En tu juicio, Señor, acuérdate de la misericordia.': 'En tu juicio,',
+    'Ten piedad de mí, Señor, y escucha mi oración.': 'Ten piedad', 'El Espíritu Santo descenderá sobre ti, María.': 'El Espíritu Santo', 'Recibid el Espíritu Santo; quedan perdonados los pecados.': 'Recibid',
   };
   for (const [t, c] of Object.entries(casos)) assert.equal(corte(t), c, t);
   // la primera vez lleva asterisco; la repetición final, no (toda en negrita)
@@ -1017,4 +1021,31 @@ test('nota de la hora: Del Propio, Del Común de…, Del propio y del Común de�
   assert.equal(X.fuenteFeria({ sal: 1 }, '2026-12-01'), 'de la Feria: martes de la I semana del salterio');
   assert.equal(LA.armar('2026-12-01', '').dia.nota, 'De la Feria: martes de la I semana del salterio');
   assert.equal(LA.armar('2026-11-29', '').dia.nota, '');   // domingo: sin nota
+});
+
+// ---------- Correcciones del 1/12/2026 ----------
+test('correcciones del 1/12/2026: preces, rúbricas, Pater noster, color, lectura breve', () => {
+  const W = ctx.window;
+  // preces de Adviento y de Luján: separadas, con su respuesta (antes, renglones sueltos sin marcar)
+  const pr = (A, f) => A.armar(f, '').secciones.find(s => s.k === 'preces');
+  const m = pr(LA, '2026-12-01');
+  assert.ok(!m.renglones && m.preces.length === 4 && m.respuesta === 'Venga tu reino, Señor.');
+  assert.equal(JSON.stringify(m.preces[2]), JSON.stringify(['Abaja los montes y las colinas de nuestro orgullo', 'y levanta los valles de nuestros desánimos y de nuestras cobardías.']));
+  for (const k of ['laudes', 'visperas']) for (const src of [W[k.toUpperCase()]]) assert.ok(!JSON.stringify(src).includes('"renglones"'), k);
+  // común de la Virgen: una sola respuesta; apóstoles en Laudes: solo la versión latinoamericana
+  assert.ok(!JSON.stringify(W.VISPERAS).includes('interceda por nosotros. / Mira'));
+  assert.ok(!JSON.stringify(W.LAUDES).includes('te ensalza, Señor') && !JSON.stringify(W.LAUDES).includes('Versión latinoamericana'));
+  // Pater noster: «quotidiánum»; Ave maris stella sin rúbrica de arrodillarse
+  assert.ok(JSON.stringify(W).includes('quotidiánum') && !/cotidiánum/.test(JSON.stringify(B)) && !/cotidiánum/.test(JSON.stringify(W.LAUDES)));
+  assert.ok(!/Aquí se arrodilla/.test(JSON.stringify(W.VISPERAS)) && !/Aquí se arrodilla/.test(JSON.stringify(W.LAUDES)));
+  // asterisco: «Ten piedad *», «El Espíritu Santo *»
+  const A = CP._.asteriscoAnt; assert.equal('Ten piedad de mí, Señor.'.slice(0, A('Ten piedad de mí, Señor.')), 'Ten piedad');
+  // Te lucis recitado: el Amen en su propio renglón
+  const tl = secc('2026-11-08', 'himno')[0].opciones.find(o => o.id === 'telucis').rec.at(-1).versos.at(-1);
+  assert.equal(tl.map(p => p[0]).join('|'), 'Amen.');
+  // II domingo después de Navidad: blanco
+  for (const f of ['2026-01-04', '2027-01-03']) assert.equal(CP.diaCal(f, '').c, 'Blanco', f);
+  // lectura breve: el inciso entre rayas no se corta; la flexa, al cerrarlo
+  const L = CP._.marcarLectura('Que el mismo Dios de la paz os consagre totalmente y que todo vuestro ser —espíritu, alma y cuerpo— sea custodiado sin reproche hasta la Parusía de nuestro Señor Jesucristo. Fiel es a sus promesas el que os ha convocado; y él las cumplirá.');
+  assert.match(L[0].t, /cuerpo—$/); assert.equal(L[0].sg, '†');
 });

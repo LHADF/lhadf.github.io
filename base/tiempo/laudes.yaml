@@ -96,16 +96,17 @@ Martes de la I semana de Adviento:
     - Sobre ti, Jerusalén, amanecerá el Señor.
   ant_benedictus: Saldrá un renuevo del tronco de Jesé, la gloria del Señor llenará toda la tierra y contemplarán todos la salvación de Dios.
   preces:
-    renglones:
-    - 'El Señor, Padre todopoderoso, tenderá otra vez su mano, para rescatar el resto de su pueblo; supliquémosle, pues, confiados:'
-    - Venga tu reino, Señor.
-    - Concédenos, Señor, dar aquel fruto que pide la conversión,
-    - para que podamos recibir tu reino que se acerca.
-    - Prepara, Señor, en nuestros corazones, un camino para tu Palabra que ha de venir;
-    - así tu gloria se manifestará al mundo por medio de nosotros.
-    - Abaja los montes y las colinas de nuestro orgullo y levanta los valles de nuestros desánimos y de nuestras cobardías.
-    - Destruye los muros del odio que dividen a las naciones
-    - y allana los caminos de la concordia entre los hombres.
+    intro: 'El Señor, Padre todopoderoso, tenderá otra vez su mano, para rescatar el resto de su pueblo; supliquémosle, pues, confiados:'
+    preces:
+    - - Concédenos, Señor, dar aquel fruto que pide la conversión,
+      - para que podamos recibir tu reino que se acerca.
+    - - Prepara, Señor, en nuestros corazones, un camino para tu Palabra que ha de venir;
+      - así tu gloria se manifestará al mundo por medio de nosotros.
+    - - Abaja los montes y las colinas de nuestro orgullo
+      - y levanta los valles de nuestros desánimos y de nuestras cobardías.
+    - - Destruye los muros del odio que dividen a las naciones
+      - y allana los caminos de la concordia entre los hombres.
+    respuesta: Venga tu reino, Señor.
   padrenuestro_intro: 'El Señor se acerca para salvarnos; por eso nos atrevemos a pedir la venida de su reino, diciendo:'
   oracion: Señor, Dios nuestro, acoge favorablemente nuestras súplicas y concédenos tu ayuda en las tribulaciones, para que, reanimados por la venida de tu Hijo, que ya se acerca, no volvamos a caer más en nuestras antiguas faltas. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 Miércoles de la I semana de Adviento:
@@ -379,18 +380,17 @@ Miércoles de la II semana de Adviento:
     - Sobre ti, Jerusalén, amanecerá el Señor.
   ant_benedictus: Se sentará en el trono de David para siempre y su reino no tendrá fin. Aleluia
   preces:
-    renglones:
-    - Oremos, hermanos, a nuestro Señor Jesucristo, que en su misericordia nos visita,
-    - 'y digámosle con insistencia:'
-    - Ven, Señor Jesús.
-    - Tú que viniste del seno del Padre para revestirte de nuestra carne mortal,
-    - libra de toda corrupción a nuestra naturaleza caída.
-    - Tú que cuando vengas al final de los tiempos aparecerás glorioso ante tus elegidos,
-    - al venir ahora muéstrate clemente y compasivo con los pecadores.
-    - Nuestra gloria, oh Cristo, es alabarte;
-    - visítanos, pues, con tu salvación.
-    - Tú Que por la fe nos has llevado a la luz,
-    - haz que te agrademos también con nuestras obras.
+    intro: 'Oremos, hermanos, a nuestro Señor Jesucristo, que en su misericordia nos visita, y digámosle con insistencia:'
+    preces:
+    - - Tú que viniste del seno del Padre para revestirte de nuestra carne mortal,
+      - libra de toda corrupción a nuestra naturaleza caída.
+    - - Tú que cuando vengas al final de los tiempos aparecerás glorioso ante tus elegidos,
+      - al venir ahora muéstrate clemente y compasivo con los pecadores.
+    - - Nuestra gloria, oh Cristo, es alabarte;
+      - visítanos, pues, con tu salvación.
+    - - Tú que por la fe nos has llevado a la luz,
+      - haz que te agrademos también con nuestras obras.
+    respuesta: Ven, Señor Jesús.
   padrenuestro_intro: 'Pidamos que el reino de Dios llegue a todos los hombres:'
   oracion: Dios todopoderoso, que nos has mandado preparar el camino para la venida de Cristo, no permitas que desfallezcamos por nuestras debilidades los que esperamos la llegada consoladora del médico celestial. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 Jueves de la II semana de Adviento:
@@ -674,16 +674,17 @@ Martes de la III semana de Adviento:
     - Sobre ti, Jerusalén, amanecerá el Señor.
   ant_benedictus: Despierta, despierta, ponte en pie, Jerusalén, desata las correas de tu cuello, cautiva hija de Sión.
   preces:
-    renglones:
-    - 'El Señor, Padre todopoderoso, tenderá otra vez su mano, para rescatar el resto de su pueblo; supliquémosle, pues, confiados:'
-    - Venga tu reino, Señor.
-    - Concédenos, Señor, dar aquel fruto que pide la conversión,
-    - para que podamos recibir tu reino que se acerca.
-    - Prepara, Señor, en nuestros corazones, un camino para tu Palabra que ha de venir;
-    - así tu gloria se manifestará al mundo por medio de nosotros.
-    - Abaja los montes y las colinas de nuestro orgullo y levanta los valles de nuestros desánimos y de nuestras cobardías.
-    - Destruye los muros del odio que dividen a las naciones
-    - y allana los caminos de la concordia entre los hombres.
+    intro: 'El Señor, Padre todopoderoso, tenderá otra vez su mano, para rescatar el resto de su pueblo; supliquémosle, pues, confiados:'
+    preces:
+    - - Concédenos, Señor, dar aquel fruto que pide la conversión,
+      - para que podamos recibir tu reino que se acerca.
+    - - Prepara, Señor, en nuestros corazones, un camino para tu Palabra que ha de venir;
+      - así tu gloria se manifestará al mundo por medio de nosotros.
+    - - Abaja los montes y las colinas de nuestro orgullo
+      - y levanta los valles de nuestros desánimos y de nuestras cobardías.
+    - - Destruye los muros del odio que dividen a las naciones
+      - y allana los caminos de la concordia entre los hombres.
+    respuesta: Venga tu reino, Señor.
   padrenuestro_intro: 'El Señor se acerca para salvarnos; por eso nos atrevemos a pedir la venida de su reino, diciendo:'
   oracion: Dios nuestro, que por medio de tu Hijo has hecho que volvamos a nacer como nuevas creaturas, mira con amor estas obras de tu misericordia y, por la venida de tu Hijo, borra en nosotros toda huella de pecado. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 Miércoles de la III semana de Adviento:

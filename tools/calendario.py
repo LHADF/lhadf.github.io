@@ -81,7 +81,7 @@ def ficha(dl, p=None, libre=False, cal=''):
     origen = (p.trasladada_de or dl.fecha).strftime('%m-%d')
     return {
         't': dl.tiempo, 'sem': dl.semana, 'sal': dl.salterio,
-        'n': nombre, 'g': p.grado, 'c': p.color,
+        'n': nombre, 'g': p.grado, 'c': p.color or ('Blanco' if dl.tiempo == 'Navidad' else ''),   # el Ordo no da color al II domingo después de Navidad
         'sol': 1 if p.es_solemnidad else 0,
         'dom': 1 if dl.es_domingo else 0,
         'fer': dl.feria.nombre,

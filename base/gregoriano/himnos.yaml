@@ -622,8 +622,6 @@ himnos:
     titulo: Ave maris stella
     partitura: ave-maris-stella.gabc
     fuente: The Liber Usualis, 1961, p. 1259, tono de las solemnidades (transcripción de Andrew Hinkley, GregoBase)
-    # En la partitura, arriba de la primera nota; recitado, antes del himno
-    rubrica: Aquí se arrodilla.
     estrofas:
     - - - Ave = Salve,
         - maris stella, = estrella del mar,

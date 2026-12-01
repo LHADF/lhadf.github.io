@@ -40,11 +40,16 @@ function marcarLectura(texto){
   if(/ [*†] /.test(t)) return t.split(/ ([*†]) /).reduce((a,x,i)=>{ if(i%2) a[a.length-1].sg=x; else a.push({t:x, sg:''}); return a; }, []);
   // cortes posibles: después de un signo (y de comillas o paréntesis que cierran), antes de un espacio, fuera de paréntesis
   const cortes=[]; let par=0, cita=0;
+  // los incisos entre rayas («—espíritu, alma y cuerpo—», o con guiones « -…- ») van como entre paréntesis: no se cortan (1/12/2026)
+  const inciso=new Array(t.length).fill(false);
+  t.replace(/(?:—[^—.;:]{1,120}—|(?<=\s)-(?=\S)[^-.;:]{1,120}(?<=\S)-(?=[\s,;:.]))/g, (m,i)=>{ for(let k=i;k<i+m.length;k++) inciso[k]=true; return m; });
   const atona=/(?:^|[\s«(—])(?:que|de|del|y|e|o|u|a|al|el|la|lo|los|las|en|con|por|para|si|ni|se|su|sus|mi|tu)$/i;
   for(let i=0;i<t.length;i++){
     const c=t[i]; if(c==='(') par++; else if(c===')') par=Math.max(0,par-1);
     if(c==='«') cita++; else if(c==='»') cita=Math.max(0,cita-1);
-    if(par || !/[.;:!?,]/.test(c)) continue;
+    // al cerrar el inciso, una pausa como la de la coma («…todo vuestro ser —espíritu, alma y cuerpo— † sea custodiado…»)
+    if(inciso[i] && !inciso[i+1] && /[—-]/.test(c) && t[i+1]===' ' && !par){ cortes.push({p:i+1, fuerte:false, dos:false}); continue; }
+    if(par || inciso[i] || !/[.;:!?,]/.test(c)) continue;
     if(c===',' && (cita || atona.test(t.slice(Math.max(0,i-8),i)))) continue;   // ni comas dentro de una cita ni detrás de «que», «de», «e»…
     let j=i+1; while(j<t.length && /[»”"’)]/.test(t[j])) j++;
     if(t[j]!==' ' || j>=t.length-1) continue;
@@ -228,6 +233,7 @@ const ANT_POSP=new Set('mío mía míos mías tuyo tuya tuyos tuyas suyo suya su
 const ANT_ANTEP=new Set(('solo sola solos solas único única únicos únicas gran buen buena buenos buenas mal mala santo '
   +'pequeño pequeña pequeños pequeñas ilustre ilustres inmenso inmensa verdadero verdadera verdaderos verdaderas dichoso dichosa dichosos dichosas '
   +'precioso preciosa excelso excelsa bienaventurado bienaventurada nuevo nueva hermoso hermosa glorioso gloriosa sagrado sagrada santísimo santísima').split(' '));
+const ANT_LOCUCIONES=new Set(['ten piedad','tened piedad','espíritu santo']);
 const ANT_COPULA=new Set('es son sea sean será serán eres fue fueron era está están estaba'.split(' '));
 function asteriscoAnt(t){
   const ws=[]; t.replace(/\S+/g,(w,i)=>{ ws.push({w, i, f:i+w.length}); return w; });
@@ -245,6 +251,8 @@ function asteriscoAnt(t){
   if(k>0 && k<ws.length-1 && !corta(ws[k].w) && ANT_ANTEP.has(lim(ws[k].w))){ const s=lim(ws[k+1].w); if(!ANT_ATONAS.has(s) && !ANT_COPULA.has(s)) k++; }
   // el posesivo pospuesto, con su sustantivo («Dios mío *»; nuestro, vuestro: solo si cierran la frase, «Señor nuestro,»)
   if(k<ws.length-1 && !corta(ws[k].w)){ const s=ws[k+1].w; if(ANT_POSP.has(lim(s)) && (!/^(nuestr|vuestr)/.test(lim(s)) || corta(s))) k++; }
+  // locuciones que no se dividen (Juana, 1/12/2026): «Ten piedad *», «El Espíritu Santo *»
+  if(k<ws.length-1 && !corta(ws[k].w) && ANT_LOCUCIONES.has(lim(ws[k].w)+' '+lim(ws[k+1].w))) k++;
   return k<ws.length-1 ? ws[k].f : -1;
 }
 
@@ -603,7 +611,7 @@ function armar(fecha, region){
   sec('himno','Himno');
   const pool = pascua?'pascua': cuaresma?'cuaresma': (hoy.t==='Adviento'||hoy.t==='Navidad')?'adviento_navidad':'ordinario';
   // Domingos y solemnidades: siempre abre en el Te lucis; los demás días, el primer himno del tiempo (o el último elegido)
-  S.push({k:'himno', es:true, efimera:el.solemne, def: el.solemne?'telucis':pool+'-0', opciones:[{id:'telucis', n:GR.himno.titulo, lang:'la', gabc:GR.himno.gabc, glosa:GR.himno.traduccion, rec:enVersos(recitado(GR.himno.traduccion, [['','Te'],['','Procul'],['','Præsta,']]), ['Te','Rerum','Ut','Sis','Procul','Et','Hostémque','Ne','Præsta,','Patríque','Cum','Regnans'])}].concat(C.himnos[pool].map((h,i)=>({id:pool+'-'+i, n:oracionCase(h.titulo), lang:'es', est:h.texto.map(e=>e.split('\n')), amen:''})),
+  S.push({k:'himno', es:true, efimera:el.solemne, def: el.solemne?'telucis':pool+'-0', opciones:[{id:'telucis', n:GR.himno.titulo, lang:'la', gabc:GR.himno.gabc, glosa:GR.himno.traduccion, rec:enVersos(recitado(GR.himno.traduccion, [['','Te'],['','Procul'],['','Præsta,']]), ['Te','Rerum','Ut','Sis','Procul','Et','Hostémque','Ne','Præsta,','Patríque','Cum','Regnans','Amen.'])}].concat(C.himnos[pool].map((h,i)=>({id:pool+'-'+i, n:oracionCase(h.titulo), lang:'es', est:h.texto.map(e=>e.split('\n')), amen:''})),
     himnosLatinos('completas', el.visperasDe||hoy, {hs:C.latinos, tiempo:true, greg:GR.himno.titulo}))});
 
   sec('salmodia','Salmodia');
