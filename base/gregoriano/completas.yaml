@@ -141,17 +141,6 @@ conclusion:
     - Dóminus = el Señor
     - omnípotens. = todopoderoso.
     - Amen. = Amén.
-# Tono de los salmos en español. Sin uso mientras los salmos van sin partitura ni pautas.
-# Provisorio: 8 G para todos. Se cambia acá, por juego de Completas (códigos: 1D, 2D, 3a, 4E, 5a, 6F, 7a, 8G…).
-tonos_salmos:
-  domingo: 8G
-  lunes: 8G
-  martes: 8G
-  miercoles: 8G
-  jueves: 8G
-  viernes: 8G
-  sabado: 8G
-
 # Himno en gregoriano: primera opción todos los días (las demás, los himnos en español de la base)
 himno:
   titulo: Te lucis ante términum

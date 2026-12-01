@@ -275,9 +275,14 @@ test('modo de la salmodia: uno por semana del salterio y otro por domingo', () =
   assert.equal(m('2026-11-14', VI), '1g');
 });
 
-test('Completas no cambia: el Nunc dimíttis sigue en el modo 3 a y los salmos sin modo de la semana', () => {
+test('Completas: los salmos en el modo del día (como las demás horas); el Nunc dimíttis sigue en el modo 3 a', () => {
+  const mc = f => [...new Set(ctx.window.Completas.armar(f, 'ARG').secciones.filter(s => s.k === 'salmo').map(s => s.modo))].join(',');
+  assert.equal(mc('2026-11-18'), '2D');   // miércoles de la I
+  assert.equal(mc('2026-11-15'), '1g');   // domingo de la I
+  assert.equal(mc('2026-11-14'), '1g');   // sábado: después de las I Vísperas del domingo, el modo del domingo
+  assert.equal(mc('2026-11-24'), '4g');   // martes de la II
   const C = ctx.window.Completas.armar('2026-11-18', 'ARG').secciones;
-  assert.ok(C.filter(s => s.k === 'salmo').every(s => !s.modo));
+  assert.ok(C.filter(s => s.k === 'ant' && s.ast).every(s => s.modo === '2D'));
   assert.equal(C.find(s => s.id === 'ac').modo, '3a');
 });
 

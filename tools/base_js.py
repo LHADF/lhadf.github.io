@@ -157,7 +157,6 @@ def main():
                 'responsorio': {k: {'gabc': gabc(v['partitura']), 'traduccion': pares(v['traduccion'])} for k, v in G['responsorio'].items()},
                 'marianas': {k: {'titulo': v['titulo'], 'gabc': gabc(v['partitura']), 'cortes': v.get('cortes'), 'traduccion': pares(v['traduccion'])} for k, v in G['marianas'].items()},
                 'conclusion': {'gabc': gabc(co['partitura']), 'traduccion': pares(co['traduccion'])},
-                'tonos': G['tonos_salmos'],
             },
         },
         'gregoriano_propios': gregoriano_propios(),

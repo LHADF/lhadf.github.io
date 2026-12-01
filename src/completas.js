@@ -579,7 +579,9 @@ function armar(fecha, region){
   const el=eleccion(hoy, man);
   const J=C.salterio[el.juego];
   const pascua=hoy.t==='Pascua', cuaresma=hoy.t==='Cuaresma'||hoy.t==='Triduo';
-  const tono=GR.tonos[el.juego]||'8G';
+  // Salmodia cantada (30/11/2026): el modo del día, como en las demás horas (window.Laudes.modoDe); después de unas
+  // I Vísperas, el de esas Vísperas (el día siguiente)
+  const tono=window.Laudes ? (el.visperasDe ? window.Laudes.modoDe(el.visperasDe, masDias(fecha,1)) : window.Laudes.modoDe(hoy, fecha)) : '8G';
   // (las del sábado anterior al V domingo de Cuaresma, después de sus I Vísperas; no las de una solemnidad ni las que siguen a sus I Vísperas)
   const pas=el.visperasDe ? pasion(masDias(fecha,1), el.visperasDe.sol) : pasion(fecha, hoy.sol);
   const S=[]; const sec=(id,t,extra)=>S.push({k:'sec',id,t,...extra});
@@ -611,7 +613,7 @@ function armar(fecha, region){
     S.push({k:'ant', id, es:true, ast:true, n: sal.length>1?`Ant. ${gi+1}`:'Ant.', t:{es:g.ant}, modo:tono});
     g.salmos.forEach(sid=>{
       const s=B.salmos[sid]; const v=versosDe(s.texto);
-      S.push({k:'salmo', es:true, id:sid, ant:id, titulo:{es:s.titulo}, lema:{es:oracionCase(s.subtitulo||'')}, versos:{es:v.versos}, grupos:{es:v.grupos}, gloria:!pas, rubrica:pas?NO_GLORIA:''});
+      S.push({k:'salmo', es:true, id:sid, ant:id, modo:tono, sinEnt:!!s.sin_entonacion, titulo:{es:s.titulo}, lema:{es:oracionCase(s.subtitulo||'')}, versos:{es:v.versos}, grupos:{es:v.grupos}, gloria:!pas, rubrica:pas?NO_GLORIA:''});
     });
     S.push({k:'ant', rep:id, es:true});
   });

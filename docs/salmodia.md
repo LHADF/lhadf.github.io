@@ -7,7 +7,7 @@ Motor: `src/salmodia.js` (tonos de jgabc, de B. Bloomfield). Pruebas: `tests/sal
 - **Laudes y Vísperas, cuando el oficio se canta:** cada salmo y cántico lleva el primer verso en partitura (con la entonación) y los demás pautados: el acento en negrita y las preparatorias en cursiva. Recitado: texto con * y †, sin pautas. Las antífonas van en recto tono (texto, sin partitura).
 - **Cántico evangélico** (Benedictus y Magníficat, en latín): el mismo modo, con la entonación en cada verso; primer verso en partitura con la traducción bajo los neumas, los demás pautados con interlineal.
 - **Cántico Ap 19** (domingos en Vísperas): cada estrofa se pauta como un verso (primer renglón, mediante; segundo, terminación), entre los Aleluia. El estribillo «R. …» (1 Tm 3, 16) no se pauta ni va en la partitura.
-- **Completas, Oficio de lectura e Intermedia: sin cambios.** El Salva nos y el Nunc dimíttis siguen en el modo 3 a.
+- **Oficio de lectura, Hora intermedia (26/11/2026) y Completas (30/11/2026):** los salmos, igual que en Laudes y Vísperas, en el modo del día. En Completas, después de unas I Vísperas, el modo de esas Vísperas (el del domingo o la solemnidad). El Salva nos y el Nunc dimíttis siguen en el modo 3 a.
 
 ## Modos (`MODOS` en `src/laudes.js`)
 
