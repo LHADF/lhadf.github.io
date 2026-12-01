@@ -64,6 +64,7 @@ cuerpo = f'''<style>{leer('assets', 'signos.css')}
   </div>
 </div></header>
 <main class="wrap" id="main"></main>
+<nav class="partes" id="partes" aria-label="Partes de la hora" hidden></nav>
 <script>{leer('vendor', 'exsurge.js')}</script>
 <script>{leer('cantoral.js')}</script>
 <script>{leer('salmodia.js')}</script>

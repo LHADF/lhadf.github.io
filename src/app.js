@@ -1056,6 +1056,7 @@ function render(){
   $('#brand').innerHTML= enHora? `${esc(R().nombre||'Completas')}<small>${esc(D.fechaTxt)}</small>` : '<span class="vh">Liturgia de las Horas</span>';
   $('#main').innerHTML= enHora? `<article class="hora" lang="es">${horaHTML()}</article>` : portadaHTML();
   if(!enHora) vigilarTitulo();
+  armarPartes();
   if(enHora){ if(!ajustarGlosas($('#main'))) reajustarGlosas(); deslizarElegidos($('#main')); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(reajustarGlosas); marcarLenguas($('#main')); pintar($('#main')); }
 }
 
@@ -1064,6 +1065,7 @@ function render(){
 let _abrio=null;
 function quien(el){ if(!el||!el.dataset) return null; const ks=['act','k','v'].filter(k=>el.dataset[k]!=null); return ks.length?ks.map(k=>`[data-${k}="${CSS.escape(el.dataset[k])}"]`).join(''):null; }
 function hoja(titulo, cuerpo){
+  abrirPartes(false);
   const habia=!!$('#capa'); quitarCapa(); if(!habia){ empujar('capa'); const a=document.activeElement; _abrio=a&&a!==document.body?{el:a, sel:quien(a)}:null; }
   const c=document.createElement('div'); c.className='capa'; c.id='capa';
   c.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="asa" aria-hidden="true"></div><div class="sheet-h"><h2>${esc(titulo)}</h2><button class="iconbtn" data-act="cerrar" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sheet-b">${cuerpo}</div></div>`;
@@ -1178,19 +1180,91 @@ function toast(m, ms=2200){
 // ancla: el botón tocado en la hora (himnos, comunes, opciones): queda en el mismo lugar de la pantalla. Sin esto, al cambiar
 // el contenido de abajo el navegador «ancla» el desplazamiento en el texto viejo y salta al final del himno (26/11/2026)
 function refrescarHoja(f, ancla){
-  const y=$('#main')?window.scrollY:0; let sel=null, top=0;
+  const y=$('#main')?window.scrollY:0; let sel=null, top=0, lect=null;
   if(ancla && ancla.closest && ancla.closest('#main')){ sel=['act','k','v'].filter(k=>ancla.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(ancla.dataset[k])}"]`).join(''); top=ancla.getBoundingClientRect().top; }
-  else if(S.vista==='hora' && $('#main')){   // desde las Opciones (Cantado | Recitado, traducción…): queda a la vista la misma sección
-    const ss=[...document.querySelectorAll('#main [id^="s-"]')].filter(n=>n.getBoundingClientRect().top<=80), n=ss[ss.length-1];
-    if(n && y>0){ sel='#'+CSS.escape(n.id); top=n.getBoundingClientRect().top; } }
+  else if(S.vista==='hora' && $('#main') && y>0) lect=marcaLectura();   // desde las Opciones: queda a la vista lo que se estaba leyendo
   render(); window.scrollTo(0,y);
-  if(sel && $('#main '+sel)){
-    const fijar=()=>{ const n=$('#main '+sel); if(n){ const d=n.getBoundingClientRect().top-top; if(Math.abs(d)>1) window.scrollBy(0,d); } };
+  const fijar = sel && $('#main '+sel) ? ()=>{ const n=$('#main '+sel); if(n){ const d=n.getBoundingClientRect().top-top; if(Math.abs(d)>1) window.scrollBy(0,d); } }
+    : lect ? ()=>volverALectura(lect) : null;
+  if(fijar){
     fijar();
-    if(window.ResizeObserver){ const ro=new ResizeObserver(fijar), fin=()=>{ ro.disconnect(); removeEventListener('touchstart',fin); removeEventListener('wheel',fin); };
-      ro.observe($('#main')); addEventListener('touchstart',fin,{passive:true}); addEventListener('wheel',fin,{passive:true}); setTimeout(fin,1500); }
+    // las partituras y las glosas se dibujan después y cambian las alturas: se vuelve a fijar hasta que la persona toque
+    if(window.ResizeObserver){ const ro=new ResizeObserver(fijar), fin=()=>{ ro.disconnect(); removeEventListener('touchstart',fin); removeEventListener('wheel',fin); removeEventListener('keydown',fin); };
+      ro.observe($('#main')); addEventListener('touchstart',fin,{passive:true}); addEventListener('wheel',fin,{passive:true}); addEventListener('keydown',fin); setTimeout(fin,2500); }
   }
+  partesActual();
   if(f) f();
+}
+/* ---------- Índice de las partes de la hora (Juana, 1/12/2026) ----------
+   Una pestaña discreta pegada al borde derecho, con una rayita por cada parte (la actual, en rojo). Al tocarla se abre la
+   lista de las partes; al tocar una, se va ahí. Se cierra al tocar afuera, al desplazar o con Esc. No tapa el texto:
+   la pestaña ocupa el margen y la lista flota sobre él hasta que se elige o se cierra. */
+const _partes={abierto:false, cerro:0, desde:0, raf:0};
+function partesSecs(){ return [...document.querySelectorAll('#main article.hora > h2.sec[id]')]; }
+function nombreParte(h){ return [...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(); }
+function armarPartes(){
+  const nav=$('#partes'); if(!nav) return;
+  const ss=S.vista==='hora' ? partesSecs() : [];
+  _partes.abierto=false; nav.classList.remove('abierta');
+  if(ss.length<3){ nav.hidden=true; nav.innerHTML=''; return; }
+  nav.hidden=false;
+  nav.innerHTML=`<button class="partes-b" data-act="partes" aria-expanded="false" aria-controls="partes-l" aria-label="Partes de la hora"><span class="rail" aria-hidden="true">${ss.map(()=>'<i></i>').join('')}</span></button>`
+    +`<div class="partes-l" id="partes-l" hidden><ul>${ss.map(h=>`<li><button data-act="irparte" data-v="${esc(h.id)}">${esc(nombreParte(h))}</button></li>`).join('')}</ul></div>`;
+  partesActual();
+}
+// La parte que se está leyendo: la última cuyo título ya pasó la línea de lectura (o la primera, arriba de todo)
+function partesActual(){
+  const nav=$('#partes'); if(!nav || nav.hidden) return;
+  const ss=partesSecs(), L=lineaLectura()+window.innerHeight*.15;
+  let k=0; ss.forEach((h,i)=>{ if(h.getBoundingClientRect().top<=L) k=i; });
+  if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-2) k=ss.length-1;   // al final de todo, la última
+  nav.querySelectorAll('.rail i').forEach((x,i)=>x.classList.toggle('on',i===k));
+  nav.querySelectorAll('.partes-l button').forEach((b,i)=>{ if(i===k) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+  const b=nav.querySelector('.partes-b'); if(b && ss[k]) b.setAttribute('aria-label','Partes de la hora: '+nombreParte(ss[k]));
+}
+function abrirPartes(si){
+  const nav=$('#partes'); if(!nav || nav.hidden) return;
+  if(!si && !_partes.abierto) return;
+  _partes.abierto=si; nav.classList.toggle('abierta',si);
+  const l=nav.querySelector('.partes-l'), b=nav.querySelector('.partes-b'); if(!l||!b) return;
+  l.hidden=!si; b.setAttribute('aria-expanded',si);
+  if(si){ _partes.desde=Date.now(); const c=l.querySelector('[aria-current]')||l.querySelector('button'); if(c){ c.scrollIntoView({block:'nearest'}); c.focus({preventScroll:true}); } }
+  else _partes.cerro=Date.now();
+}
+function irAParte(id){
+  const h=document.getElementById(id); abrirPartes(false); if(!h) return;
+  const t=$('#top'), r=h.getBoundingClientRect(), sube=r.top<0;
+  // al subir vuelve la barra de arriba: el título queda debajo de ella; al bajar, la barra se esconde
+  const off=(sube && t && !t.hidden ? t.getBoundingClientRect().height : 0)+12;
+  const quieto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:Math.max(0, window.scrollY+r.top-off), behavior:quieto?'auto':'smooth'});
+  h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});   // VoiceOver sigue desde ahí
+}
+document.addEventListener('pointerdown',e=>{ if(_partes.abierto && !e.target.closest('#partes')) abrirPartes(false); },true);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && _partes.abierto){ abrirPartes(false); const b=$('#partes .partes-b'); if(b) b.focus(); } });
+
+/* Lo que se está leyendo, para que no se corra al cambiar una opción (traducción, Cantado | Recitado, tamaño de letra…;
+   Juana, 1/12/2026). La línea de lectura es el borde de arriba del texto visible (debajo de la barra, si se ve). Se guarda
+   la sección y, dentro de ella, el bloque y la parte del bloque que están en esa línea; si al redibujar la sección tiene
+   otros bloques (por ejemplo, partitura en lugar de texto), la proporción dentro de la sección. */
+function lineaLectura(){ const t=$('#top'); return (t && !t.hidden && !t.classList.contains('oculta') ? Math.max(0,t.getBoundingClientRect().bottom) : 0)+24; }
+function bloquesHora(){ return [...document.querySelectorAll('#main article.hora > *')]; }
+function marcaLectura(){
+  const L=lineaLectura(), bs=bloquesHora(); if(!bs.length) return null;
+  let i=bs.findIndex(b=>b.getBoundingClientRect().bottom>L); if(i<0) i=bs.length-1;
+  let s=i; while(s>0 && !(bs[s].matches('h2.sec[id]'))) s--;
+  let e=i+1; while(e<bs.length && !bs[e].matches('h2.sec[id]')) e++;
+  const r=bs[i].getBoundingClientRect(), r0=bs[s].getBoundingClientRect(), r1=(bs[e-1]||bs[i]).getBoundingClientRect();
+  return {L, sec:bs[s].id||null, si:s, off:i-s, n:e-s, frac:r.height?(L-r.top)/r.height:0, fsec:(r1.bottom-r0.top)?(L-r0.top)/(r1.bottom-r0.top):0};
+}
+function volverALectura(m){
+  const bs=bloquesHora(); if(!bs.length) return;
+  let s=m.sec ? bs.findIndex(b=>b.id===m.sec) : -1; if(s<0) s=Math.min(m.si, bs.length-1);
+  let e=s+1; while(e<bs.length && !bs[e].matches('h2.sec[id]')) e++;
+  const L=m.L; let objetivo;   // la misma línea que al marcar (la barra puede haberse escondido al desplazar)
+  if(e-s===m.n){ const r=bs[s+m.off].getBoundingClientRect(); objetivo=r.top+m.frac*r.height; }
+  else { const r0=bs[s].getBoundingClientRect(), r1=bs[e-1].getBoundingClientRect(); objetivo=r0.top+m.fsec*(r1.bottom-r0.top); }
+  const d=objetivo-L; if(Math.abs(d)>1) window.scrollBy(0,d);
 }
 // Desplegable del modo (salmos y cántico evangélico de Laudes y Vísperas): vale para esta hora de este día
 document.addEventListener('change',e=>{
@@ -1246,6 +1320,8 @@ document.addEventListener('click',e=>{
   const onOff=x=>x?'activado':'desactivado';
   switch(a){
     case 'cerrar': cerrar(); break;
+    case 'partes': abrirPartes(!_partes.abierto); break;
+    case 'irparte': irAParte(v); break;
     case 'difuntos': hoja('Oficio de difuntos', `<p class="rub">Con todos los textos del Oficio de difuntos, en lugar de los del día.</p><ul class="horas">${[['oficio','Oficio de lectura'],['laudes','Laudes'],['tercia','Tercia'],['sexta','Sexta'],['nona','Nona'],['visperas','Vísperas']].map(([id,n])=>`<li class="disp"><button data-act="abrirdif" data-v="${id}"><span class="n">${n}</span><span class="h"></span><span class="chev">${CHEV(1)}</span></button></li>`).join('')}</ul>`); break;
     case 'invtog': if(S.hora==='laudes') S.invLaudes=(S.invLaudes===false); else S.invOficio=!S.invOficio;
       { const sigue=()=>{ cargarDia(); guardar(); render(); };
@@ -1315,11 +1391,13 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
 // Barras que se esconden al bajar y vuelven al subir
+window.addEventListener('scroll',()=>{ if(_partes.abierto && Date.now()-_partes.desde>300) abrirPartes(false); if(!_partes.raf) _partes.raf=requestAnimationFrame(()=>{ _partes.raf=0; partesActual(); }); },{passive:true});
 let yAnt=0; window.addEventListener('scroll',()=>{ const y=window.scrollY; const bajar=y>yAnt && y>120; if(S.vista==='hora'){ $('#top').classList.toggle('oculta',bajar); } yAnt=y; },{passive:true});
 // En la hora, tocar el texto muestra u oculta la barra. No cuenta si se está seleccionando texto
 // ni si se toca algo que hace otra cosa (botones, enlaces, desplegables, hojas).
 $('#main').addEventListener('click',e=>{
   if(S.vista!=='hora' || e.target.closest('a,button,select,input,label,summary,[data-act],[data-chg]')) return;
+  if(Date.now()-_partes.cerro<400) return;   // ese toque cerró el índice de partes
   const sel=window.getSelection&&window.getSelection(); if(sel && !sel.isCollapsed) return;
   $('#top').classList.toggle('oculta');
 });

@@ -280,7 +280,32 @@ svg.Exsurge .translation,svg.Exsurge .translation tspan{fill:var(--glosa)!import
 @media (min-width:720px){.capa{align-items:center}.sheet{border-radius:var(--r-2)}}
 @keyframes velo{from{opacity:0}to{opacity:1}}
 @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.sheet,.capa,.entra-sig,.entra-ant{animation:none}.toast{transition:none}.top,.barra{transition:none}}
+/* ---------- Índice de las partes de la hora (1/12/2026) ----------
+   Pestaña pegada al borde derecho: una rayita por parte, la actual en rojo. Discreta (sin texto, semitransparente);
+   al tocarla, la lista de las partes flota a su izquierda. Mide 23 px de ancho (cabe en el margen); la zona táctil, 36 × 44 px como mínimo. */
+.partes{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:15;padding-right:env(safe-area-inset-right,0px)}
+.partes[hidden]{display:none}
+.partes-b{display:flex;align-items:center;justify-content:flex-end;min-width:36px;min-height:44px;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rail{display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding:10px 4px 10px 6px;border:1px solid var(--line);border-right:0;border-radius:var(--r-1) 0 0 var(--r-1);
+  background:color-mix(in srgb,var(--paper) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:.7;transition:opacity .2s ease}
+.rail i{display:block;width:8px;height:2px;border-radius:1px;background:var(--line2);transition:width .2s ease,background-color .2s ease}
+.rail i.on{width:12px;background:var(--rubric)}
+.partes-b:hover .rail,.partes-b:focus-visible .rail,.partes.abierta .rail{opacity:1}
+.partes-b:focus-visible{outline:none}.partes-b:focus-visible .rail{outline:2px solid var(--rubric);outline-offset:2px}
+.partes-l{position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);width:max-content;min-width:180px;max-width:min(280px,calc(100vw - 72px));
+  max-height:min(72vh,560px);overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--line);border-radius:var(--r-2);
+  background:var(--paper);box-shadow:0 12px 32px var(--sombra);animation:partes-entra .18s ease}
+.partes-l[hidden]{display:none}
+:root[data-theme="dark"] .partes-l{background:#161616}
+:root[data-theme="dark"] .rail{background:color-mix(in srgb,#161616 85%,transparent)}
+.partes-l ul{list-style:none;margin:0;padding:0}
+.partes-l button{display:flex;align-items:center;width:100%;min-height:44px;padding:4px 14px;border:0;border-radius:10px;background:none;text-align:left;
+  font-family:var(--sans);font-size:var(--f-ui);line-height:1.25;color:var(--ink);cursor:pointer}
+.partes-l button:hover{background:var(--surface)}
+.partes-l button[aria-current]{color:var(--rubric);background:var(--rubric-soft);font-weight:600}
+@keyframes partes-entra{from{opacity:0;transform:translateY(-50%) scale(.96)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@media (prefers-contrast:more){.rail{opacity:1;border-color:var(--line2)}.rail i{background:var(--muted)}}
+@media (prefers-reduced-motion:reduce){.sheet,.capa,.entra-sig,.entra-ant{animation:none}.toast{transition:none}.top,.barra{transition:none}.partes-l{animation:none}.rail,.rail i{transition:none}}
 .sheet-h{display:flex;align-items:center;gap:8px;padding:14px max(16px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--line)}
 /* manija: indica que la hoja se puede deslizar hacia abajo para cerrarla; en pantallas anchas la hoja va centrada y no la lleva */
 .asa{flex:none;width:36px;height:5px;border-radius:3px;background:var(--line2);margin:7px auto 0}
