@@ -51,6 +51,7 @@ function papeles(fecha, hora, compl){
     const l0=(ls[0]||{}).t||'';
     if(/^Pater noster/.test(l0)) continue;
     if(/^[℣℟]\./.test(l0)){ P.vrs.push(ls); continue; }   // versículo (después de la salmodia o de la lectura breve)
+    if(b.a==='in-ipsa-ecclesia'){ P.oracionDentro=ls; continue; }   // Dedicación: la oración «en la iglesia dedicada»
     if(/^Or[ée]mus\.?$/.test(l0) || (ls.length && ls[0].p && !/^(Benedic|Dóminus|Noctem)/.test(l0))){ P.oracion=ls; continue; }
     if(/^(Benedicámus|Dóminus nos|Noctem)/.test(l0)) continue;   // conclusión: la de la app (gregoriano, con traducción)
   }
@@ -106,6 +107,10 @@ function oracion(ls){
 function armar(r, fecha, hora, opc){
   if(!r || !hay(fecha) || !cargado(fecha)) return r;
   const P=papeles(fecha, hora, opc&&opc.complementaria); if(!P) return r;
+  // Modo Comunes (Dedicación): la oración es siempre la del común (en la Hora intermedia el día trae la de la feria),
+  // y la del caso «en la iglesia dedicada» si se eligió ese caso
+  if(opc && opc.comun){ const PL=papeles(fecha, 'laudes'); const o=opc.dentro ? (PL&&PL.oracionDentro)||P.oracionDentro : PL&&PL.oracion;
+    if(o){ const ls=o.slice(); if(/^(tercia|sexta|nona)$/.test(hora) && !/^Or[ée]mus/.test((ls[0]||{}).t||'')) ls.unshift({t:'Orémus.', p:true}); P.oracion=ls; } }
   const W=window, Lh=W[{laudes:'LAUDES',visperas:'VISPERAS',oficio:'OFICIO',tercia:'INTERMEDIA',sexta:'INTERMEDIA',nona:'INTERMEDIA'}[hora]];
   const esSalmos=hora==='completas' ? W.BASE.salmos : (Lh&&Lh.salmos)||{};
   const latinos=hora==='completas' ? W.BASE.completas.latinos : (Lh&&Lh.latinos)||{};
@@ -178,8 +183,8 @@ function armar(r, fecha, hora, opc){
   }
   // secciones que quedaron vacías (Te Deum que el latín no trae)
   const limpio=out.filter((s,i)=>!(s.k==='sec' && s.id==='tedeum' && !(out[i+1] && out[i+1].k!=='sec')));
-  // Oficio de difuntos: el título y la nota son los del Oficio de difuntos, no los del 2 de noviembre de donde sale el latín
-  if(opc && opc.difuntos) return {...r, latin:true, mismo:true, secciones:limpio, gloria:{...r.gloria, la:GLORIA_LA}};
+  // Oficio de difuntos y Comunes: el título y la nota son los de la app, no los del día de Breviarium de donde sale el latín
+  if(opc && (opc.difuntos || opc.comun)) return {...r, latin:true, mismo:true, secciones:limpio, gloria:{...r.gloria, la:GLORIA_LA}};
   return {...r, latin:true, mismo, secciones:limpio, gloria:{...r.gloria, la:GLORIA_LA},
     dia:{...r.dia, titulo:P.cel||r.dia.titulo, nota: mismo ? '' : `En latín se reza lo del calendario general: ${P.cel}.`}};
 }

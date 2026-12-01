@@ -250,8 +250,14 @@ def hora(piezas, a):
                 B.append(b)
         elif tipo == 'PRECES' and not alt:
             B.append(preces(p))
-        elif tipo in ('ORATIO', 'ORATIO CONCLUSIVA') and not alt:
-            if not any(b.get('_oracion') for b in B):
+        elif tipo in ('ORATIO', 'ORATIO CONCLUSIVA') and (not alt or re.match(r'(In ipsa|Extra ipsam) Ecclésia', alt)):
+            # Dedicación: «Extra ipsam Ecclésiam dedicatam» es la del uso diario (Letrán); la de «In ipsa Ecclésia
+            # dedicata» va aparte, marcada, para el caso «en la iglesia dedicada» del modo Comunes
+            if alt.startswith('In ipsa'):
+                b = oracion(p)
+                b['alternativa'] = 'in-ipsa-ecclesia'
+                B.append(b)
+            elif not any(b.get('_oracion') for b in B):
                 b = oracion(p)
                 b['_oracion'] = True
                 B.append(b)

@@ -124,15 +124,19 @@ function cargarDia(){
   D=enEspanol(D); DH=enEspanol(DH);
   if(SOLO_LA()){ const f=S.fecha, L=window.Latin;
     // Oficio de difuntos: las horas latinas del 2 de noviembre (Breviarium); Completas, las del día (1/12/2026)
-    const fh=MODO.difuntos ? (window.BASE.latin_difuntos||f) : f;
+    // Comunes: solo la Dedicación tiene latín (el 9/11/2027 de Breviarium), sin I Vísperas ni Hora intermedia (ese día
+    // Breviarium da en la Hora intermedia la salmodia y las antífonas de la feria)
+    const LC=window.BASE.latin_comunes||{}, intermedia=/^(tercia|sexta|nona)$/.test(S.hora);
+    const fc=MODO.comun && !MODO.comun.primeras && !intermedia ? LC[MODO.comun.id] : null;
+    const fh=MODO.difuntos ? (window.BASE.latin_difuntos||f) : fc || f;
     const nota=(x,a)=>x && {...x, dia:{...x.dia, nota:a}};
     const sinLatin='No hay texto latino para esta fecha (por ahora, del 29 de noviembre de 2026 al 30 de noviembre de 2027): va como «Español y latín».';
     const falta=[f, fh].filter((x,i,a)=>a.indexOf(x)===i && L.hay(x) && !L.cargado(x));
     if(falta.length) Promise.all(falta.map(cargarLatin)).then(()=>{ if(S.fecha===f){ cargarDia(); refrescarHoja(); } }, ()=>toast('No se pudo cargar el latín. Revisá la conexión.', 6000));
     else {
       D = L.hay(f) && L.tieneDia(f) ? L.armar(D, f, 'completas') : nota(D, sinLatin);
-      if(DH) DH = MODO.comun ? nota(DH, 'Los Comunes de los santos todavía no están en latín: van como «Español y latín».')
-        : L.hay(fh) && L.tieneDia(fh) ? L.armar(DH, fh, S.hora, {complementaria:!!S.compl, difuntos:MODO.difuntos}) : nota(DH, sinLatin);
+      if(DH) DH = MODO.comun && !fc ? nota(DH, MODO.comun.id==='dedicacion' ? (intermedia ? 'La Hora intermedia' : 'Las I Vísperas')+' del Común de la dedicación todavía no '+(intermedia?'está':'están')+' en latín: va'+(intermedia?'':'n')+' como «Español y latín».' : 'Este común todavía no está en latín (por ahora, solo el de la dedicación): va como «Español y latín».')
+        : L.hay(fh) && L.tieneDia(fh) ? L.armar(DH, fh, S.hora, {complementaria:!!S.compl, difuntos:MODO.difuntos, comun:!!fc, dentro:!!(fc && /iglesia dedicada/i.test(MODO.comun.n||'') && !/fuera/i.test(MODO.comun.n||''))}) : nota(DH, sinLatin);
     } }
   S._marDia={}; // la antífona mariana elegida a mano vale solo para ese día
 }
