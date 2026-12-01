@@ -181,6 +181,8 @@ def procesar(ruta):
     s = s[i:]
     s = re.sub(r'<(script|style)\b.*?</\1>', '', s, flags=re.S)
     s = re.sub(r'<!--.*?-->', '', s, flags=re.S)   # lo que el sitio esconde (Te Deum, «Allelúia» fuera de Pascua…)
+    s = re.sub(r'<([a-zA-Z/][^>]*)>', lambda m: '<' + re.sub(r'\s+', ' ', m.group(1)) + '>', s)   # etiquetas partidas en dos renglones
+    s = re.sub(r'<font size=-1 color=(["\'])#FF0000\1>(.*?)</font>', r'<font color="#FF0000"><font size=-1>\2</font></font>', s, flags=re.S)
     f = s.find("<p class=pouzetisk style='margin:40")
     if f > 0:
         s = s[:f]

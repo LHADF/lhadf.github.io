@@ -122,13 +122,18 @@ function cargarDia(){
   if(DH && MODO.opc) DH={...DH, alts:MODO.opc.alts};
   if(DH && MODO.comun) DH={...DH, comun:true, alts:MODO.comun.alts, dia:{...DH.dia, titulo:MODO.comun.titulo, grado:MODO.comun.grado, nota:''}};
   D=enEspanol(D); DH=enEspanol(DH);
-  if(SOLO_LA()){ const f=S.fecha;
-    const sinLatin=()=>{ const a='No hay texto latino para esta fecha (por ahora, del 29 de noviembre de 2026 al 30 de noviembre de 2027): va como «Español y latín».';
-      if(D) D={...D, dia:{...D.dia, nota:a}}; if(DH) DH={...DH, dia:{...DH.dia, nota:a}}; };
-    if(!window.Latin.hay(f)) sinLatin();
-    else if(!window.Latin.cargado(f)) cargarLatin(f).then(()=>{ if(S.fecha===f){ cargarDia(); refrescarHoja(); } }, ()=>toast('No se pudo cargar el latín. Revisá la conexión.', 6000));
-    else if(!window.Latin.tieneDia(f)) sinLatin();
-    else { D=window.Latin.armar(D, f, 'completas'); if(DH) DH=window.Latin.armar(DH, f, S.hora, {complementaria:!!S.compl}); } }
+  if(SOLO_LA()){ const f=S.fecha, L=window.Latin;
+    // Oficio de difuntos: las horas latinas del 2 de noviembre (Breviarium); Completas, las del día (1/12/2026)
+    const fh=MODO.difuntos ? (window.BASE.latin_difuntos||f) : f;
+    const nota=(x,a)=>x && {...x, dia:{...x.dia, nota:a}};
+    const sinLatin='No hay texto latino para esta fecha (por ahora, del 29 de noviembre de 2026 al 30 de noviembre de 2027): va como «Español y latín».';
+    const falta=[f, fh].filter((x,i,a)=>a.indexOf(x)===i && L.hay(x) && !L.cargado(x));
+    if(falta.length) Promise.all(falta.map(cargarLatin)).then(()=>{ if(S.fecha===f){ cargarDia(); refrescarHoja(); } }, ()=>toast('No se pudo cargar el latín. Revisá la conexión.', 6000));
+    else {
+      D = L.hay(f) && L.tieneDia(f) ? L.armar(D, f, 'completas') : nota(D, sinLatin);
+      if(DH) DH = MODO.comun ? nota(DH, 'Los Comunes de los santos todavía no están en latín: van como «Español y latín».')
+        : L.hay(fh) && L.tieneDia(fh) ? L.armar(DH, fh, S.hora, {complementaria:!!S.compl, difuntos:MODO.difuntos}) : nota(DH, sinLatin);
+    } }
   S._marDia={}; // la antífona mariana elegida a mano vale solo para ese día
 }
 /* Solo español (Opciones → Lengua, 26/11/2026). Por defecto, como ADF: español y latín (invocación, Benedictus y

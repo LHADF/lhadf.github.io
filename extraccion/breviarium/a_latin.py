@@ -95,6 +95,7 @@ def bloque(titulo='', ref=None, sub=None, epigrafe=None, lineas=()):
 
 
 def ant_linea(txt):
+    txt = re.sub(r'\s*\(vel:[^)]*\)', '', txt)          # «(vel: Omnis spíritus… et Psalmus 150)»: rúbrica, no antífona
     return {'t': re.sub(r'\s+', ' ', txt).strip(), 'cursiva': True, 'estrofa': True}
 
 
@@ -131,8 +132,10 @@ def lectura(p, titulo):
 
 def responsorio(p):
     s = re.sub(r'<!--.*?-->', '', p['html'], flags=re.S)
-    ref = re.search(r'<div align=right><font[^>]*>([^<]+)</font></div>', s)
-    ls = versiculo(p['texto'].split('\n')[1 if ref else 0:])
+    s = re.split(r'<font color=["\']#FF0000["\']>Vel alia', s)[0]          # lo que sigue es otra lectura a elección
+    ref = re.search(r'<div align=right>(?:<font[^>]*>)?([^<]+)', s)
+    texto = re.split(r'\nVel alia', p['texto'])[0]
+    ls = versiculo(texto.split('\n')[1 if ref else 0:])
     for l in ls:
         l['t'] = re.sub(r'\s*\*\s*', '* ', l['t'])
     return bloque('Responsorium', sin_checo(ref.group(1).strip()) if ref else None, None, None, ls)
@@ -210,6 +213,13 @@ def hora(piezas, a):
         sec, tipo, alt = p['seccion'], p['tipo'], p['alternativa']
         if sec == 'INTRODUCTIO' or OP.match(p.get('celebracion', '')):
             continue
+        if tipo == 'HYMNUS' and re.match(r'Pro (uno|una|pluribus)', alt):
+            # Oficio de difuntos: la última estrofa según el caso; va la de «pro pluribus» (2 de noviembre)
+            if alt.startswith('Pro pluribus'):
+                h = next((b for b in reversed(B) if b['titulo'] == 'Hymnus'), None)
+                if h:
+                    h['lineas'] += limpio(renglones(p['html']))
+            continue
         if tipo == 'HYMNUS':
             if p['texto'].startswith('Te Deum'):
                 B.append(bloque('Canticum', None, None, None, renglones(p['html'])))
@@ -246,9 +256,13 @@ def hora(piezas, a):
                 b['_oracion'] = True
                 B.append(b)
         elif tipo in ('LECTIO PRIOR', 'LECTIO ALTERA') and not alt:
+            if B and B[-1]['titulo'] in ('Lectio prior', 'Lectio altera'):
+                B.append(bloque('Responsorium'))      # el sitio no trae ese responsorio: la app deja el suyo
             B.append(lectura(p, 'Lectio prior' if tipo == 'LECTIO PRIOR' else 'Lectio altera'))
         elif tipo == 'RESPONSORIUM' and not alt and sec == 'RESPONSORIUM':
-            B.append(responsorio(p))
+            # solo el primero después de cada lectura (los demás son de las lecturas «Vel alia»)
+            if B and B[-1]['titulo'] in ('Lectio prior', 'Lectio altera'):
+                B.append(responsorio(p))
     for b in B:
         b.pop('_evang', None)
         b.pop('_oracion', None)

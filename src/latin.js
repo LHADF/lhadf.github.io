@@ -172,12 +172,14 @@ function armar(r, fecha, hora, opc){
       igualLect[lect-1]=igual;
       out.push({k:'lecturala', ref:x.ref, sub:x.sub, verso:!x.ls.some(l=>l.p), ls:x.ls.map(l=>l.t), es:igual?es(s):null}); continue; }
     if(s.k==='resp' && /^lectura\d-r$/.test(sec||'')){ const x=P.resps[resp++]; const h=out[out.length-1]; if(h && h.k==='sec' && x) out[out.length-1]={...h, ref:x.ref||h.ref};
-      out.push(x ? {k:'vrla', l:vr(x.ls), es:igualLect[resp-1]===false?null:es(s.l&&s.l.es)} : s); continue; }
+      out.push(x && x.ls.length ? {k:'vrla', l:vr(x.ls), es:igualLect[resp-1]===false?null:es(s.l&&s.l.es)} : s); continue; }   // sin latín: el de la app
     if(s.k==='examen'){ out.push({...s, formulas:s.formulas.filter(f=>f.latin).concat(s.formulas.filter(f=>!f.latin))}); continue; }
     out.push(s);
   }
   // secciones que quedaron vacías (Te Deum que el latín no trae)
   const limpio=out.filter((s,i)=>!(s.k==='sec' && s.id==='tedeum' && !(out[i+1] && out[i+1].k!=='sec')));
+  // Oficio de difuntos: el título y la nota son los del Oficio de difuntos, no los del 2 de noviembre de donde sale el latín
+  if(opc && opc.difuntos) return {...r, latin:true, mismo:true, secciones:limpio, gloria:{...r.gloria, la:GLORIA_LA}};
   return {...r, latin:true, mismo, secciones:limpio, gloria:{...r.gloria, la:GLORIA_LA},
     dia:{...r.dia, titulo:P.cel||r.dia.titulo, nota: mismo ? '' : `En latín se reza lo del calendario general: ${P.cel}.`}};
 }

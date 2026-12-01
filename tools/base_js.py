@@ -191,6 +191,7 @@ def main():
         'oraciones': oraciones_oficio(),
         'espanol': espanol(),
         'latin_meses': latin(),   # «Solo latín»: meses con la hora latina de Universalis (src/carga/latin-AAAA-MM.js)
+        'latin_difuntos': '2027-11-02',   # «Solo latín», Oficio de difuntos: las horas latinas de ese día (Breviarium; 1/12/2026)
         'salmos': {k: v for k, v in ((os.path.basename(f)[:-5], leer(f)) for f in sorted(glob.glob(os.path.join(B, 'salmos', '*.yaml')))) if k in USADOS},
     }
     destino = os.path.join(RAIZ, 'src', 'datos', 'base.js')
