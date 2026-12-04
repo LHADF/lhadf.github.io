@@ -1047,6 +1047,11 @@ function himnosComun(comunes, id, nombre, sub, actual, hs){
   const l=opcionesComun(comunes, id, nombre, false, 'himno', sub).map(a=>a.t).filter(x=>typeof x==='string' && hs && hs[x]);
   return l.includes(actual) ? l.filter(x=>x!==actual) : [];
 }
-window.Completas={armar, diaCal, opcionesDia, conmemoraciones, sinConclusion, enRango, iso, deIso, masDias, ciclo, ilustracion, franjaHoraria, calendarios:CAL.calendarios,
+// Lo que muestra la tarjeta del inicio de un día: también los días de al lado, que asoman en el carrusel (4/12/2026)
+function tarjeta(fecha, region){
+  const hoy=diaCal(fecha, region); if(!hoy) return null;
+  return {titulo:hoy.n, tiempo:TIEMPO_TXT[hoy.t]||hoy.t, salterio:hoy.sal?`Semana ${ROMANO(hoy.sal)} del salterio`:'', color:hoy.c, grado:hoy.g, nota:hoy.nota, bio:hoy.bio};
+}
+window.Completas={armar, tarjeta, diaCal, opcionesDia, conmemoraciones, sinConclusion, enRango, iso, deIso, masDias, ciclo, ilustracion, franjaHoraria, calendarios:CAL.calendarios,
   _:{modo, marcarLectura, marcarPrece, marcarOracion, pausasOracion, partesOracion, tonoOracion, asteriscoAnt, comunConCaso, pasion, parecido, NO_GLORIA, sinGloriaResp, esGloriaLa, domPascua, COMUNES_SANTOS, comunSantos, opcionesComun, elegirComun, himnosComun, himnosLatinos, comunDelHimno, virgenMartir, dosComunes, delComunElegido, etiquetaComun,oracionElegida, textosPascua, notaHora, fuentesComun, fuenteFeria, tienePropio, deCelebracion, oracionComun, comunDe, esDoctor, comun, rubricaVale, enPascua, turno, alternativas, fechaClave, anioBienal, invocacionGabc, recInvocacion, gregPropio, enLineas, recitado, versosDe, oracionCase, pares, enVersos, DIAS, DIAS_TXT, MESES, TIEMPO_TXT, ROMANO}};   // para las otras horas (laudes.js)
 })();

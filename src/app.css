@@ -67,13 +67,35 @@ svg.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;st
 .dia .meta{border-top:1px solid var(--line2);padding-top:7px}
 .color{display:inline-flex;align-items:center;gap:6px}
 .color::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--col,var(--verde));box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent)}
-.navdia{display:flex;align-items:center;gap:6px;margin-bottom:-6px}
+/* Fila de arriba del inicio (4/12/2026): calendario a la izquierda, fecha centrada en la pantalla, «Hoy» (si no es hoy) y
+   los tres puntos a la derecha. Los dos lados miden lo mismo, así la fecha queda en el medio aunque aparezca «Hoy». */
+.navdia{display:grid;grid-template-columns:1fr minmax(0,max-content) 1fr;align-items:center;gap:4px;margin-bottom:-6px}
+.navdia .lado{display:flex;align-items:center;gap:2px;min-width:0}
+.navdia .lado.der{justify-content:flex-end}
+.navdia .calbtn{color:var(--ink2)}
+svg.ico-cal{width:21px;height:21px;stroke-width:1.4}
 .navdia .fecha{flex:1;min-width:0;text-align:center;font-family:var(--sans);font-size:var(--f-ui);color:var(--ink2);border:0;background:none;padding:8px 4px;min-height:44px;border-radius:var(--r-1);cursor:pointer}
 .navdia .fecha:hover{background:var(--surface)}
 /* Calendario del mes: número y, debajo, un globito del color litúrgico */
 .calmes{display:flex;flex-direction:column;gap:6px;touch-action:pan-y}
 /* Deslizar para pasar de día (tarjeta del inicio) o de mes (calendario): lo nuevo entra desde el lado del gesto */
-.portada .dia{touch-action:pan-y}
+/* Carrusel de la tarjeta (4/12/2026): ocupa el ancho de la pantalla y a cada costado asoma la tarjeta de ayer o de
+   mañana (--asoma), separada por --hueco. La pista sigue al dedo (--dx, app.js). */
+.carrusel{--asoma:10px;--hueco:13px;--ancho:calc(100cqw - 2*(var(--asoma) + var(--hueco)));container-type:inline-size;position:relative;
+  width:min(100vw, 100% + 48px);margin-left:calc((100% - min(100vw, 100% + 48px)) / 2);overflow:hidden;touch-action:pan-y}
+.pista{--dx:0px;display:flex;align-items:flex-start;column-gap:var(--hueco);transform:translateX(calc(var(--asoma) - var(--ancho) + var(--dx)));will-change:transform}
+.pista>.dia{flex:0 0 var(--ancho);width:var(--ancho)}
+.dia.vacia{background:none}
+/* Flechas: a la altura de la tarjeta, chicas y grises, en el hueco entre la tarjeta y la de al lado (no tapan el
+   título ni el arco). Se tocan en 44 × 44 px desde el borde de la pantalla. */
+.paso{position:absolute;margin:0;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;
+  padding:0;border:0;background:none;color:var(--muted);cursor:pointer;z-index:1}
+.paso[hidden]{display:none}
+.paso{transition:opacity .15s}.carrusel.arrastra .paso{opacity:0}
+.paso-ant{left:0;justify-content:flex-start;padding-left:calc(var(--asoma) + var(--hueco)/2 - 8px)}
+.paso-sig{right:0;justify-content:flex-end;padding-right:calc(var(--asoma) + var(--hueco)/2 - 8px)}
+.paso .ico{width:16px;height:16px;stroke-width:1.7;flex:none}
+.paso:focus-visible{outline:none}.paso:focus-visible .ico{outline:2px solid var(--rubric);outline-offset:3px;border-radius:4px}
 .entra-sig{animation:entra-sig .22s ease-out}
 .entra-ant{animation:entra-ant .22s ease-out}
 @keyframes entra-sig{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}

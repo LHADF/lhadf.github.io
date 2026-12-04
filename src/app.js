@@ -1029,8 +1029,8 @@ function nombreVisperas(){
   return (hoy.dom || hoy.sol) ? 'II Vísperas' : 'Vísperas';
 }
 // Imagen de la tarjeta: la que toca al día y a la franja horaria (completas.js); si no hay, el coro
-function iluHTML(){
-  const i=window.ILU_DIR && window.ILUS ? CP.ilustracion(S.fecha, SEL(), CP.franjaHoraria(new Date())) : null;
+function iluHTML(f){
+  const i=window.ILU_DIR && window.ILUS ? CP.ilustracion(f||S.fecha, SEL(), CP.franjaHoraria(new Date())) : null;
   const url=i==null ? window.ILU : window.ILU_DIR+window.ILUS.img[i]+'.webp', alt=i==null ? 'Coro cantando' : window.ILUS.d[i];
   return `<span class="ilu" role="img" aria-label="${esc(alt)}" style="--ilu:url(${url})"></span>`;
 }
@@ -1054,8 +1054,9 @@ function tituloHTML(t){
   return esc(p.nombre)+(p.titulos?`<span class="tit">${esc(p.titulos)}</span>`:'');
 }
 // El título del día se achica hasta entrar en la tarjeta, que no cambia de proporción. Solo si ni al mínimo entra, la tarjeta crece.
-function ajustarTitulo(){
-  const dia=$('.dia'), txt=dia&&dia.querySelector('.txt'), h=txt&&txt.querySelector('h2'); if(!h) return;
+function ajustarTitulo(){ document.querySelectorAll('.portada .dia').forEach(ajustarTarjeta); }
+function ajustarTarjeta(dia){
+  const txt=dia.querySelector('.txt'), h=txt&&txt.querySelector('h2'); if(!h) return;
   dia.classList.remove('crece'); h.style.fontSize='';
   const raiz=parseFloat(getComputedStyle(document.documentElement).fontSize)||16, min=raiz*1.05;
   let t=parseFloat(getComputedStyle(h).fontSize);
@@ -1067,31 +1068,43 @@ function vigilarTitulo(){
   ajustarTitulo();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajustarTitulo);
   if(!vigiaTitulo && window.ResizeObserver){ let ancho=0; vigiaTitulo=new ResizeObserver(e=>{ const w=Math.round(e[0].contentRect.width); if(w!==ancho){ ancho=w; ajustarTitulo(); } }); }
-  const d=$('.dia'); if(vigiaTitulo&&d){ vigiaTitulo.disconnect(); vigiaTitulo.observe(d); }
+  const d=$('.carrusel'); if(vigiaTitulo&&d){ vigiaTitulo.disconnect(); vigiaTitulo.observe(d); }
 }
 // Íconos dibujados (como volver y los tres puntos): flechas y nota del día
 const CHEV=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
+// Calendario: liviano, para equilibrar los tres puntos del otro lado (trazo más fino y gris de dato; 4/12/2026)
+const ICO_CAL='<svg class="ico ico-cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.5" width="15" height="14" rx="3"/><path d="M4.5 10h15M8.75 3.75v3.5M15.25 3.75v3.5"/></svg>';
 const ICO_NOTA='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.7" r="1" fill="currentColor" stroke="none"/></svg>';
 function portadaHTML(){
   const r=R(); const esHoy=S.fecha===fechaHoy(), ahora=esHoy?horasAhora():[];
   // Fichas del día (lugar, feria, Santa María en sábado): solo cuando hacen falta; cada una se prende o se apaga.
   // La nota del día va en la tarjeta, al lado del tipo de celebración (26/11/2026).
-  const fc=fichasCal(), nota=(CP.diaCal(S.fecha, SEL())||{}).nota;
+  const fc=fichasCal();
   const cals=fc.length ? `<div class="cals" role="group" aria-label="Opciones de este día">${fc.map(c=>`<button class="cal${c.tipo==='dia'?' txt':''}" data-act="cal" data-v="${esc(c.id)}" aria-pressed="${c.on}" aria-label="${esc(c.txt===c.desc?c.txt:c.txt+': '+c.desc)}">${c.corto?`${esc(c.corto)}<span class="largo">${esc(c.txt.slice(c.corto.length))}</span>`:esc(c.txt)}</button>`).join('')}</div>` : '';
+  // Tarjeta de un día: la del día elegido y, a los costados, las de ayer y mañana, que asoman (carrusel; 4/12/2026).
+  // Las de los costados son solo imagen (inert): la del medio es la que se usa.
+  const tarjeta=(f, vecina)=>{
+    if(vecina && !CP.enRango(f)) return '<div class="dia vecina vacia" aria-hidden="true"></div>';
+    const t=CP.tarjeta(f, SEL()); if(!t) return '<div class="dia vecina vacia" aria-hidden="true"></div>';
+    return `<div class="dia${vecina?' vecina':' actual'}"${vecina?' aria-hidden="true" inert':''}>
+      <div class="txt">
+        <div><div class="hoy">${esc(t.grado)}${t.nota?`<button class="nota" data-act="nota" aria-label="Nota de este día">${ICO_NOTA}</button>`:''}</div><h2>${tituloHTML(t.titulo)}</h2></div>
+        <div class="meta"><span class="color" style="--col:${colorLit(t.color)}">${esc(t.tiempo)}</span>${t.salterio?`<span>${esc(t.salterio)}</span>`:''}${t.bio?'<button class="bio" data-act="bio">Síntesis biográfica</button>':''}</div>
+      </div>
+      <div class="arco">${iluHTML(f)}</div>
+    </div>`;
+  };
+  const fa=CP.masDias(S.fecha,-1), fs=CP.masDias(S.fecha,1);
   return `<div class="portada"><h1 class="vh">Liturgia de las Horas</h1>
     <div class="navdia">
-      <button class="iconbtn" data-act="dia" data-v="-1" aria-label="Día anterior">${CHEV(-1)}</button>
-      <button class="fecha" data-act="calendario" aria-label="Abrir el calendario">${esHoy?'Hoy, ':''}${esc(esHoy?r.fechaTxt.toLowerCase():r.fechaTxt)}</button>
-      <button class="iconbtn" data-act="dia" data-v="1" aria-label="Día siguiente">${CHEV(1)}</button>
-      ${esHoy?'':'<button class="hoybtn" data-act="hoy">Hoy</button>'}
-      <button class="iconbtn mas" data-act="opciones" aria-label="Opciones"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
+      <div class="lado"><button class="iconbtn calbtn" data-act="calendario" aria-label="Calendario">${ICO_CAL}</button></div>
+      <button class="fecha" data-act="calendario" aria-label="${esc((esHoy?'Hoy, ':'')+r.fechaTxt)}. Abrir el calendario">${esHoy?'Hoy, ':''}${esc(esHoy?r.fechaTxt.toLowerCase():r.fechaTxt)}</button>
+      <div class="lado der">${esHoy?'':'<button class="hoybtn" data-act="hoy">Hoy</button>'}<button class="iconbtn mas" data-act="opciones" aria-label="Opciones"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button></div>
     </div>
-    <div class="dia">
-      <div class="txt">
-        <div><div class="hoy">${esc(r.dia.grado)}${nota?`<button class="nota" data-act="nota" aria-label="Nota de este día">${ICO_NOTA}</button>`:''}</div><h2>${tituloHTML(r.dia.titulo)}</h2></div>
-        <div class="meta"><span class="color" style="--col:${colorLit(r.dia.color)}">${esc(r.dia.tiempo)}</span>${r.dia.salterio?`<span>${esc(r.dia.salterio)}</span>`:''}${(CP.diaCal(S.fecha, SEL())||{}).bio?'<button class="bio" data-act="bio">Síntesis biográfica</button>':''}</div>
-      </div>
-      <div class="arco">${iluHTML()}</div>
+    <div class="carrusel" role="group" aria-roledescription="carrusel" aria-label="Día">
+      <div class="pista">${tarjeta(fa,true)}${tarjeta(S.fecha,false)}${tarjeta(fs,true)}</div>
+      <button class="paso paso-ant" data-act="dia" data-v="-1" aria-label="Día anterior"${CP.enRango(fa)?'':' hidden'}>${CHEV(-1)}</button>
+      <button class="paso paso-sig" data-act="dia" data-v="1" aria-label="Día siguiente"${CP.enRango(fs)?'':' hidden'}>${CHEV(1)}</button>
     </div>
     ${cals}
     <div class="previas"><button data-act="oraciones">Oraciones antes y después del oficio</button></div>
@@ -1119,7 +1132,7 @@ function render(){
   $('#atras').hidden=!enHora; $('#top').hidden=!enHora;   // en el inicio no hay barra: los tres puntos van junto a la fecha
   $('#brand').innerHTML= enHora? `${esc(R().nombre||'Completas')}<small>${esc(D.fechaTxt)}</small>` : '<span class="vh">Liturgia de las Horas</span>';
   $('#main').innerHTML= enHora? `<article class="hora" lang="es">${horaHTML()}</article>` : portadaHTML();
-  if(!enHora) vigilarTitulo();
+  if(!enHora){ vigilarTitulo(); armarCarrusel(); }
   armarPartes();
   if(enHora){ if(!ajustarGlosas($('#main'))) reajustarGlosas(); deslizarElegidos($('#main')); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(reajustarGlosas); marcarLenguas($('#main')); pintar($('#main')); }
 }
@@ -1339,8 +1352,8 @@ document.addEventListener('change',e=>{
   const lim=CP.masDias(fechaHoy(),-7); for(const c of Object.keys(S.tonos)) if(c.slice(0,10)<lim) delete S.tonos[c];
   guardar(); refrescarHoja();
 });
-/* Deslizar el dedo: sobre la tarjeta del día, al día anterior o siguiente; en el calendario, al mes anterior o siguiente
-   (como las flechas). Hacia la izquierda, el siguiente. Solo gestos claramente horizontales: el desplazamiento vertical sigue igual. */
+/* Deslizar el dedo en el calendario: al mes anterior o siguiente (como las flechas). Hacia la izquierda, el siguiente.
+   Solo gestos claramente horizontales: el desplazamiento vertical sigue igual. La tarjeta del inicio es un carrusel (abajo). */
 function moverDia(n){
   const f=CP.masDias(S.fecha,n);
   if(!CP.enRango(f)){ toast('Fuera del calendario cargado', 6000); return false; }
@@ -1359,18 +1372,75 @@ let _toque=null, _deslizo=0;
 document.addEventListener('touchstart',e=>{
   _toque=null;
   if(e.touches.length!==1) return;
-  const z=e.target.closest('.portada .dia, #capa .calmes'); if(!z) return;
-  const t=e.touches[0]; _toque={x:t.clientX, y:t.clientY, t:Date.now(), mes:z.classList.contains('calmes')};
+  const z=e.target.closest('#capa .calmes'); if(!z) return;
+  const t=e.touches[0]; _toque={x:t.clientX, y:t.clientY, t:Date.now()};
 },{passive:true});
 document.addEventListener('touchend',e=>{
   const q=_toque; _toque=null; if(!q) return;
   const t=e.changedTouches[0], dx=t.clientX-q.x, dy=t.clientY-q.y;
   if(Math.abs(dx)<50 || Math.abs(dx)<1.5*Math.abs(dy) || Date.now()-q.t>800) return;
   const n=dx<0?1:-1; _deslizo=Date.now();
-  if(q.mes){ if(moverMes(n)) entrar($('#capa .calmes-g'), n); }
-  else if(moverDia(n)) entrar($('.portada .dia'), n);
+  if(moverMes(n)) entrar($('#capa .calmes-g'), n);
 },{passive:true});
 document.addEventListener('touchcancel',()=>{ _toque=null; },{passive:true});
+/* Carrusel de la tarjeta del inicio (4/12/2026). A los costados asoman las tarjetas de ayer y de mañana; la pista sigue
+   al dedo y, si se lleva más de un cuarto o se suelta rápido, termina de pasar al día de al lado (como las páginas del
+   iPhone); si no, vuelve. En los bordes del calendario cargado, resiste. Las flechas y ← → hacen el mismo paso. */
+const sinMovimiento=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let _pasando=false;
+function pistaDx(p, dx, ms, curva){
+  p.style.transition = ms ? `transform ${ms}ms ${curva||'cubic-bezier(.25,.8,.25,1)'}` : 'none';
+  p.style.setProperty('--dx', dx+'px');
+}
+function pasarDia(n, desde){
+  if(_pasando) return;
+  const a=document.activeElement, foco=a&&a.classList&&a.classList.contains('paso');
+  const mover=()=>{ moverDia(n); if(foco){ const b=$(`.carrusel .paso[data-v="${n}"]`)||$('.carrusel .paso:not([hidden])'); if(b&&!b.hidden) b.focus({preventScroll:true}); } };
+  const p=$('.carrusel .pista'), f=CP.masDias(S.fecha,n);
+  if(!p || !CP.enRango(f) || sinMovimiento()){ mover(); return; }
+  const act=p.querySelector('.actual'), paso=act.getBoundingClientRect().width+parseFloat(getComputedStyle(p).columnGap||8);
+  const resto=Math.abs(-n*paso-(desde||0)), ms=Math.round(Math.max(160, Math.min(320, resto*0.9)));
+  _pasando=true;
+  let listo=false; const fin=()=>{ if(listo) return; listo=true; _pasando=false; mover(); };
+  p.addEventListener('transitionend', fin, {once:true}); setTimeout(fin, ms+80);
+  requestAnimationFrame(()=>pistaDx(p, -n*paso, ms));
+}
+function armarCarrusel(){
+  const c=$('.carrusel'), p=c&&c.querySelector('.pista'); if(!p) return;
+  let x0=0, y0=0, dx=0, modo=null, vel=0, xAnt=0, tAnt=0, ancho=0;
+  const hay=n=>CP.enRango(CP.masDias(S.fecha,n));
+  c.addEventListener('touchstart', e=>{
+    if(e.touches.length!==1 || _pasando){ modo=null; return; }
+    const t=e.touches[0]; x0=xAnt=t.clientX; y0=t.clientY; tAnt=performance.now(); dx=0; vel=0; modo='?';
+    ancho=p.querySelector('.actual').getBoundingClientRect().width;
+  }, {passive:true});
+  c.addEventListener('touchmove', e=>{
+    if(!modo || modo==='v') return;
+    const t=e.touches[0], d=t.clientX-x0, dv=t.clientY-y0;
+    if(modo==='?'){
+      if(Math.abs(d)<8 && Math.abs(dv)<8) return;
+      modo = Math.abs(d)>Math.abs(dv) ? 'h' : 'v'; if(modo==='v') return;
+    }
+    if(e.cancelable) e.preventDefault();
+    const n=d<0?1:-1;
+    dx = hay(n) ? d : d/3;                     // en el borde del calendario, resiste
+    const now=performance.now(); if(now>tAnt){ vel=(t.clientX-xAnt)/(now-tAnt); xAnt=t.clientX; tAnt=now; }
+    c.classList.add('arrastra'); pistaDx(p, dx, 0);
+  }, {passive:false});
+  const suelta=()=>{
+    if(modo!=='h'){ modo=null; return; }
+    modo=null; _deslizo=Date.now(); c.classList.remove('arrastra');
+    const n=dx<0?1:-1, va = hay(n) && (Math.abs(dx)>ancho/4 || (Math.abs(vel)>.45 && Math.sign(vel)===Math.sign(dx) && Math.abs(dx)>20));
+    if(va) pasarDia(n, dx); else pistaDx(p, 0, 260);
+  };
+  c.addEventListener('touchend', suelta); c.addEventListener('touchcancel', suelta);
+}
+// ← → en la computadora: pasan de día en el inicio (si no hay una hoja abierta ni se está escribiendo)
+document.addEventListener('keydown', e=>{
+  if(S.vista==='hora' || $('#capa') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if(e.target.closest && e.target.closest('input,select,textarea')) return;
+  if(e.key==='ArrowLeft' || e.key==='ArrowRight'){ e.preventDefault(); pasarDia(e.key==='ArrowRight'?1:-1); }
+});
 // el toque con que termina un deslizamiento no abre lo que había debajo (un día del calendario, la síntesis biográfica)
 document.addEventListener('click',e=>{ if(Date.now()-_deslizo<400){ e.preventDefault(); e.stopPropagation(); } },true);
 
@@ -1410,7 +1480,7 @@ document.addEventListener('click',e=>{
     case 'calmes': if(moverMes(+v)){ const f=$(`#capa [data-act="calmes"][data-v="${v}"]`); if(f && !f.disabled) f.focus({preventScroll:true}); } break;
     case 'calhoy': _calMes=fechaHoy(); hojaCalendario(); break;
     case 'irdia': if(CP.enRango(v)){ S.fecha=v; cargarDia(); cerrar(); render(); } break;
-    case 'dia': moverDia(+v); break;
+    case 'dia': pasarDia(+v); break;
     case 'hoy': S.fecha=fechaHoy(); cargarDia(); render(); break;
     case 'cal': { const c=fichasCal().find(x=>x.id===v); if(!c) break;
       const d=SEL().dia;
