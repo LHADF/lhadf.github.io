@@ -112,7 +112,8 @@ function datosDia(ref, fecha, nota){
 const himno=(S, Hs, n, id, otros, lat)=>{ S.push({k:'sec', id:'himno', t:'Himno'});
   const op=(x,i)=>({id:i?id+'~'+i:id, n:x||'[falta el himno]', lang:'es', est:(Hs[x]||[]).map(e=>e.split('\n')), amen:''});
   S.push({k:'himno', es:true, efimera:!!(otros&&otros.length), opciones:[n, ...(otros||[])].map(op).concat(lat||[])}); };
-const oracion=(S, t, ref, hora)=>{ S.push({k:'sec', id:'oracion', t:'Oración'}); S.push({k:'prosa', es:true, t:{es:t||'[falta la oración]'}, amen:{es:'Amén.'}, orac:X.tonoOracion(ref, hora, X.modo.difuntos)}); };   // orac: tono, para las marcas (cantado)
+// En la Hora intermedia, «Oremos.» antes de la oración, como en el libro (Juana, 4/12/2026); en el Oficio, no
+const oracion=(S, t, ref, hora)=>{ S.push({k:'sec', id:'oracion', t:'Oración'}); if(hora==='intermedia') S.push({k:'oremos', es:true, t:{es:'Oremos.'}}); S.push({k:'prosa', es:true, t:{es:t||'[falta la oración]'}, amen:{es:'Amén.'}, orac:X.tonoOracion(ref, hora, X.modo.difuntos)}); };   // orac: tono, para las marcas (cantado)
 
 // ---------- Oficio de lectura ----------
 const CAMPOS_O=['himno','salmodia','versiculo','lectura1','resp1','lectura2','resp2','oracion'];

@@ -27,7 +27,7 @@ El mismo modo para todos los salmos y cánticos de la hora y para el cántico ev
 - Sin sinalefa ni elisiones: cada sílaba lleva su nota.
 - qu y gu (con u muda) son una consonante: POR-que, ex-qui-SI-tos. ch, ll y rr, también.
 - «Aleluia»: a-le-LU-ia (la i entre vocales es consonante). «Sión»: Si-ÓN, aguda de dos sílabas; «guió»: gui-Ó (lista `EXCEPCIONES`: «dió», grafía antigua, sigue siendo una sílaba).
-- Monosílabos átonos: los de `ATONOS`, según lo que la gramática considera más débil (CRU, 22/11/2026): artículos, preposiciones, conjunciones, relativos, pronombres átonos, posesivos antepuestos, «san», «don», «fray», «sor», «tan», los auxiliares «he», «has», «ha», «han» («que has **de** seguir»), las formas copulativas «es», «soy», «son» y la interjección «oh». Los demás verbos, los adverbios («no», «ya», «más»), los sustantivos, los adjetivos («gran») y los pronombres tónicos son fuertes. Las palabras de dos o más sílabas llevan siempre su acento («pa-» de «para» es fuerte).
+- Monosílabos átonos: los de `ATONOS`, según lo que la gramática considera más débil (CRU, 22/11/2026): artículos, preposiciones, conjunciones, relativos, pronombres átonos, posesivos antepuestos, «san», «don», «fray», «sor», «tan», los auxiliares «he», «has», «ha», «han» («que has **de** seguir»), las formas copulativas «es», «soy», «son» y la interjección «oh». «en» es siempre débil (D), no neutra: solo se acentúa donde se acentúa una débil (Juana, 4/12/2026). Los demás verbos, los adverbios («no», «ya», «más»), los sustantivos, los adjetivos («gran») y los pronombres tónicos son fuertes. Las palabras de dos o más sílabas llevan siempre su acento («pa-» de «para» es fuerte).
 
 ## Acento (reglas de CRU)
 
@@ -42,7 +42,7 @@ Tipos de sílaba: **F** (fuerte: la acentuada de su palabra), **D** (débil: inm
 Finales (posiciones desde el final: −1 la última): −2 F o N → −2 (…fd, «con ira»); −2 D y −3 F o N → −3 (…fdf, «tendrás razón»; …ndf, «sinceridad»); nunca antes de −3.
 
 **…ddf en la mediante (CRU, 22/11/2026):**
-- Si un pronombre tónico (yo, tú, él, mí, ti, sí) en −1 o −4, tomado como neutro, deja una neutra en −3 o −2, se acentúa esa: «¿No fui yo, **el** Señor?», «ansia **de** ti», «confío **en** ti».
+- Si un pronombre tónico (yo, tú, él, mí, ti, sí) en −1 o −4, tomado como neutro, deja una neutra en −3 o −2, se acentúa esa: «¿No fui yo, **el** Señor?», «ansia **de** ti» («confío en ti» ya no: «en» es débil, 4/12/2026).
 - Si no: en los modos de un acento en la mediante (2, 4, 5, 8, 6 alt.), la aguda («para juz**gar**», «bendecid al Se**ñor**», «miedo a **Dios**»); en los de dos acentos (1, 3, 6, 7), −2, aunque sea débil («**pa**ra **juz**gar», «servid al Se**ñor** con **te**mor»).
 - Mitad de dos sílabas con la última fuerte: en los modos de un acento la aguda («Se**ñor**»); en los de dos, la primera, sin segundo acento.
 

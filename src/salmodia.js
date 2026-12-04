@@ -252,11 +252,14 @@ const CONFIG={atonasDebiles:false};
 // Dos fuertes seguidas: en español quedan las dos fuertes y se prefiere la acentuación grave («Señor Dios» → «ñor»),
 // en la mediante, la cadencia y la flexa (CRU, 22/11/2026; antes la segunda mandaba y la primera era débil).
 // En latín sigue mandando la segunda, como en Chant Tools.
+// Monosílabos átonos que son siempre débiles, no neutros: solo se acentúan donde se acentúa una débil («en»; Juana, 4/12/2026)
+const DEBILES_ES=new Set(['en']);
 function clasificar(s, lang){
   const f=new Array(s.length).fill(false);
   if(lang==='es') s.forEach((x,i)=>{ f[i]=!!x.f; });
   else for(let i=s.length-1;i>=0;i--) f[i]= !!s[i].f && !f[i+1];
-  return s.map((x,i)=> f[i] ? 'F' : ((CONFIG.atonasDebiles && x.atona) || f[i-1] || f[i+1]) ? 'D' : 'N');
+  const debil=x=>lang==='es' && x.mono && x.atona && DEBILES_ES.has(String(x.t).toLowerCase());
+  return s.map((x,i)=> f[i] ? 'F' : ((CONFIG.atonasDebiles && x.atona) || debil(x) || f[i-1] || f[i+1]) ? 'D' : 'N');
 }
 // Pronombres tónicos que según el contexto pueden contar como neutros (CRU, 22/11/2026)
 const AMBIGUOS=new Set(['yo','tú','él','mí','ti','sí']);

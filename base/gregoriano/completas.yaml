@@ -227,7 +227,7 @@ marianas:
   salve_simple:
     titulo: Salve Regina
     partitura: salve-regina-simple.gabc
-    cortes: [4, 6, 6, 6, 4, 4, 7, 6, 5, 8]   # palabras latinas por renglón, cuando va recitada
+    cortes: [2, 2, 2, 4, 3, 3, 3, 3, 4, 4, 4, 3, 3, 3, 5, 4, 4]   # palabras latinas por renglón, cuando va recitada (cortes de Juana, 4/12/2026)
     traduccion: &salve
       - Salve, = Salve,
       - Regína, = Reina,
@@ -283,12 +283,12 @@ marianas:
   salve_solemne:
     titulo: Salve Regina
     partitura: salve-regina-solemne.gabc
-    cortes: [4, 6, 6, 6, 4, 4, 7, 6, 5, 8]   # palabras latinas por renglón, cuando va recitada
+    cortes: [2, 2, 2, 4, 3, 3, 3, 3, 4, 4, 4, 3, 3, 3, 5, 4, 4]   # palabras latinas por renglón, cuando va recitada (cortes de Juana, 4/12/2026)
     traduccion: *salve
   sub_tuum:
     titulo: Sub tuum præsídium
     partitura: sub-tuum-praesidium.gabc
-    cortes: [4, 3, 6, 7, 4]   # palabras latinas por renglón, cuando va recitada
+    cortes: [4, 3, 2, 4, 4, 3, 4]   # palabras latinas por renglón, cuando va recitada (cortes de Juana, 4/12/2026)
     traduccion:
       - Sub tuum = Bajo tu
       - præsídium = amparo
@@ -313,7 +313,7 @@ marianas:
   ave_simple:
     titulo: Ave Regina cælórum (simple)
     partitura: ave-regina-caelorum-simple.gabc
-    cortes: [3, 3, 4, 6, 3, 3, 4, 5]   # palabras latinas por renglón, cuando va recitada
+    cortes: [3, 3, 2, 2, 6, 3, 3, 4, 5]   # palabras latinas por renglón, cuando va recitada (cortes de Juana, 4/12/2026)
     traduccion: &ave
       - Ave, = Salve,
       - Regína = Reina
@@ -346,12 +346,12 @@ marianas:
   ave_solemne:
     titulo: Ave Regina cælórum (solemne)
     partitura: ave-regina-caelorum-solemne.gabc
-    cortes: [3, 3, 4, 6, 3, 3, 4, 5]   # palabras latinas por renglón, cuando va recitada
+    cortes: [3, 3, 2, 2, 6, 3, 3, 4, 5]   # palabras latinas por renglón, cuando va recitada (cortes de Juana, 4/12/2026)
     traduccion: *ave
   alma_simple:
     titulo: Alma Redemptóris Mater
     partitura: alma-redemptoris-simple.gabc
-    cortes: [3, 5, 3, 6, 5, 3, 4, 6, 2]   # palabras latinas por renglón, cuando va recitada
+    cortes: [3, 5, 3, 2, 4, 3, 2, 3, 4, 3, 3, 2]   # palabras latinas por renglón, cuando va recitada (cortes de Juana, 4/12/2026)
     traduccion: &alma
       - Alma = Santa
       - Redemptóris = del Redentor
@@ -392,7 +392,7 @@ marianas:
   alma_solemne:
     titulo: Alma Redemptóris Mater
     partitura: alma-redemptoris-solemne.gabc
-    cortes: [3, 5, 3, 6, 5, 3, 4, 6, 2]   # palabras latinas por renglón, cuando va recitada
+    cortes: [3, 5, 3, 2, 4, 3, 2, 3, 4, 3, 3, 2]   # palabras latinas por renglón, cuando va recitada (cortes de Juana, 4/12/2026)
     traduccion: *alma
   regina_caeli_simple:
     titulo: Regína cæli

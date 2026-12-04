@@ -296,6 +296,13 @@ function nombreVersion(){
 // final que se une a la palabra siguiente va en cursiva, y entre las palabras, un espacio común
 const sinalefas=h=>h.replace(/(\p{L})([^\p{L}\s<]*)‿/gu,'<i class="sin">$1</i>$2 ').replace(/‿/g,' ');
 const capiHTML=ch=>`<span class="capi">${esc(ch)}</span>`;
+// Capitular en la primera letra de unos renglones ya armados (Pater noster; Juana, 4/12/2026): la letra sale del primer
+// renglón y va delante, flotando a lo alto de dos renglones (con la traducción interlineal, el primero y su traducción)
+function capitularLn(ls){
+  let cap='';
+  const l0=String(ls[0]||'').replace(/^((?:<[^>]+>)*)(\p{L})/u, (x,tags,ch)=>{ cap=ch; return tags; });
+  return cap ? capiHTML(cap)+[l0, ...ls.slice(1)].join('') : ls.join('');
+}
 function capiTxt(t){ const s=String(t||''), m=/^\p{L}/u.exec(s); return m ? capiHTML(m[0])+esc(s.slice(m[0].length)) : esc(s); }
 // Lectura breve con capitular y con la flexa (†) y el metro (*) para salmodiarla (CP._.marcarLectura).
 // Las marcas van solo en el modo cantado; recitada, el texto llano (Juana, 27/11/2026)
@@ -415,9 +422,9 @@ function versosHTML(versos, modo, cod, lang, desde, glosas, ent, cruz){
     return `<p class="v">${ls.map((l,k)=>`<span class="${claseRenglon(l,k)}">${sinSigue(l)}</span>${gs&&gs[k]?`<span class="gl ${k?'h2':'h1'}">${esc(gs[k])}</span>`:''}`).join('')}</p>`;
   }).join('');
 }
-// Frases en versalitas dentro de un verso (25/11/2026): «sanctum nomen eius» del Magníficat. La versalita conserva las marcas
+// Frases en versalitas dentro de un verso (25/11/2026): «et sanctum nomen eius» del Magníficat (con «et» desde el 4/12/2026). La versalita conserva las marcas
 // de la pauta (negrita del acento, cursiva de la preparación). Devuelve los índices de las palabras que van en versalitas.
-const VERSALITAS=[['sanctum','nomen','eius']];
+const VERSALITAS=[['et','sanctum','nomen','eius']];
 function versalitas(ws){
   const n=ws.map(w=>w.replace(/\*\*|_/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-zæœ]/g,'')), out=new Set();
   for(const f of VERSALITAS) for(let i=0;i+f.length<=n.length;i++) if(f.every((x,j)=>n[i+j]===x)) f.forEach((x,j)=>out.add(i+j));
@@ -474,7 +481,7 @@ function salmoHTML(sal){
   const glP=(r.gloria[keyP]||r.gloria.la), glS=keyS?(r.gloria[keyS]):null;
   const cod=tonoDe(sal);
   // Se canta pautado y con partitura: en latín, siempre; en español, en Laudes y Vísperas (los que traen modo), si se canta
-  const canta = sal.es ? !!sal.modo && CANTA() : S.canto;
+  const canta = sal.es ? !!sal.modo && CANTA() : S.canto && CANTA();   // recitado, también el latín va sin pautas (Juana, 4/12/2026)
   const modo=canta? S.salmos : 'texto';
   let h=`<div class="salmo-h"><div class="cab"><span class="t">${esc(cita(t.p))}</span>${sal.ref?`<span class="ref">${esc(sal.ref)}</span>`:''}${sal.modo&&canta?selectorModo(sal):''}</div>${lema&&lema.p?`<span class="lema">${esc(lema.p)}</span>`:''}</div>`;
   // Cántico Ap 19: «Aleluia» al principio y al final de cada estrofa; cantado, también en medio y doble al final. En negrita (todos).
@@ -708,11 +715,11 @@ function himnoHTML(sec){
   // Himno latino recitado: cada verso con su traducción literal debajo (si la traducción está activa)
   if(o.lat){
     const gl=t=>S.trad?`<span class="gl">${esc(t)}</span>`:'', num=o.est.length>1 && o.num!==false;
-    // capitular en la primera estrofa, como en los himnos en español; con la traducción, abarca el primer verso y su
+    // capitular en la primera estrofa, como en los himnos en español, y con su «1.» (Juana, 4/12/2026); con la traducción, abarca el primer verso y su
     // traducción (dos renglones); sin ella, los dos primeros versos (26/11/2026)
     const c0=[...(o.est[0]&&o.est[0][0]||'')][0]||'', capi=/^\p{L}$/u.test(c0) && o.est[0][0].length>1, lado=S.trad?1:2;
     return h+`<div class="himno lat${num?'':' sin-num'}">`+o.est.map((e,ie)=>{ const c=capi&&ie===0;
-      return `<p class="est${c?' capi-on':''}">${num&&!c?`<span class="num">${ie+1}.</span>`:''}${c?capiHTML(c0):''}${e.map((l,il)=>`<span class="ln${c&&il<lado?' c':''}">${esc(c&&!il?l.slice(c0.length):l)}</span>${gl(o.lit[ie][il])}`).join('')}</p>`; }).join('')
+      return `<p class="est${c?' capi-on':''}">${num?`<span class="num">${ie+1}.</span>`:''}${c?capiHTML(c0):''}${e.map((l,il)=>`<span class="ln${c&&il<lado?' c':''}">${esc(c&&!il?l.slice(c0.length):l)}</span>${gl(o.lit[ie][il])}`).join('')}</p>`; }).join('')
       +(o.amen?`<p class="est amen-fin"><b>${esc(o.amen)}</b>${gl('Amén.')}</p>`:'')+'</div>'+(o.rub?`<p class="rub">${esc(o.rub)}</p>`:'');
   }
   // rubGreg: rúbrica del himno gregoriano (si la base la trae); cantado, arriba de la primera nota
@@ -739,7 +746,7 @@ function himnoHTML(sec){
   const capi=o.id!=='tedeum2' && est.length && /^\p{L}/u.test(est[0][0]||'') && (est[0][0]||'').length>1;
   h+=`<div class="himno${numerar?'':' sin-num'}">`+est.map((e,ie)=>{
     const c=capi && ie===0;
-    return `<p class="est${c?' capi-on':''}">${numerar&&!c?`<span class="num">${ie+1}.</span>`:''}${c?capiHTML([...e[0]][0]):''}${e.map((l,il)=>`<span class="ln${c&&il<(GL?1:2)?' c':''}">${sinalefas(esc(c&&!il?l.slice([...l][0].length):l))}</span>${GL?`<span class="gl">${esc(GL[ie][il])}</span>`:''}`).join('')}</p>`; }).join('')+(amen?`<p class="est amen-fin"><b>${esc(amen)}</b></p>`:'')+'</div>';
+    return `<p class="est${c?' capi-on':''}">${numerar?`<span class="num">${ie+1}.</span>`:''}${c?capiHTML([...e[0]][0]):''}${e.map((l,il)=>`<span class="ln${c&&il<(GL?1:2)?' c':''}">${sinalefas(esc(c&&!il?l.slice([...l][0].length):l))}</span>${GL?`<span class="gl">${esc(GL[ie][il])}</span>`:''}`).join('')}</p>`; }).join('')+(amen?`<p class="est amen-fin"><b>${esc(amen)}</b></p>`:'')+'</div>';
   return h;
 }
 // Invitatorio de los domingos del Tiempo Ordinario: gregoriano si se canta (salvo que se elija en español)
@@ -961,14 +968,14 @@ function horaHTML(){
           if(sec.esLineas){   // solo español
             const ls=sec.esLineas.map(l=>{ const k=l.indexOf(' * ');
               return k<0 ? `<span class="ln todos">${esc(l)}</span>` : `<span class="ln">${esc(l.slice(0,k))} <span class="sg">*</span> <span class="todos">${esc(l.slice(k+3))}</span></span>`; });
-            h+=(sec.intro?`<p>${esc(sec.intro)}</p>`:'')+`<p class="rec renglones">${ls.join('')}</p>`; break; }
+            h+=(sec.intro?`<p>${esc(sec.intro)}</p>`:'')+`<p class="rec renglones capi-on">${capitularLn(ls)}</p>`; break; }
           const uno=ps=> S.trad ? interHTML(ps) : marcas(ps.map(x=>x[0]).join(' '));
           const ls=(sec.lineas||[sec.pares]).map(l=>{
             const k=l.findIndex(x=>/^\*/.test(x[0]));
             if(k<0) return `<span class="ln todos">${uno(l)}</span>`;
             const a=l.slice(0,k), b=l.slice(k).map((x,i)=>i?x:[x[0].replace(/^\*\s*/,''),x[1]]);
             return `<span class="ln">${uno(a)} <span class="sg">*</span> <span class="todos">${uno(b)}</span></span>`; });
-          h+=(sec.intro?`<p>${esc(sec.intro)}</p>`:'')+`<p class="rec renglones${S.trad?' il':''}">${ls.join('')}</p>`; break; }
+          h+=(sec.intro?`<p>${esc(sec.intro)}</p>`:'')+`<p class="rec renglones capi-on${S.trad?' il':''}">${capitularLn(ls)}</p>`; break; }
       case 'conclusion': {
         const o=sec.opciones.find(x=>x.id===S.concl)||sec.opciones[0];
         h+=`<div class="opciones desliza" role="group" aria-label="Conclusión">${sec.opciones.map(x=>`<button data-act="concl" data-v="${x.id}" aria-pressed="${x===o}">${esc(x.n)}</button>`).join('')}</div>`+vrHTML(o)+(o.despues?recitadoHTML(o.despues):''); break; }

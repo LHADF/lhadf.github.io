@@ -277,7 +277,7 @@ test('texto recitado: renglones con sentido (Gloria, Salve, Pater noster)', () =
   for (const g of Object.values(B.completas.gregoriano.invocacion).filter(x => typeof x === 'string')) assert.match(g, /DE\([^)]*\)us\([^)]*\) ✠\([,;]\) in/)   // la cruz, bajo la pausa: la pausa queda en medio de las notas;
   assert.equal(secc('2026-11-05', 'vr')[0].rec[0].pares[1][0], '✠ in adiutórium');
   const salve = ln(secc('2026-11-05', 'mariana')[0].opciones[0].rec[0].versos);
-  assert.equal(salve.length, 10); assert.equal(salve[4], 'in hac lacrimárum valle.'); assert.equal(salve.at(-1), 'O clemens: O pia: O dulcis Virgo María.');
+  assert.equal(salve.length, 17); assert.equal(salve[8], 'in hac lacrimárum valle.'); assert.equal(salve.at(-1), 'O dulcis Virgo María.');   // cortes de Juana (4/12/2026)
   const pn = ln(secL('2026-11-10', 'pater')[0].lineas);
   assert.equal(pn.length, 12); assert.equal(pn[4], 'sicut in cælo, et in terra.'); assert.equal(pn[9], 'debitóribus nostris;'); assert.equal(pn[0], 'Pater noster, * qui es in cælis,'); assert.equal(pn.at(-1), 'sed líbera nos a malo.');
   for (const m of Object.values(B.completas.gregoriano.marianas))   // los cortes cubren todo el texto
@@ -1070,4 +1070,21 @@ test('conmemoraciones: Cuaresma y 17 al 24 de diciembre, con los textos del sant
   // Vísperas del 21 de diciembre: la antífona del santo, no la «Oh»
   const V = conSanto(W.Visperas, '2026-12-21', 'San Pedro Canisio, presbítero y doctor de la Iglesia');
   assert.match(V.secciones.find(s => s.k === 'ant' && s.id === 'ab').t.es, /doctor admirable/);
+});
+
+// ---------- Correcciones del 4/12/2026 (Juana) ----------
+test('Hora intermedia: «Oremos.» antes de la oración (en el Oficio, no)', () => {
+  const W = ctx.window;
+  for (const h of ['Tercia', 'Sexta', 'Nona']) {
+    const S = W[h].armar('2026-12-09', '').secciones, i = S.findIndex(s => s.k === 'sec' && s.id === 'oracion');
+    assert.equal(S[i + 1].k, 'oremos', h);
+  }
+  assert.ok(!W.Oficio.armar('2026-12-09', '').secciones.some(s => s.k === 'oremos'));
+});
+test('Adviento (hasta el 16/12): los dos himnos en Laudes y Vísperas, siempre en el mismo orden', () => {
+  const ns = (H, f) => H.armar(f, 'ARG').secciones.find(s => s.k === 'himno').opciones.filter(o => o.lang === 'es').map(o => o.n);
+  for (const f of ['2026-11-29', '2026-12-01', '2026-12-02', '2026-12-05']) {
+    assert.equal(ns(LA, f).join(' / '), 'Ven, Señor, no tardes / Una clara voz resuena', f);
+    assert.equal(ns(VI, f).join(' / '), 'Éste es el tiempo en que llegas / Jesucristo, Palabra del Padre', f);
+  }
 });

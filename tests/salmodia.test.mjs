@@ -82,7 +82,10 @@ test('agudas en la mediante (CRU, 22/11/2026): un acento, la aguda sin juntar no
   }
   assert.equal(ac('servid al Señor con temor, * y nada más.', '8G'), 'mor');
   assert.equal(ac('servid al Señor con temor, * y nada más.', '3a'), 'ñor te');
-  assert.equal(ac('confío en ti, * y nada más.', '8G'), 'en');                 // pronombre tónico tomado como neutro
+  // «en» es débil, no neutra (Juana, 4/12/2026): con un acento, la aguda; con dos, −2 (débil, como último recurso)
+  assert.equal(ac('confío en ti, * y nada más.', '8G'), 'ti');
+  assert.equal(ac('confío en ti, * y nada más.', '3a'), 'fí en');
+  assert.deepEqual(S.clasificar(S.plano(S.palabras('estrado en tus pies', 'es')), 'es'), ['D', 'F', 'D', 'D', 'D', 'F']);
   assert.equal(ac('el camino que has de seguir, * y nada más.', '8G'), 'de');
   assert.equal(ac('Mi alma tiene ansia de ti, * mi carne tiene sed.', '3a'), 'an de');      // dos acentos: «[an]sia [de] ti»
   assert.equal(ac('Mi alma tiene ansia de ti, * mi carne tiene sed.', '8G'), 'de');

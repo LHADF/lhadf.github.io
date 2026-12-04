@@ -155,6 +155,8 @@ function propio(hora, fecha, region){
 // Himno en gregoriano (base/gregoriano/himnos.yaml), como opción después del himno en español: domingos del Tiempo
 // Ordinario y de Adviento sin otra celebración (en el Ordinario, según la semana del salterio: I Vísperas, Laudes y
 // II Vísperas) y algunas celebraciones por nombre (Vísperas: también las I). ref: el día del oficio (en las I Vísperas, mañana).
+// Los dos himnos de Adviento (hasta el 16 de diciembre) en Laudes y en Vísperas, en el orden del I domingo de Adviento
+const HIMNOS_ADVIENTO={laudes:['Ven, Señor, no tardes','Una clara voz resuena'], visperas:['Éste es el tiempo en que llegas','Jesucristo, Palabra del Padre']};
 function himnoGregoriano(hora, ref, primeras, GH){
   if(!GH || !ref) return null;
   const C=GH.cuando, dom=ref.dom && ref.n===ref.fer;
@@ -221,6 +223,10 @@ function armar(hora, fecha, region){
           rec:X.recInvocacion(trInv)});
 
   sec('himno','Himno');
+  // Adviento hasta el 16 de diciembre: sync alterna dos himnos por día; van los dos, siempre en el mismo orden, y se elige
+  // en la hora (Juana, 4/12/2026)
+  const ADV=HIMNOS_ADVIENTO[hora];
+  if(ADV && !P._himnos && ADV.includes(P.himno)){ P.himno=ADV[0]; P._himnos=ADV.slice(1); }
   const H=L.himnos[P.himno]||[];
   // El himno en español va primero; el gregoriano del día, como opción (la elección se recuerda: «greg» vale para todos los días que lo tienen)
   const HG=himnoGregoriano(hora, hoy, primeras, GL.himnos);
