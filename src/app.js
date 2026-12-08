@@ -652,10 +652,12 @@ function vrHTML(sec){
   return `<div class="vr">${ln('℣',v)}${ln('℟',r)}</div>`;
 }
 // Oración (docs/laudes.md, «Oración»): cantada, con los signos del tono del día en los lugares de la pausa mayor y
-// de la subdivisión, y en la conclusión (CP._.marcarOracion); recitada, el texto llano, sin signos (Juana, 27/11/2026)
+// de la subdivisión, y en la conclusión (CP._.marcarOracion); recitada, el texto llano, sin signos (Juana, 27/11/2026).
+// Ocultos por ahora también cantada (Juana, 8/12/2026): MARCAS_ORACION en false; las pausas se siguen calculando.
+const MARCAS_ORACION=false;
 function oracionHTML(sec){
   const t=txt(sec.t), amen=sec.amen?` <span class="amen"><span class="k">℟.</span> <b>${esc(txt(sec.amen).p)}</b></span>`:'';
-  const tr=CP._.marcarOracion(t.p, sec.orac), canta=CANTA();
+  const tr=CP._.marcarOracion(t.p, sec.orac), canta=CANTA() && MARCAS_ORACION;
   const cuerpo=tr.map(x=>esc(x.t)+(canta&&x.sg?`&nbsp;<span class="${x.sg==='|'?'k pausa':'k'}">${x.sg}</span>`:'')).join(' ');
   return `<p${canta?` data-tono="${sec.orac}"`:''}>${cuerpo}${amen}</p>`+(t.s?`<p class="gl">${esc(t.s)}</p>`:'');
 }
