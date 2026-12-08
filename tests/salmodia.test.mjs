@@ -258,16 +258,17 @@ test('modo de la salmodia: uno por semana del salterio y otro por domingo', () =
   assert.equal(LA.modoDe({ sal: 2 }, '2026-11-24'), '4g');
   assert.equal(LA.modoDe({ sal: 3 }, '2026-12-01'), '5a');
   assert.equal(LA.modoDe({ sal: 4 }, '2026-11-12'), '8G');
-  assert.equal(LA.modoDe({ sal: 2, sol: 1 }, '2026-11-24'), '4g');   // solemnidad en martes de la II: el modo de la semana (CRU)
+  assert.equal(LA.modoDe({ sal: 2, sol: 1 }, '2026-11-24'), '3a');   // solemnidad en martes de la II: el modo del domingo II (Juana, 8/12/2026)
   // días sin semana del salterio (CRU)
   const dia = f => CP.diaCal(f, '');
+  assert.equal(LA.modoDe(dia('2026-12-08'), '2026-12-08'), '3a');   // Inmaculada, martes de la II de Adviento (salterio II): el del domingo II, no 4 g
   assert.equal(LA.modoDe(dia('2026-12-25'), '2026-12-25'), '1g');   // Navidad
   assert.equal(LA.modoDe(dia('2027-01-06'), '2027-01-06'), '1g');   // tiempo de Navidad (Epifanía)
   assert.equal(LA.modoDe(dia('2027-03-28'), '2027-03-28'), '1g');   // Domingo de Pascua
   assert.equal(LA.modoDe(dia('2027-03-31'), '2027-03-31'), '1g');   // octava de Pascua
   assert.equal(LA.modoDe(dia('2027-03-26'), '2027-03-26'), '4g');   // Viernes Santo
   assert.equal(LA.modoDe(dia('2027-03-27'), '2027-03-27'), '4g');   // Sábado Santo
-  assert.equal(LA.modoDe(dia('2027-05-06'), '2027-05-06'), '4g');   // Ascensión en jueves: feria de su semana (II)
+  assert.equal(LA.modoDe(dia('2027-05-06'), '2027-05-06'), '3a');   // Ascensión en jueves: domingo de su semana (II), por ser solemnidad
   assert.equal(LA.modoDe(dia('2027-05-16'), '2027-05-16'), '6F');   // Pentecostés: domingo de su semana (III)
   // en las horas: el mismo modo para todos los salmos, los cánticos y el cántico evangélico
   assert.equal(m('2026-11-18'), '2D');

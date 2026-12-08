@@ -18,7 +18,7 @@ Motor: `src/salmodia.js` (tonos de jgabc, de B. Bloomfield). Pruebas: `tests/sal
 | III | 6 F | 5 a |
 | IV | 7 a | 8 G |
 
-El mismo modo para todos los salmos y cánticos de la hora y para el cántico evangélico. Las I Vísperas llevan el del domingo. Las solemnidades siguen el ritmo de la semana en que caen (CRU): en martes de la semana II, el de las ferias de la II. Días que el calendario deja sin semana del salterio (CRU): la Ascensión y Pentecostés, la semana en que caen, contada de domingo a sábado (en domingo, el modo de ese domingo; la Ascensión en jueves, el de las ferias); el tiempo de Navidad (de Navidad al Bautismo) y Pascua con su octava, modo 1 g; Viernes y Sábado Santo, modo 4 g.
+El mismo modo para todos los salmos y cánticos de la hora y para el cántico evangélico. Las I Vísperas llevan el del domingo. Las solemnidades que caen entre semana toman el modo del domingo de su semana (Juana, 8/12/2026; antes, CRU: el de las ferias): en martes de la semana II, el del domingo II (3 a). Días que el calendario deja sin semana del salterio (CRU): la Ascensión y Pentecostés, la semana en que caen, contada de domingo a sábado con el modo del domingo de esa semana (también la Ascensión en jueves, por ser solemnidad); el tiempo de Navidad (de Navidad al Bautismo) y Pascua con su octava, modo 1 g; Viernes y Sábado Santo, modo 4 g.
 
 **Desplegable:** junto al título de cada salmo y del cántico evangélico, «Modo …» en rojo con un desplegable (el del día primero; después, en «Modos», los que se cantan: 1g, 2, 3a, 4g, 5, 6, 7a, 8G; el resto, en «Más modos»). El cambio vale para esa pieza en esa hora de ese día (`S.tonos`, se guardan los de la última semana).
 
