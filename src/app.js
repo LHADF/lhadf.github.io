@@ -1255,7 +1255,9 @@ const textoBajar=()=>_bajando ? `Guardando… ${_bajando.hechos} de ${_bajando.t
 function grupoApp(){
   if(!conSW()) return '';
   const fecha=S.sinConexion ? CP.deIso(S.sinConexion).toLocaleDateString('es-AR') : '';
-  const pc=!instalada() && document.fullscreenEnabled;
+  // el interruptor, donde se puede y la app no abrió ya en pantalla completa (también en la app instalada en Android que
+  // todavía abre con la barra: el manifest nuevo tarda en llegarle)
+  const pc=document.fullscreenEnabled && (!!document.fullscreenElement || !matchMedia('(display-mode: fullscreen)').matches);
   return `<div class="grupo"><h3>App</h3>
     ${_instalar?`<p class="hint">Cervus queda como una app más, con su ícono, y abre sin conexión.</p><p><button class="btn" data-act="instalar">Instalar Cervus</button></p>`
       : !instalada() && esIOS() ? `<p class="hint">Para tenerla como una app más, con su ícono y en pantalla completa: en Safari, Compartir → «Agregar a inicio».</p>` : ''}
@@ -1567,7 +1569,8 @@ document.addEventListener('click',e=>{
     case 'menos': case 'mas': { const z=Math.min(2,Math.max(.8,Math.round((S.zoom+(a==='mas'?.1:-.1))*10)/10)); if(z===S.zoom) break; S.zoom=z; cambio(); break; }
     case 'instalar': if(_instalar){ const p=_instalar; _instalar=null; cerrar(); p.prompt(); } break;
     case 'sinconexion': guardarSinConexion(); break;
-    case 'pantalla': (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({navigationUI:'hide'}))
+    case 'pantalla': S.pantalla=!document.fullscreenElement; guardar();
+      (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({navigationUI:'hide'}))
       .catch(()=>toast('Este navegador no deja usar la pantalla completa.', 4000)).finally(()=>setTimeout(()=>{ if($('#capa')) hojaOpciones(); },150)); break;
     case 'idioma': if((S.idioma||'adf')===v) break; S.idioma=v; cargarDia(); cambio(); break;   // «Solo latín»: si falta el mes, cargarDia lo baja y vuelve a dibujar
     case 'theme': if(S.theme===v) break; S.theme=v; guardar(); aplicarTema(); reabrir(); break;   // sin aviso
@@ -1583,6 +1586,10 @@ $('#main').addEventListener('mousedown',e=>{ if(e.detail>1 && S.vista==='hora') 
 document.addEventListener('scroll',e=>{ const f=e.target; if(f.classList&&f.classList.contains('desliza')) f.classList.toggle('mas', f.scrollLeft+f.clientWidth<f.scrollWidth-2); },true);
 let _rz; window.addEventListener('resize',()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(S.vista==='hora'){ ajustarGlosas($('#main')); pintar($('#main')); } },250); });
 
+// Pantalla completa elegida (S.pantalla): el navegador la suelta al cerrar o recargar y solo deja volver a pedirla con un
+// toque, así que se pide otra vez en el primer toque (Juana, 11/12/2026)
+document.addEventListener('pointerup',()=>{ if(S.pantalla && document.fullscreenEnabled && !document.fullscreenElement
+  && !matchMedia('(display-mode: fullscreen)').matches) document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{}); },true);
 // App instalable: el service worker (sw.js, de armar.py) guarda la app para abrirla sin conexión.
 // No en el Artifact (sin ILU_DIR) ni abierta como archivo.
 if(window.ILU_DIR && 'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))
