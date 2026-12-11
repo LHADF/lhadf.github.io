@@ -1581,7 +1581,9 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
 window.addEventListener('scroll',()=>{ if(_partes.abierto && Date.now()-_partes.desde>300) abrirPartes(false); if(!_partes.raf) _partes.raf=requestAnimationFrame(()=>{ _partes.raf=0; partesActual(); }); },{passive:true});
 let yAnt=0; window.addEventListener('scroll',()=>{ const y=window.scrollY; const bajar=y>yAnt && y>120; if(S.vista==='hora'){ $('#top').classList.toggle('oculta',bajar); } yAnt=y; },{passive:true});
 // Tocar el texto no muestra ni oculta la barra: solo desliza (Juana, 11/12/2026)
-// Tocar dos o tres veces seguidas no selecciona palabras ni párrafos (arrastrar o mantener apretado sí selecciona).
+// Tocar dos o tres veces seguidas no selecciona palabras ni párrafos; mantener apretado tampoco (user-select en app.css), ni
+// abre el menú del sistema en las pantallas táctiles (Juana, 11/12/2026)
+document.addEventListener('contextmenu',e=>{ if(matchMedia('(pointer: coarse)').matches && !e.target.closest('input,textarea')) e.preventDefault(); });
 $('#main').addEventListener('mousedown',e=>{ if(e.detail>1 && S.vista==='hora') e.preventDefault(); });
 document.addEventListener('scroll',e=>{ const f=e.target; if(f.classList&&f.classList.contains('desliza')) f.classList.toggle('mas', f.scrollLeft+f.clientWidth<f.scrollWidth-2); },true);
 let _rz; window.addEventListener('resize',()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(S.vista==='hora'){ ajustarGlosas($('#main')); pintar($('#main')); } },250); });
