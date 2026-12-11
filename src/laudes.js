@@ -63,6 +63,15 @@ function propio(hora, fecha, region){
       const AS=TD.antifonas ? TD : (/diciembre$/.test(X.fechaClave(fRef)) && L.tiempo[`${X.DIAS_TXT[d.getDay()]} antes del 24 de diciembre`]);
       if(!TD.salmodia && S0 && AS && AS.antifonas) P.salmodia = S0.map((g,i)=>({...g, ant: AS.antifonas[i]||g.ant}));
     }
+    // Domingos III y IV de Adviento desde el 17 de diciembre (rúbricas del libro; 11/12/2026): la antífona del cántico
+    // evangélico, la del día del mes. El III domingo el 17, también las preces y el himno desde el 17; el IV domingo el 24,
+    // todo lo del 24 (en Laudes). Antes, la base traía como «ciclo B» lo que sync dio un año en que caían el 17 y el 24.
+    const TDd=!primeras && dom && /^(III|IV) Domingo de Adviento/.test(ref.fer) && L.tiempo[X.fechaClave(fRef)];
+    if(TDd){ const dd=d.getDate();
+      if(dd===24){ capa(TDd); if(TDd.antifonas && S0) P.salmodia=S0.map((g,i)=>({...g, ant:TDd.antifonas[i]||g.ant})); }
+      else { if(TDd[CE]) P[CE]=TDd[CE];
+        if(dd===17){ for(const c of ['preces','padrenuestro_intro']) if(TDd[c]!=null) P[c]=TDd[c];
+          const FP=L.tiempo['Feria privilegiada de Adviento']; if(FP && FP.himno) P.himno=FP.himno; } } }
     const salmodiaPropia=!!((T1&&T1.salmodia)||(T2&&T2.salmodia)||(TD&&TD.salmodia));
     let santo=null, nota='';
     const adf0=DIF ? {comun:'difuntos'} : COM ? {comun:COM.id} : (L.adf||{})[ref.n]||{};

@@ -23,8 +23,17 @@ function capas(L, fecha, sel, campos, hora){
   capa((L.salterio['semana_'+(ref.sal||1)]||L.salterio.semana_1)[dia]);
   const cic=window.Laudes.ciclo(fecha), T1=L.tiempo[ref.fer], T2=L.tiempo[`${ref.fer} (${cic})`];
   capa(T1); capa(T2);
-  const TD=d.getDay()!==0 ? L.tiempo[X.fechaClave(fecha)] : null;   // días con fecha propia en el tiempo (17 al 24 de diciembre, 7 al 12 de enero), nunca en domingo
-  capa(TD);
+  // Domingos III y IV de Adviento desde el 17 de diciembre (rúbricas del libro; 11/12/2026): en el Oficio, el versículo, las
+  // lecturas y los responsorios del día del mes (el III domingo el 17, también el himno desde el 17); el IV domingo el 24,
+  // en el Oficio también la oración, y la Hora intermedia, la del 24
+  const advDom=!DIF && !COM && d.getDay()===0 && d.getMonth()===11 && d.getDate()>=17 && /^(III|IV) Domingo de Adviento/.test(ref.fer||'');
+  const TD=d.getDay()!==0 ? L.tiempo[X.fechaClave(fecha)] : advDom ? L.tiempo[X.fechaClave(fecha)] : null;   // días con fecha propia en el tiempo (17 al 24 de diciembre, 7 al 12 de enero)
+  if(!advDom) capa(TD);
+  else if(TD){
+    const c24=d.getDate()===24, cs=hora==='oficio' ? ['versiculo','lectura1','resp1','lectura2','resp2'].concat(c24?['oracion']:[]) : c24 ? campos : [];
+    for(const c of cs) if(TD[c]!=null) P[c]=TD[c];
+    if(hora==='oficio' && d.getDate()===17){ const FP=L.tiempo['Feria privilegiada de Adviento']; if(FP && FP.himno) P.himno=FP.himno; }
+  }
   // Ciclo bienal de la primera lectura del Oficio: la entrada del tiempo dice de qué año es la suya («anio») y trae la del otro
   const TB=[TD, T2, T1].find(x=>x && x.otro_anio);
   if(TB && P.lectura1===TB.lectura1 && TB.anio!==X.anioBienal(fecha, ref)){ P.lectura1=TB.otro_anio.lectura1; if(TB.otro_anio.resp1) P.resp1=TB.otro_anio.resp1; }

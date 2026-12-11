@@ -520,43 +520,8 @@ III Domingo de Adviento «Gaudete»:
   lectura:
     ref: Rm 13, 11b-12
     texto: Ya es hora que despertéis del sueño, pues la salud está ahora más cerca que cuando abrazamos la fe. La noche va pasando, el día está encima; desnudémonos, pues, de las obras de las tinieblas y vistámonos de las armas de la luz.
-III Domingo de Adviento «Gaudete» (A):
   inv_ant: Al Rey que viene, al Señor que se acerca, venid, adorémosle.
   himno: Ven, Señor, no tardes
-  ant_benedictus: 'Habiéndose enterado Juan en la cárcel de las obras de Cristo, envió a sus discípulos a que le preguntasen: «¿Eres tú el que ha de venir o hemos de esperar a otro?»'
-  preces:
-    intro: 'Oremos a Dios Padre, que nos concede la gracia de esperar la revelación de nuestro Señor Jesucristo, y digámosle confiados:'
-    preces:
-    - - Santifica, Señor, todo nuestro ser, alma y cuerpo,
-      - y guárdanos libres de culpa hasta el día de la venida de tu Hijo.
-    - - Haz que durante este día caminemos en santidad
-      - y llevemos una vida justa y religiosa.
-    - - Haz que nos revistamos de nuestro Señor Jesucristo
-      - y que nos llenemos del Espíritu Santo.
-    - - Concédenos, Señor, que vivamos siempre preparados
-      - para el día de la manifestación gloriosa de tu Hijo.
-    respuesta: Muéstranos, Señor, tu misericordia.
-  padrenuestro_intro: 'Como nos enseñó el Salvador, nos atrevemos a decir:'
-III Domingo de Adviento «Gaudete» (B):
-  inv_ant: El Señor está cerca, venid adorémosle.
-  himno: La pena que la tierra soportaba
-  ant_benedictus: Entended que el reino de Dios está ya cerca; os aseguro que no tardará.
-  preces:
-    intro: 'Oremos a Dios Padre, que trazó desde antiguo un plan de salvación para su pueblo, y digámosle:'
-    preces:
-    - - Oh Dios, que prometiste a tu pueblo un vástago que haría justicia,
-      - vela por la santidad de tu Iglesia.
-    - - Inclina, oh Dios, el corazón de los hombres a tu palabra
-      - y afianza la santidad de tus fieles.
-    - - Por tu Espíritu consérvanos en el amor,
-      - para que podamos recibir la misericordia de tu Hijo que se acerca.
-    - - Haz que nos mantengamos firmes, Dios de clemencia,
-      - hasta el día de la manifestación de nuestro Señor Jesucristo.
-    respuesta: Guarda a tu pueblo, Señor.
-  padrenuestro_intro: 'Pidamos ahora con grande confianza la venida del reino de Dios, con las palabras que Cristo nos enseñó:'
-III Domingo de Adviento «Gaudete» (C):
-  inv_ant: Al Rey que viene, al Señor que se acerca, venid, adorémosle.
-  himno: Una clara voz resuena
   ant_benedictus: 'Habiéndose enterado Juan en la cárcel de las obras de Cristo, envió a sus discípulos a que le preguntasen: «¿Eres tú el que ha de venir o hemos de esperar a otro?»'
   preces:
     intro: 'Oremos a Dios Padre, que nos concede la gracia de esperar la revelación de nuestro Señor Jesucristo, y digámosle confiados:'
@@ -791,7 +756,6 @@ Viernes de la III semana de Adviento:
   oracion: Que tu gracia, Señor, nos prepare y nos acompañe siempre a los que esperamos anhelantes la venida de tu Hijo, a fin de que obtengamos los auxilios nicesarios para la vida presente y para llegar con felicidad a la futura. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 IV Domingo de Adviento:
   himno: Que viene Cristo repiten
-IV Domingo de Adviento (A):
   inv_ant: El Señor está cerca, venid adorémosle.
   salmodia:
   - ant: 'Tocad la trompeta en Sión, porque está cerca el día del Señor. Mirad: viene a salvarnos. Aleluia.'
@@ -816,87 +780,6 @@ IV Domingo de Adviento (A):
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - Cristo, Hijo de Dios vivo, ten piedad de nosotros.
-  ant_benedictus: 'No dejéis de velar: pronto llegará el Señor, nuestro Dios.'
-  preces:
-    intro: 'Roguemos, hermanos, al Señor Jesús, juez de vivos y muertos, y digámosle:'
-    preces:
-    - - Señor Jesucristo, tú que viniste a salvar a los pecadores,
-      - líbranos de caer en la tentación.
-    - - Tú que vendrás con gloria para juzgar a tu pueblo,
-      - muestra en nosotros tu poder salvador.
-    - - Ayúdanos a cumplir con fortaleza de espíritu los preceptos de tu ley,
-      - para que podamos esperar tu venida sin temor.
-    - - Tú que eres bendito por los siglos,
-      - concédenos, por tu misericordia, que llevando ya desde ahora una vida sobria y religiosa esperemos con gozo tu gloriosa aparición.
-    respuesta: Ven, Señor Jesús.
-  padrenuestro_intro: 'Porque Jesucristo mismo nos lo enseñó, nos atrevemos a decir:'
-  oracion: Señor, derrama tu gracia sobre nosotros, que hemos conocido por el anuncio del ángel la encarnación de tu Hijo, para que lleguemos, por su pasión y su cruz, a la gloria de la resurrección. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
-IV Domingo de Adviento (B):
-  inv_ant: Hoy sabréis que vendrá el Señor, y mañana veréis su gloria.
-  salmodia:
-  - ant: Tú Belén, tierra de Judá, de ningún modo eres la menor, porque de ti saldrá un jefe, que gobernará a mi pueblo Israel.
-    salmo: salmo-117
-  - ant: Levantaos, alzad la cabeza; se acerca vuestra liberación.
-    salmo: cantico-dn-3-52-57
-  - ant: «Mañana será el día de vuestra salvación», dice el Señor de los ejércitos.
-    salmo: salmo-150
-  lectura:
-    ref: Is 11, 1-3a
-    texto: 'Saldrá un renuevo del tronco de Jesé, y de su raíz brotará un vástago. Sobre él se posará el espíritu del Señor: espíritu de sabiduría y de inteligencia, espíritu de consejo y de fortaleza, espíritu de ciencia y de temor del Señor.'
-  responsorio:
-  - - V
-    - Mañana quedará borrada la iniquidad de la tierra.
-  - - R
-    - Mañana quedará borrada la iniquidad de la tierra.
-  - - V
-    - Y sobre nosotros reinará el Salvador del mundo.
-  - - R
-    - Quedará borrada la iniquidad de la tierra.
-  - - V
-    - Gloria al Padre, y al Hijo, y al Espíritu Santo.
-  - - R
-    - Mañana quedará borrada la iniquidad de la tierra.
-  ant_benedictus: A María le llegó el tiempo de su alumbramiento, y dio a luz a su Hijo primogénito.
-  preces:
-    intro: 'Hermanos, oremos con todo nuestro espíritu a Cristo redentor, que vendrá con gran poder y gloria, y digámosle:'
-    preces:
-    - - Señor Jesucristo, que vendrás con poder desde el cielo,
-      - mira nuestra pequeñez y haz que seamos dignos de tus dones.
-    - - Tú que viniste a anunciar la Buena Noticia a los hombres,
-      - danos fuerza para que también nosotros anunciemos el Evangelio a nuestros hermanos.
-    - - Tú que desde el trono del Padre todo lo gobiernas,
-      - haz que aguardemos con alegría la dicha que esperamos, tu aparición gloriosa.
-    - - Consuélanos, Señor, con los dones de tu divinidad,
-      - a los que anhelamos la gracia de tu venida.
-    respuesta: Ven, Señor Jesús.
-  padrenuestro_intro: 'Pidamos que el reino de Dios llegue a todos los hombres:'
-  oracion: Jesús, Señor nuestro, ven pronto, no tardes más, para que se reanimen con tu venida los que confían en tu amor. Tú que vives y reinas con el Padre en la unidad del Espíritu Santo y eres Dios, por los siglos de los siglos.
-IV Domingo de Adviento (C):
-  inv_ant: El Señor está cerca, venid adorémosle.
-  salmodia:
-  - ant: 'Tocad la trompeta en Sión, porque está cerca el día del Señor. Mirad: viene a salvarnos. Aleluia.'
-    salmo: salmo-117
-  - ant: 'Vendrá el Señor, salid a su encuentro diciendo: «Grande es tu origen, y tu reino no tendrá fin: Dios fuerte, dominador, príncipe de la paz.» Aleluia.'
-    salmo: cantico-dn-3-52-57
-  - ant: Tu palabra omnipotente, Señor, vendrá desde su trono real. Aleluia.
-    salmo: salmo-150
-  lectura:
-    ref: Rm 13, 11b-12
-    texto: Ya es hora que despertéis del sueño, pues la salud está ahora más cerca que cuando abrazamos la fe. La noche va pasando, el día está encima; desnudémonos, pues, de las obras de las tinieblas y vistámonos de las armas de la luz.
-  responsorio:
-  - - V
-    - Cristo, Hijo de Dios vivo, ten piedad de nosotros.
-  - - R
-    - Cristo, Hijo de Dios vivo, ten piedad de nosotros.
-  - - V
-    - Tú que has de venir al mundo.
-  - - R
-    - Ten piedad de nosotros.
-  - - V
-    - Gloria al Padre, y al Hijo, y al Espíritu Santo.
-  - - R
-    - Cristo, Hijo de Dios vivo, ten piedad de nosotros.
-  ant_benedictus: El ángel Gabriel fue enviado a María Virgen, desposada con José.
   preces:
     intro: 'Roguemos, hermanos, al Señor Jesús, juez de vivos y muertos, y digámosle:'
     preces:

@@ -448,7 +448,18 @@ test('ferias de fecha fija (17 al 24 de diciembre, 7 al 12 de enero) y las antí
   assert.match(VI.armar('2026-12-17', '').secciones.find(s => s.id === 'ab').t.es, /^Oh Sabiduría/);
   assert.match(VI.armar('2026-12-19', '').secciones.find(s => s.id === 'ab').t.es, /^Oh renuevo/);   // sábado: I Vísperas del domingo
   assert.match(LA.armar('2026-12-24', '').secciones.find(s => s.id === 'a1').t.es, /Belén/);
-  assert.notEqual(LA.armar('2026-12-20', '').secciones.find(s => s.id === 'ab').t.es, LA.armar('2026-12-21', '').secciones.find(s => s.id === 'ab').t.es);   // domingo IV: lo del domingo
+  assert.notEqual(LA.armar('2026-12-20', '').secciones.find(s => s.id === 'ab').t.es, LA.armar('2026-12-21', '').secciones.find(s => s.id === 'ab').t.es);
+  // Domingos III y IV de Adviento (rúbricas del libro): la antífona del cántico evangélico, del día del mes solo desde el 17
+  const ab = r => r.secciones.find(s => s.id === 'ab').t.es;
+  assert.doesNotMatch(ab(VI.armar('2026-12-13', '')), /^Oh /);   // III domingo el 13 (ciclo B): no la «Oh Sabiduría»
+  assert.match(ab(VI.armar('2026-12-13', '')), /^«¿Eres tú/);
+  assert.doesNotMatch(ab(LA.armar('2026-12-13', '')), /^Entended/);
+  assert.match(ab(VI.armar('2028-12-17', '')), /^Oh Sabiduría/);   // III domingo el 17: lo del 17
+  assert.equal(ab(LA.armar('2028-12-17', '')), LD.tiempo['17 de diciembre'].ant_benedictus);
+  assert.equal(ab(LA.armar('2026-12-20', '')), LD.tiempo['20 de diciembre'].ant_benedictus);   // IV domingo: la del día
+  assert.equal(ab(LA.armar('2028-12-24', '')), LD.tiempo['24 de diciembre'].ant_benedictus);
+  assert.notEqual(W.Oficio.armar('2026-12-20', '').secciones.filter(s => s.k === 'prosa').pop().t.es,
+                  W.Oficio.armar('2026-12-21', '').secciones.filter(s => s.k === 'prosa').pop().t.es);
   // 7 de enero (ADF celebra la Epifanía el 6): lo del 7 de enero del libro, aunque el Ordo lo llame por el día de la semana
   assert.match(LA.armar('2027-01-08', '').secciones.find(s => s.id === 'ab').t.es, /^Tres son los regalos/);
   assert.notEqual(W.Oficio.armar('2026-12-17', '').secciones.filter(s => s.k === 'prosa').pop().t.es,

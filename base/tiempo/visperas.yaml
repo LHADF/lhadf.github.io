@@ -539,12 +539,6 @@ Viernes de la II semana de Adviento:
     respuesta: Manifiesta, Señor, tu gloria a los hombres.
   padrenuestro_intro: 'Llenos del Espíritu de Jesucristo, nos atrevemos a decir:'
   oracion: Dios todopoderoso, concede a tu pueblo permanecer siempre en vela aguardando la venida de tu Hijo, para que cumpliendo lo que el mismo autor de nuestra salvación nos enseñó, podamos salir a su encuentro con nuestras lámparas encendidas. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
-III Domingo de Adviento «Gaudete» (A) · I Vísperas:
-  himno: Jesucristo, Palabra del Padre
-III Domingo de Adviento «Gaudete» (B) · I Vísperas:
-  himno: Jesucristo, Palabra del Padre
-III Domingo de Adviento «Gaudete» (C) · I Vísperas:
-  himno: Éste es el tiempo en que llegas
 III Domingo de Adviento «Gaudete» · I Vísperas:
   responsorio:
   - - V
@@ -588,6 +582,7 @@ III Domingo de Adviento «Gaudete» · I Vísperas:
   lectura:
     ref: 1Ts 5, 23-24
     texto: Que el mismo Dios de la paz os consagre totalmente y que todo vuestro ser —espíritu, alma y cuerpo— sea custodiado sin reproche hasta la Parusía de nuestro Señor Jesucristo. Fiel es a sus promesas el que os ha convocado; y él las cumplirá.
+  himno: Jesucristo, Palabra del Padre
 III Domingo de Adviento «Gaudete»:
   responsorio:
   - - V
@@ -613,46 +608,7 @@ III Domingo de Adviento «Gaudete»:
   lectura:
     ref: Flp 4, 4-5
     texto: 'Estad siempre alegres en el Señor. Otra vez os lo digo: Estad alegres. Que vuestra bondad sea conocida de todos. El Señor está cerca.'
-III Domingo de Adviento «Gaudete» (A):
   himno: Éste es el tiempo en que llegas
-  ant_magnificat: '«¿Eres tú el que ha de venir o hemos de esperar a otro?» «Id a contar a Juan lo que estáis viendo: los ciegos ven, los muertos resucitan y la Buena Noticia es anunciada a los pobres.» Aleluia.'
-  preces:
-    intro: 'Oremos a Jesucristo, nuestro redentor, que es camino, verdad y vida de los hombres, y digámosle:'
-    preces:
-    - - Jesús, Hijo del Altísimo, anunciado por el ángel Gabriel a María Virgen,
-      - ven a reinar para siempre sobre tu pueblo.
-    - - Santo de Dios, ante cuya venida el precursor saltó de gozo en el seno de Isabel,
-      - ven y alegra al mundo con la gracia de la salvación.
-    - - Jesús, Salvador, cuyo nombre el ángel reveló a José,
-      - ven a salvar al pueblo de sus pecados.
-    - - Luz del mundo, a quien esperaban Simeón y todos los justos,
-      - ven a consolar a tu pueblo.
-    - - Sol naciente, de quien Zacarías profetizó que nos visitaría de lo alto,
-      - ven a iluminar a los que viven en tiniebla y en sombra de muerte.
-    respuesta: Ven, Señor, y quédate con nosotros.
-  padrenuestro_intro: 'Pidamos ahora con grande confianza la venida del reino de Dios, con las palabras que Cristo nos enseñó:'
-III Domingo de Adviento «Gaudete» (B):
-  himno: Escucha, casa de David
-  ant_magnificat: Oh Sabiduría, que brotaste de los labios del Altísimo, abarcando del uno al otro confín y ordenándolo todo con firmeza y suavidad, ven y muéstranos el camino de la salvación.
-  preces:
-    intro: 'Invoquemos a Cristo, alegría y júbilo de cuantos esperan su llegada, y digámosle:'
-    preces:
-    - - Esperamos alegres tu venida,
-      - ven, Señor Jesús.
-    - - Tú que existes antes de los tiempos,
-      - ven y salva a los que viven en el tiempo.
-    - - Tú que creaste el mundo y a todos los que en él habitan,
-      - ven a restaurar la obra de tus manos.
-    - - Tú que no despreciaste nuestra naturaleza mortal,
-      - ven y arráncanos del dominio de la muerte.
-    - - Tú que viniste para que tuviéramos vida abundante,
-      - ven y danos tu vida eterna.
-    - - Tú que quieres congregar a todos los hombres en tu reino,
-      - ven y reúne a cuantos desean contemplar tu rostro.
-    respuesta: Ven, Señor, y no tardes más.
-  padrenuestro_intro: 'Pidamos ahora con grande confianza la venida del reino de Dios, con las palabras que Cristo nos enseñó:'
-III Domingo de Adviento «Gaudete» (C):
-  himno: Jesucristo, Palabra del Padre
   ant_magnificat: '«¿Eres tú el que ha de venir o hemos de esperar a otro?» «Id a contar a Juan lo que estáis viendo: los ciegos ven, los muertos resucitan y la Buena Noticia es anunciada a los pobres.» Aleluia.'
   preces:
     intro: 'Oremos a Jesucristo, nuestro redentor, que es camino, verdad y vida de los hombres, y digámosle:'
@@ -886,12 +842,6 @@ Viernes de la III semana de Adviento:
     respuesta: Favorécenos, Señor, por tu bondad.
   padrenuestro_intro: 'Digamos con Jesús a nuestro Padre del cielo la oración de los hijos de Dios:'
   oracion: Que tu gracia, Señor, nos prepare y nos acompañe siempre a los que esperamos anhelantes la venida de tu Hijo, a fin de que obtengamos los auxilios nicesarios para la vida presente y para llegar con felicidad a la futura. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
-IV Domingo de Adviento (A) · I Vísperas:
-  ant_magnificat: Oh Sabiduría, que brotaste de los labios del Altísimo, abarcando del uno al otro confín y ordenándolo todo con firmeza y suavidad, ven y muéstranos el camino de la salvación.
-IV Domingo de Adviento (B) · I Vísperas:
-  ant_magnificat: Oh Emmanuel, rey y legislador nuestro, esperanza de las naciones y salvador de los pueblos, ven a salvarnos, Señor, Dios nuestro.
-IV Domingo de Adviento (C) · I Vísperas:
-  ant_magnificat: Oh Adonai, Pastor de la casa de Israel, que te apareciste a Moisés en la zarza ardiente y en el Sinaí le diste tu ley, ven a librarnos con el poder de tu brazo.
 IV Domingo de Adviento · I Vísperas:
   responsorio:
   - - V
@@ -974,12 +924,6 @@ IV Domingo de Adviento:
   lectura:
     ref: Flp 4, 4-5
     texto: 'Estad siempre alegres en el Señor. Otra vez os lo digo: Estad alegres. Que vuestra bondad sea conocida de todos. El Señor está cerca.'
-IV Domingo de Adviento (A):
-  ant_magnificat: Oh Adonai, Pastor de la casa de Israel, que te apareciste a Moisés en la zarza ardiente y en el Sinaí le diste tu ley, ven a librarnos con el poder de tu brazo.
-IV Domingo de Adviento (B):
-  ant_magnificat: Oh llave de David y cetro de la casa de Israel, que abres y nadie puede cerrar, cierras y nadie puede abrir, ven y libra a los cautivos que viven en tinieblas y en sombras de muerte.
-IV Domingo de Adviento (C):
-  ant_magnificat: Oh llave de David y cetro de la casa de Israel, que abres y nadie puede cerrar, cierras y nadie puede abrir, ven y libra a los cautivos que viven en tinieblas y en sombras de muerte.
 Natividad del Señor (A) · I Vísperas:
   himno: Hoy nace el sol divinal
   salmodia:
