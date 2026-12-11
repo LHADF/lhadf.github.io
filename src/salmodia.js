@@ -74,6 +74,9 @@ function tono(cod){
   // entonación y cadencia («Magníficat»)
   med.intonCorta = d.corta ? d.corta.trim().split(/\s+/) : med.inton;
   const flex=flexDe(med.tenor, d.clef);
+  // Modo 3a: con el acento principal en -3 (Ís-ra-el), la sílaba que sigue canta la misma nota y va también en negrita
+  // («doble negrita», Juana, 11/12/2026)
+  if(p.tono==='3' && p.fin==='a' && ter.acc.length) ter.acc[ter.acc.length-1].neg=true;
   return {cod:p.tono+p.fin, clef:d.clef, med, ter, tenor:med.tenor, flex,
           flexa:{inton:[], tenor:med.tenor, prep:[], acc:[{n:med.tenor, rep:flex, fijas:[flex]}]}};
 }
@@ -331,7 +334,7 @@ function puntear(s, E, intonar, flexa, cadencia, lang){
       res[p+1]={nota:A.n, rol:'post'}; res[p]={nota:A.antic, rol:'acc'};
     } else if(post>=nf){
       for(let j=0;j<nf;j++) res[fin-nf+1+j]={nota:A.fijas[j], rol:(esUlt&&j===nf-1)?'fin':'post'};
-      for(let i=p+1;i<=fin-nf;i++) res[i]={nota:rep, rol:'post'};
+      for(let i=p+1;i<=fin-nf;i++) res[i]={nota:rep, rol:'post', neg:!!A.neg};
       res[p]={nota:A.n, rol:'acc'};
     } else if(flexa && post===0){
       res[p]={nota:A.fijas[nf-1], rol:'acc'};   // flexa con acento en la última: baja en esa sílaba
@@ -412,7 +415,7 @@ function renglonesMitad(h){
     if(p.br && cur){ out.push(cur.trim()); cur=SIGUE; }   // renglón que sigue en la misma mitad («¶»): va más adentro
     cur+=esc(p.pre);
     p.sil.forEach(sy=>{ const r=h.res[k++]||{rol:'ten'}; let t=esc(sy.t);
-      if(r.rol==='acc') t='<b class="ac">'+t+'</b>'; else if(r.rol==='prep') t='<i>'+t+'</i>';
+      if(r.rol==='acc'||r.neg) t='<b class="ac">'+t+'</b>'; else if(r.rol==='prep') t='<i>'+t+'</i>';
       cur+=t; });
     cur+=esc(p.post)+' ';
   });
@@ -433,7 +436,7 @@ function htmlVerso(pv){ return renglonesVerso(pv).map(l=>l.replace(SIGUE,'')).jo
 function marcadoMitad(h){
   let out=[]; let k=0;
   h.pals.forEach(p=>{ let w=p.pre;
-    p.sil.forEach(sy=>{ const r=h.res[k++]||{rol:'ten'}; w+= r.rol==='acc'?'**'+sy.t+'**' : r.rol==='prep'?'_'+sy.t+'_' : sy.t; });
+    p.sil.forEach(sy=>{ const r=h.res[k++]||{rol:'ten'}; w+= (r.rol==='acc'||r.neg)?'**'+sy.t+'**' : r.rol==='prep'?'_'+sy.t+'_' : sy.t; });
     out.push((w+p.post).replace(/\*\*\*\*/g,'')); });
   return out.join(' ');
 }
@@ -453,7 +456,7 @@ function gabcMitad(h, marcas){
       const r=h.res[k++]||{nota:'h',rol:'ten'};
       let txt=(j===0?p.pre:'')+sy.t+(j===p.sil.length-1?p.post:'');
       txt=txt.replace(/[()\[\]{}<>|]/g,'');
-      if(marcas){ if(r.rol==='acc') txt='<b>'+txt+'</b>'; else if(r.rol==='prep') txt='<i>'+txt+'</i>'; }
+      if(marcas){ if(r.rol==='acc'||r.neg) txt='<b>'+txt+'</b>'; else if(r.rol==='prep') txt='<i>'+txt+'</i>'; }
       out+=txt+'('+String(r.nota).replace(/r$/,'')+')';
     });
     out+=' ';

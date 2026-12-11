@@ -39,6 +39,11 @@ test('pautado latino, tono 8 G', () => {
   assert.deepEqual(roles('Ego vero egénus et pauper sum: * Deus, ádiuva me.', '8G', 'la')[1], '..IIB.');
 });
 
+test('modo 3a: con el acento en -3, la sílaba siguiente también en negrita (Ísrael)', () => {
+  assert.match(S.marcadoVerso(S.pautarVerso('Lumen ad revelatiónem géntium, * et glóriam plebis tuæ Ísrael.', '3a', 'la', false)), /\*\*Ísra\*\*el\.$/);
+  assert.match(S.marcadoVerso(S.pautarVerso('Lumen ad revelatiónem géntium, * et glóriam plebis tuæ Ísrael.', '8G', 'la', false)), /\*\*Ís\*\*rael\.$/);
+});
+
 test('pautado español: en la cadencia, la última sílaba no se acentúa', () => {
   const pv = S.pautarVerso('yo digo al Señor * «Tú eres mi bien.»', '8G', 'es', false);
   const ult = pv.ter.res[pv.ter.res.length - 1];
@@ -88,14 +93,12 @@ test('Completas: oración de solemnidad, Cuaresma sin aleluya, Pascua con aleluy
   const AL = /Al(<\/b>)?\(/;
   assert.ok(!AL.test(inv('2027-02-17')), 'Cuaresma sin aleluya');
   assert.ok(AL.test(inv('2026-11-05')));
-  assert.ok(/deus|DE\(f\)us/i.test(inv('2026-11-08')) && /\(c4\)/.test(inv('2026-11-08')), 'domingo: tono solemne (clave de do en 4.ª)');
+  assert.ok(/\(c3\)/.test(inv('2026-11-08')), 'domingo: en Completas, también el tono simple (ferial; Juana, 11/12/2026)');
   assert.ok(/\(c3\)/.test(inv('2026-11-05')), 'feria: tono ferial (clave de do en 3.ª)');
   const tono = f => secc(f, 'vr')[0].tono;
-  assert.equal(tono('2026-11-05'), 'ferial');                    // feria
-  assert.equal(tono('2026-11-09'), 'festivo');                   // fiesta (Dedicación de Letrán)
-  assert.equal(tono('2026-11-08'), 'solemne');                   // domingo
-  assert.equal(tono('2026-12-08'), 'solemne');                   // solemnidad
-  assert.match(inv('2026-11-09'), /tó\(hi\)ri/); assert.match(inv('2026-11-05'), /tó\(i\)ri/);
+  for (const f of ['2026-11-05', '2026-11-09', '2026-11-08']) assert.equal(tono(f), 'ferial');   // feria, fiesta y domingo: siempre el simple
+  assert.equal(tono('2026-12-08'), 'ferial');                    // solemnidad: también el simple
+  assert.match(inv('2026-11-09'), /tó\(i\)ri/); assert.match(inv('2026-11-05'), /tó\(i\)ri/);
   const ant = f => secc(f, 'ant').find(s => s.id === 'ac').gabc;
   const ALS = /Al(<\/b>)?\(g\)(<b>)?le/;
   assert.ok(ALS.test(ant('2027-04-15')) && !ALS.test(ant('2026-11-05')));

@@ -7,6 +7,7 @@
 invocacion:
   # Tono solemne: domingos y solemnidades (también sus I Vísperas, el Triduo y las Octavas de Navidad y Pascua);
   # festivo: fiestas; ferial: ferias, memorias y conmemoraciones. En Cuaresma se omite el Aleluia.
+  # En Completas, siempre el ferial (simple), también en domingos y solemnidades (Juana, 11/12/2026).
   solemne: deus-in-adiutorium-solemnis.gabc
   festivo: deus-in-adiutorium-festivus.gabc
   ferial: deus-in-adiutorium-ferialis.gabc
@@ -83,7 +84,7 @@ cantico_evangelico:
   versos:
     - quia vidérunt **ó**culi **me**i * salutá_re_ **tu**um,
     - '**quod** pa**rás**ti * ante fáciem ómnium po_pu_**ló**rum,'
-    - Lumen ad revelati**ó**nem **génti**um, * et glóriam plebis tu_æ_ **Ís**rael.
+    - Lumen ad revelati**ó**nem **génti**um, * et glóriam plebis tu_æ_ **Ísra**el.
     - Glória **Pa**tri, et **Fíli**o, * et Spíritu_i_ **Sanc**to.
     - Sicut erat in princípio, et **nunc** et **sem**per, * et in sǽcula sæculó_rum_. **A**men.
   # Primer versículo, para Completas recitadas (cantadas, va en partitura)

@@ -154,7 +154,7 @@ function cargarDia(){
   // Oficio de lectura unido a Laudes: después de las lecturas (y del Te Deum) siguen las Laudes desde la salmodia,
   // sin su invocación inicial ni su himno; el Oficio no tiene oración ni conclusión propias.
   // Oficio de lectura como primera oración del día: empieza con el invitatorio (el de Laudes de ese día)
-  if(DH && S.hora==='oficio' && S.invOficio && window.LAUDES){
+  if(DH && S.hora==='oficio' && S.invOficio && window.LAUDES && CP.deIso(S.fecha).getDay()===0 && !MODO.difuntos){   // solo los domingos (ADF)
     MODO.inv=true; const Li=window.Laudes.armar(S.fecha, SEL()); MODO.inv=undefined;
     const a=Li.secciones.findIndex(s=>s.k==='sec'&&s.id==='invitatorio'), b=Li.secciones.findIndex(s=>s.k==='sec'&&s.id==='inicio');
     if(a>=0 && b>a) DH={...DH, secciones:[...Li.secciones.slice(a,b), ...DH.secciones]};
@@ -163,7 +163,7 @@ function cargarDia(){
     const O=DH.secciones, corte=O.findIndex(s=>s.k==='sec'&&s.id==='oracion'), Lh=conmemorar(window.Laudes.armar(S.fecha, SEL()), 'laudes');
     if(Lh){ const i=Lh.secciones.findIndex(s=>s.k==='sec'&&s.id==='salmodia');
       // El Oficio pasa a ser la primera hora del día: empieza como Laudes (Dómine, lábia mea e invitatorio), no con «Deus in adiutórium»
-      const iniL=S.invOficio ? O.slice(0, O.findIndex(s=>s.k==='sec'&&s.id==='himno')) : Lh.secciones.slice(0, Lh.secciones.findIndex(s=>s.k==='sec'&&s.id==='himno')), iniO=O.findIndex(s=>s.k==='sec'&&s.id==='himno');
+      const iniL=(S.invOficio && CP.deIso(S.fecha).getDay()===0 && !MODO.difuntos) ? O.slice(0, O.findIndex(s=>s.k==='sec'&&s.id==='himno')) : Lh.secciones.slice(0, Lh.secciones.findIndex(s=>s.k==='sec'&&s.id==='himno')), iniO=O.findIndex(s=>s.k==='sec'&&s.id==='himno');
       DH={...DH, unidas:true, secciones:[...iniL, ...O.slice(iniO,corte), {k:'sec', id:'l-laudes', t:'Laudes', titulo:true}, ...Lh.secciones.slice(i).map(s=>s.k==='sec'?{...s,id:'l-'+s.id}:s)]}; }
   }
   // Uso ADF: Vísperas y Completas juntas. Después de la oración de Vísperas se omite su conclusión y siguen, de Completas:
@@ -876,8 +876,8 @@ function horaHTML(){
     h+=`<div class="prep"><button class="discreto" data-act="prep" aria-expanded="${!!S._prep}">Oración preparatoria</button></div>`+(S._prep?`<div class="orof-b">${oracionOficioHTML('preparatoria')}</div>`:'');
   // Cantado | Recitado: interruptor deslizante, distinto de los botones de opciones (26/11/2026)
   h+=`<div class="modo-canto${CANTA()?'':' rec'}" role="group" aria-label="Cantado o recitado">${[[true,'Cantado'],[false,'Recitado']].map(([v,n])=>`<button data-act="cantado" data-v="${v?'si':'no'}" aria-pressed="${CANTA()===v}">${n}</button>`).join('')}</div>`;
-  // Invitatorio: en Laudes (los domingos) y en el Oficio de lectura, si es la primera oración del día
-  const invL = r.hora==='laudes' && CP.deIso(S.fecha).getDay()===0 && !r.difuntos, invO = r.hora==='oficio';
+  // Invitatorio: solo los domingos (ADF), en Laudes o en el Oficio de lectura, si es la primera oración del día
+  const domInv = CP.deIso(S.fecha).getDay()===0 && !r.difuntos, invL = r.hora==='laudes' && domInv, invO = r.hora==='oficio' && domInv;
   if(invL || invO){ const on = invL ? S.invLaudes!==false : !!S.invOficio;
     h+=`<div class="opciones unir"><button data-act="invtog" aria-pressed="${on}">Invitatorio</button></div><p class="rub nota-inv">Si ${invL?'Laudes es':'el Oficio de lectura es'} la primera oración, se hace el Invitatorio.</p>`; }
   let pleg=null;
@@ -1240,7 +1240,51 @@ function hojaOpciones(){
     <div class="grupo"><h3>Canto</h3>
       ${seg('cantado',[['si','Cantado'],['no','Recitado']],CANTA()?'si':'no')}
       ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas')}</div>
-    ${_instalar?`<div class="grupo"><h3>App</h3><p class="hint">Cervus queda como una app más, con su ícono, y abre sin conexión.</p><button class="btn" data-act="instalar">Instalar Cervus</button></div>`:''}`);
+    ${grupoApp()}`);
+}
+/* Grupo «App» de Opciones (Juana, 11/12/2026): instalar, guardar todo para usar sin conexión y pantalla completa.
+   La app y las horas ya se guardan al abrirla (sw.js, de armar.py); el botón «Guardar para usar sin conexión» guarda
+   además las imágenes del inicio y, con «Solo latín», los meses en latín. Se baja a través del service worker, que lo
+   guarda en su caché. Pantalla completa: la app instalada abre así (manifest, «fullscreen»); en el navegador, con el
+   interruptor, donde se puede (no en el iPhone: Safari no deja esconder la barra de estado). */
+const conSW=()=>!!(window.ILU_DIR && 'serviceWorker' in navigator && 'caches' in window && (location.protocol==='https:'||location.hostname==='localhost'));
+const esIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const instalada=()=>{ try{ return matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone===true; }catch(e){ return false; } };
+let _bajando=null;
+const textoBajar=()=>_bajando ? `Guardando… ${_bajando.hechos} de ${_bajando.total}` : S.sinConexion ? 'Volver a guardar' : 'Guardar para usar sin conexión';
+function grupoApp(){
+  if(!conSW()) return '';
+  const fecha=S.sinConexion ? CP.deIso(S.sinConexion).toLocaleDateString('es-AR') : '';
+  const pc=!instalada() && document.fullscreenEnabled;
+  return `<div class="grupo"><h3>App</h3>
+    ${_instalar?`<p class="hint">Cervus queda como una app más, con su ícono, y abre sin conexión.</p><p><button class="btn" data-act="instalar">Instalar Cervus</button></p>`
+      : !instalada() && esIOS() ? `<p class="hint">Para tenerla como una app más, con su ícono y en pantalla completa: en Safari, Compartir → «Agregar a inicio».</p>` : ''}
+    <p class="hint">${S.sinConexion ? `Todo guardado para usar sin conexión (${fecha}).` : 'Las horas ya quedan guardadas al abrir Cervus. Esto guarda también las imágenes del inicio (unos 10 MB)'+(SOLO_LA()?' y los meses en latín (unos 14 MB)':'')+'.'}</p>
+    <p><button class="btn" data-act="sinconexion" ${_bajando?'disabled':''}>${textoBajar()}</button></p>
+    ${pc ? sw('pantalla', !!document.fullscreenElement, 'Pantalla completa', 'Esconde la barra con la hora y la batería') : ''}</div>`;
+}
+async function guardarSinConexion(){
+  if(_bajando) return;
+  const H=window.HORAS_URL||{}, urls=[...new Set([
+    ...Object.entries(H).filter(([k])=>!k.startsWith('latin-') || SOLO_LA()).map(([,v])=>v),
+    ...((window.ILUS&&window.ILUS.img)||[]).map(n=>window.ILU_DIR+n+'.webp')])];
+  _bajando={hechos:0, total:urls.length, fallas:0};
+  const pinta=()=>{ const b=$('[data-act="sinconexion"]'); if(b){ b.textContent=textoBajar(); b.disabled=!!_bajando; } };
+  pinta();
+  try{ await navigator.serviceWorker.ready; }catch(e){}
+  // sin service worker que controle la página (la primera vez), se guarda directo en la caché de las imágenes
+  const directo=!navigator.serviceWorker.controller, ilu=directo ? await caches.open('cervus-ilu') : null;
+  let i=0;
+  const uno=async()=>{ while(i<urls.length){ const u=urls[i++];
+    try{ if(directo){ if(u.includes('/ilu/')||u.startsWith(window.ILU_DIR)) await ilu.add(u); else { const r=await fetch(u); if(!r.ok) throw 0; } }
+         else { const r=await fetch(u); if(!r.ok) throw 0; } }
+    catch(e){ _bajando.fallas++; }
+    _bajando.hechos++; pinta(); } };
+  await Promise.all([1,2,3,4,5,6].map(uno));
+  const fallas=_bajando.fallas; _bajando=null;
+  if(fallas) toast(`No se pudo guardar todo (faltaron ${fallas}). Probá de nuevo con conexión.`, 6000);
+  else { S.sinConexion=CP.iso(new Date()); guardar(); }
+  if($('#capa') && $('[data-act="sinconexion"]')) hojaOpciones(); else pinta();
 }
 let _toast, _toastFin;
 // Aviso breve: aparece y se desvanece (clases «entra» y «sale» de app.css)
@@ -1522,6 +1566,9 @@ document.addEventListener('click',e=>{
     case 'examen': S.examen=!S.examen; guardar(); refrescarHoja(); break;
     case 'menos': case 'mas': { const z=Math.min(2,Math.max(.8,Math.round((S.zoom+(a==='mas'?.1:-.1))*10)/10)); if(z===S.zoom) break; S.zoom=z; cambio(); break; }
     case 'instalar': if(_instalar){ const p=_instalar; _instalar=null; cerrar(); p.prompt(); } break;
+    case 'sinconexion': guardarSinConexion(); break;
+    case 'pantalla': (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({navigationUI:'hide'}))
+      .catch(()=>toast('Este navegador no deja usar la pantalla completa.', 4000)).finally(()=>setTimeout(()=>{ if($('#capa')) hojaOpciones(); },150)); break;
     case 'idioma': if((S.idioma||'adf')===v) break; S.idioma=v; cargarDia(); cambio(); break;   // «Solo latín»: si falta el mes, cargarDia lo baja y vuelve a dibujar
     case 'theme': if(S.theme===v) break; S.theme=v; guardar(); aplicarTema(); reabrir(); break;   // sin aviso
   }
@@ -1530,14 +1577,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
 // Barras que se esconden al bajar y vuelven al subir
 window.addEventListener('scroll',()=>{ if(_partes.abierto && Date.now()-_partes.desde>300) abrirPartes(false); if(!_partes.raf) _partes.raf=requestAnimationFrame(()=>{ _partes.raf=0; partesActual(); }); },{passive:true});
 let yAnt=0; window.addEventListener('scroll',()=>{ const y=window.scrollY; const bajar=y>yAnt && y>120; if(S.vista==='hora'){ $('#top').classList.toggle('oculta',bajar); } yAnt=y; },{passive:true});
-// En la hora, tocar el texto muestra u oculta la barra. No cuenta si se está seleccionando texto
-// ni si se toca algo que hace otra cosa (botones, enlaces, desplegables, hojas).
-$('#main').addEventListener('click',e=>{
-  if(S.vista!=='hora' || e.target.closest('a,button,select,input,label,summary,[data-act],[data-chg]')) return;
-  if(Date.now()-_partes.cerro<400) return;   // ese toque cerró el índice de partes
-  const sel=window.getSelection&&window.getSelection(); if(sel && !sel.isCollapsed) return;
-  $('#top').classList.toggle('oculta');
-});
+// Tocar el texto no muestra ni oculta la barra: solo desliza (Juana, 11/12/2026)
 // Tocar dos o tres veces seguidas no selecciona palabras ni párrafos (arrastrar o mantener apretado sí selecciona).
 $('#main').addEventListener('mousedown',e=>{ if(e.detail>1 && S.vista==='hora') e.preventDefault(); });
 document.addEventListener('scroll',e=>{ const f=e.target; if(f.classList&&f.classList.contains('desliza')) f.classList.toggle('mas', f.scrollLeft+f.clientWidth<f.scrollWidth-2); },true);

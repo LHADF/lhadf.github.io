@@ -609,8 +609,8 @@ function armar(fecha, region){
   const S=[]; const sec=(id,t,extra)=>S.push({k:'sec',id,t,...extra});
 
   sec('inicio','Invocación inicial');
-  // Tono: solemne (domingos, solemnidades y sus I Vísperas, Triduo, Octavas), festivo (fiestas), ferial (ferias y memorias)
-  const tonoInv = el.solemne ? 'solemne' : /^Fiesta/.test(hoy.g) ? 'festivo' : 'ferial';
+  // Tono: en Completas, siempre el simple (ferial), también en domingos y solemnidades (Juana, 11/12/2026)
+  const tonoInv = 'ferial';
   const trInv=cuaresma ? GR.invocacion.traduccion.filter(p=>!/^Allel/.test(p[0])).concat(GR.invocacion.laus) : GR.invocacion.traduccion;
   S.push({k:'vr', es_k:'inv', cuaresma, tono:tonoInv, gabc:invocacionGabc(tonoInv, !cuaresma), glosa:trInv, rec:recInvocacion(trInv)});
 
