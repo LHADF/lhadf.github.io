@@ -39,9 +39,10 @@ test('pautado latino, tono 8 G', () => {
   assert.deepEqual(roles('Ego vero egénus et pauper sum: * Deus, ádiuva me.', '8G', 'la')[1], '..IIB.');
 });
 
-test('modo 3a: con el acento en -3, la sílaba siguiente también en negrita (Ísrael)', () => {
-  assert.match(S.marcadoVerso(S.pautarVerso('Lumen ad revelatiónem géntium, * et glóriam plebis tuæ Ísrael.', '3a', 'la', false)), /\*\*Ísra\*\*el\.$/);
-  assert.match(S.marcadoVerso(S.pautarVerso('Lumen ad revelatiónem géntium, * et glóriam plebis tuæ Ísrael.', '8G', 'la', false)), /\*\*Ís\*\*rael\.$/);
+test('modo 3: en el metro, con el acento en -3, la sílaba siguiente también en negrita (Dómine); en la cadencia, no', () => {
+  assert.match(S.marcadoVerso(S.pautarVerso('Nunc dimíttis servum tuum, Dómine, * secúndum verbum tuum in pace:', '3a', 'la', false)), /\*\*Dómi\*\*ne, \*/);
+  assert.match(S.marcadoVerso(S.pautarVerso('Lumen ad revelatiónem géntium, * et glóriam plebis tuæ Ísrael.', '3a', 'la', false)), /\*\*génti\*\*um, \*.*\*\*Ís\*\*rael\.$/);
+  assert.match(S.marcadoVerso(S.pautarVerso('Glória Patri, et Fílio, * et Spirítui Sancto.', '8G', 'la', false)), /\*\*Fí\*\*lio/);
 });
 
 test('pautado español: en la cadencia, la última sílaba no se acentúa', () => {

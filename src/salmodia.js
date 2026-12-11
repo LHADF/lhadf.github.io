@@ -74,9 +74,9 @@ function tono(cod){
   // entonación y cadencia («Magníficat»)
   med.intonCorta = d.corta ? d.corta.trim().split(/\s+/) : med.inton;
   const flex=flexDe(med.tenor, d.clef);
-  // Modo 3a: con el acento principal en -3 (Ís-ra-el), la sílaba que sigue canta la misma nota y va también en negrita
-  // («doble negrita», Juana, 11/12/2026)
-  if(p.tono==='3' && p.fin==='a' && ter.acc.length) ter.acc[ter.acc.length-1].neg=true;
+  // Modo 3, metro: con el último acento en -3 (Dó-mi-ne), la sílaba que sigue canta la nota del acento y va también en
+  // negrita («doble negrita»: **Dómi**ne; Juana, 11/12/2026). En la cadencia, no (tu_æ_ **Ís**rael).
+  if(p.tono==='3' && med.acc.length) med.acc[med.acc.length-1].neg=true;
   return {cod:p.tono+p.fin, clef:d.clef, med, ter, tenor:med.tenor, flex,
           flexa:{inton:[], tenor:med.tenor, prep:[], acc:[{n:med.tenor, rep:flex, fijas:[flex]}]}};
 }
@@ -331,7 +331,7 @@ function puntear(s, E, intonar, flexa, cadencia, lang){
     if(A.antic && post===nf+1){
       // cadencia dactílica: la sílaba acentuada canta la nota anticipada y la siguiente, la nota del acento (la clivis)
       for(let j=0;j<nf;j++) res[fin-nf+1+j]={nota:A.fijas[j], rol:(esUlt&&j===nf-1)?'fin':'post'};
-      res[p+1]={nota:A.n, rol:'post'}; res[p]={nota:A.antic, rol:'acc'};
+      res[p+1]={nota:A.n, rol:'post', neg:!!A.neg}; res[p]={nota:A.antic, rol:'acc'};
     } else if(post>=nf){
       for(let j=0;j<nf;j++) res[fin-nf+1+j]={nota:A.fijas[j], rol:(esUlt&&j===nf-1)?'fin':'post'};
       for(let i=p+1;i<=fin-nf;i++) res[i]={nota:rep, rol:'post', neg:!!A.neg};
