@@ -374,6 +374,8 @@ svg.ico-op{width:22px;height:22px;stroke-width:1.5;flex:none}
 svg.ico-op[style]{height:1.375em}   /* los anchos (pentagrama, Ñ ↔ Æ): el alto de los demás, en em */
 svg.ico-op .fino{stroke-width:1}
 svg.ico-op .r{fill:currentColor;stroke:none}
+svg.ico-op.trad{stroke-width:1.4}
+svg.ico-op.trad .letra{stroke-width:1.25}
 .seg button.con-ico{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .fila.con-ico{justify-content:flex-start}
 .fila.con-ico>span{flex:1;min-width:0}
