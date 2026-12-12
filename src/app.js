@@ -1231,17 +1231,33 @@ window.addEventListener('popstate',()=>{
   if($('#capa')){ quitarCapa(true); return; }
   if(S.vista==='hora'){ S.vista='hoy'; guardar(); render(); window.scrollTo(0,0); }
 });
-const seg=(act,vals,cur)=>`<div class="seg" role="group">${vals.map(([v,n])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${n}</button>`).join('')}</div>`;
-const sw=(act,on,t,d)=>`<div class="fila"><span><span class="tt">${t}</span>${d?`<span class="dd">${d}</span>`:''}</span><button class="sw" role="switch" data-act="${act}" aria-checked="${on}" aria-label="${t}"></button></div>`;
+/* Íconos de Opciones (Juana, 12/12/2026): de trazo fino como los demás (svg.ico), para que la hoja no sea solo texto.
+   Los neumas del pentagrama van rellenos (class «r»). */
+const ICO=(d,c='',w=24)=>`<svg class="ico ico-op${c?' '+c:''}" viewBox="0 0 ${w} 24"${w!==24?` style="width:${(w/24*1.375).toFixed(3)}em"`:''} aria-hidden="true">${d}</svg>`;
+const ICO_OP={
+  claro:ICO('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
+  oscuro:ICO('<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'),
+  cantado:ICO('<path class="fino" d="M2 5h28M2 10h28M2 15h28M2 20h28"/><rect class="r" x="6" y="12.8" width="4.4" height="4.4" rx=".5"/><rect class="r" x="13.8" y="7.8" width="4.4" height="4.4" rx=".5"/><rect class="r" x="21.6" y="10.3" width="4.4" height="4.4" rx=".5"/>','',32),
+  recitado:ICO('<path d="M4 6h24M4 11h24M4 16h24M4 21h14"/>','',32),
+  trad:ICO('<path d="M2.5 20V8.5l7 11.5V8.5M3 5.2c1.2-1.4 2.3-1.4 3.5 0s2.3 1.4 3.5 0M13.5 14.5h7M15.3 12.4l-1.8 2.1 1.8 2.1M18.7 12.4l1.8 2.1-1.8 2.1M23.5 20l4.2-11.5h7.8M25.2 15.5h3.6M27.7 8.5V20h7.8M27.7 14.2h6.5"/>','',38),
+  listo:ICO('<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.6"/>','ok'),
+  bajar:ICO('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>'),
+  otra:ICO('<path d="M19.5 11a7.5 7.5 0 0 0-13.4-4.2L4.5 8.5M4.5 4.5v4h4M4.5 13a7.5 7.5 0 0 0 13.4 4.2l1.6-1.7M19.5 19.5v-4h-4"/>'),
+  instalar:ICO('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),
+  pantalla:ICO('<path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/>'),
+};
+// seg: [valor, texto, ícono opcional]; sw: con ícono adelante, opcional
+const seg=(act,vals,cur)=>`<div class="seg" role="group">${vals.map(([v,n,i])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${cur===v}"${i?' class="con-ico"':''}>${i?ICO_OP[i]:''}${n}</button>`).join('')}</div>`;
+const sw=(act,on,t,d,i)=>`<div class="fila${i?' con-ico':''}">${i?ICO_OP[i]:''}<span><span class="tt">${t}</span>${d?`<span class="dd">${d}</span>`:''}</span><button class="sw" role="switch" data-act="${act}" aria-checked="${on}" aria-label="${t}"></button></div>`;
 function hojaOpciones(){
   hoja('Opciones',`
     <div class="grupo"><h3>Tamaño</h3><div class="tam"><button data-act="menos" aria-label="Achicar" ${S.zoom<=.8?'disabled':''}>A−</button><span>${Math.round(S.zoom*100)} %</span><button data-act="mas" aria-label="Agrandar" ${S.zoom>=2?'disabled':''}>A+</button></div></div>
-    <div class="grupo"><h3>Aspecto</h3>${seg('theme',[['light','Claro'],['dark','Oscuro']],S.theme)}</div>
+    <div class="grupo"><h3>Aspecto</h3>${seg('theme',[['light','Claro','claro'],['dark','Oscuro','oscuro']],S.theme)}</div>
     <div class="grupo"><h3>Lengua</h3>${seg('idioma',[['adf','Español y latín'],['es','Solo español'],['la','Solo latín']],SOLO_ES()?'es':SOLO_LA()?'la':'adf')}
       <p class="hint">${SOLO_LA()?'En prueba. La hora latina de la Liturgia Horarum (Universalis y breviarium.info, calendario general). Por ahora, del 29 de noviembre de 2026 al 30 de noviembre de 2027.':SOLO_ES()?'Todo el oficio en español, también la invocación, el Benedictus y el Magníficat, el Padre nuestro, la conclusión y la antífona de la Virgen.':'Como en ADF: el oficio en español, con la invocación, el cántico evangélico, el Padre nuestro, la conclusión y la antífona de la Virgen en latín.'}</p></div>
     <div class="grupo"><h3>Canto</h3>
-      ${seg('cantado',[['si','Cantado'],['no','Recitado']],CANTA()?'si':'no')}
-      ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas')}</div>
+      ${seg('cantado',[['si','Cantado','cantado'],['no','Recitado','recitado']],CANTA()?'si':'no')}
+      ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas','trad')}</div>
     ${grupoApp()}`);
 }
 /* Grupo «App» de Opciones (Juana, 11/12/2026): instalar, guardar todo para usar sin conexión y pantalla completa.
@@ -1261,11 +1277,11 @@ function grupoApp(){
   // todavía abre con la barra: el manifest nuevo tarda en llegarle)
   const pc=document.fullscreenEnabled && (!!document.fullscreenElement || !matchMedia('(display-mode: fullscreen)').matches);
   return `<div class="grupo"><h3>App</h3>
-    ${_instalar?`<p class="hint">Cervus queda como una app más, con su ícono, y abre sin conexión.</p><p><button class="btn" data-act="instalar">Instalar Cervus</button></p>`
+    ${_instalar?`<p class="hint">Cervus queda como una app más, con su ícono, y abre sin conexión.</p><p><button class="btn con-ico" data-act="instalar">${ICO_OP.instalar}Instalar Cervus</button></p>`
       : !instalada() && esIOS() ? `<p class="hint">Para tenerla como una app más, con su ícono y en pantalla completa: en Safari, Compartir → «Agregar a inicio».</p>` : ''}
-    <p class="hint">${S.sinConexion ? `Todo guardado para usar sin conexión (${fecha}).` : 'Las horas ya quedan guardadas al abrir Cervus. Esto guarda también las imágenes del inicio (unos 10 MB)'+(SOLO_LA()?' y los meses en latín (unos 14 MB)':'')+'.'}</p>
-    <p><button class="btn" data-act="sinconexion" ${_bajando?'disabled':''}>${textoBajar()}</button></p>
-    ${pc ? sw('pantalla', !!document.fullscreenElement, 'Pantalla completa', 'Esconde la barra con la hora y la batería') : ''}</div>`;
+    <p class="hint${S.sinConexion?' estado':''}">${S.sinConexion ? `${ICO_OP.listo}<span>Todo guardado para usar sin conexión (${fecha}).</span>` : 'Las horas ya quedan guardadas al abrir Cervus. Esto guarda también las imágenes del inicio (unos 10 MB)'+(SOLO_LA()?' y los meses en latín (unos 14 MB)':'')+'.'}</p>
+    <p><button class="btn con-ico" data-act="sinconexion" ${_bajando?'disabled':''}>${S.sinConexion?ICO_OP.otra:ICO_OP.bajar}<span class="txt">${textoBajar()}</span></button></p>
+    ${pc ? sw('pantalla', !!document.fullscreenElement, 'Pantalla completa', 'Esconde la barra con la hora y la batería', 'pantalla') : ''}</div>`;
 }
 async function guardarSinConexion(){
   if(_bajando) return;
@@ -1273,7 +1289,7 @@ async function guardarSinConexion(){
     ...Object.entries(H).filter(([k])=>!k.startsWith('latin-') || SOLO_LA()).map(([,v])=>v),
     ...((window.ILUS&&window.ILUS.img)||[]).map(n=>window.ILU_DIR+n+'.webp')])];
   _bajando={hechos:0, total:urls.length, fallas:0};
-  const pinta=()=>{ const b=$('[data-act="sinconexion"]'); if(b){ b.textContent=textoBajar(); b.disabled=!!_bajando; } };
+  const pinta=()=>{ const b=$('[data-act="sinconexion"]'); if(b){ const t=b.querySelector('.txt')||b; t.textContent=textoBajar(); b.disabled=!!_bajando; } };
   pinta();
   try{ await navigator.serviceWorker.ready; }catch(e){}
   // sin service worker que controle la página (la primera vez), se guarda directo en la caché de las imágenes

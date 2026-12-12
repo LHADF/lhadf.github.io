@@ -369,6 +369,20 @@ svg.Exsurge .translation,svg.Exsurge .translation tspan{fill:var(--glosa)!import
 .indice{list-style:none;margin:0;padding:0}
 .indice button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;font-family:var(--titulo);font-size:var(--f-item)}
 .tam{display:flex;align-items:center;gap:10px}
+/* Íconos de Opciones (12/12/2026): trazo fino, en el color del texto del control; el elegido, en tinta */
+svg.ico-op{width:22px;height:22px;stroke-width:1.5;flex:none}
+svg.ico-op[style]{height:1.375em}   /* los anchos (pentagrama, Ñ ↔ Æ): el alto de los demás, en em */
+svg.ico-op .fino{stroke-width:1}
+svg.ico-op .r{fill:currentColor;stroke:none}
+.seg button.con-ico{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.fila.con-ico{justify-content:flex-start}
+.fila.con-ico>span{flex:1;min-width:0}
+.fila.con-ico>svg.ico-op{width:26px;height:26px;color:var(--ink2);margin-right:2px}
+.fila.con-ico>svg.ico-op[style]{height:1.6em;width:2.5em !important}
+.btn.con-ico{display:inline-flex;align-items:center;gap:9px}
+.btn.con-ico svg.ico-op{width:20px;height:20px}
+.grupo>p.hint.estado{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.grupo>p.hint.estado svg.ico-op{width:20px;height:20px;color:var(--verde)}
 .tam button{width:48px;height:44px;border:1px solid var(--borde-ctrl);background:var(--paper);border-radius:var(--r-1);font-family:var(--titulo)}
 .tam span{flex:1;text-align:center;font-family:var(--titulo);font-variant-numeric:tabular-nums}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--aviso-fondo);color:var(--ink2);border:1px solid var(--aviso-linea);box-shadow:0 6px 20px var(--sombra);font-family:var(--sans);opacity:1;transition:opacity .45s ease,transform .45s ease;padding:6px 6px 6px 16px;border-radius:var(--r-1);font-size:var(--f-ui);display:flex;align-items:center;gap:8px;width:max-content;z-index:60;max-width:calc(100% - 32px);text-align:center}
