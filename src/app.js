@@ -1239,8 +1239,6 @@ const ICO_OP={
   oscuro:ICO('<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'),
   cantado:ICO('<path class="fino" d="M2 5h28M2 10h28M2 15h28M2 20h28"/><rect class="r" x="6" y="12.8" width="4.4" height="4.4" rx=".5"/><rect class="r" x="13.8" y="7.8" width="4.4" height="4.4" rx=".5"/><rect class="r" x="21.6" y="10.3" width="4.4" height="4.4" rx=".5"/>','',32),
   recitado:ICO('<path d="M4 6h24M4 11h24M4 16h24M4 21h14"/>','',32),
-  // Ñ y Æ en diagonal, cada una en su mitad de un cuadrado redondeado, como el de «Instalar» (Juana, 12/12/2026)
-  trad:ICO('<rect x="2.5" y="2.5" width="19" height="19" rx="4.5"/><path d="M4.2 19.8 19.8 4.2"/><path class="letra" d="M5.2 12.4V7.6l4.4 4.8V7.6M5.3 5.8c.7-.7 1.5-.7 2.2 0s1.5.7 2.2 0M13 18.6l2.6-6.4h3.6M15.6 12.2v6.4h3.6M15.6 15.3h3.2M13.9 16.4h1.7"/>','trad'),
   listo:ICO('<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.6"/>','ok'),
   bajar:ICO('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>'),
   otra:ICO('<path d="M19.5 11a7.5 7.5 0 0 0-13.4-4.2L4.5 8.5M4.5 4.5v4h4M4.5 13a7.5 7.5 0 0 0 13.4 4.2l1.6-1.7M19.5 19.5v-4h-4"/>'),
@@ -1258,7 +1256,7 @@ function hojaOpciones(){
       <p class="hint">${SOLO_LA()?'En prueba. La hora latina de la Liturgia Horarum (Universalis y breviarium.info, calendario general). Por ahora, del 29 de noviembre de 2026 al 30 de noviembre de 2027.':SOLO_ES()?'Todo el oficio en español, también la invocación, el Benedictus y el Magníficat, el Padre nuestro, la conclusión y la antífona de la Virgen.':'Como en ADF: el oficio en español, con la invocación, el cántico evangélico, el Padre nuestro, la conclusión y la antífona de la Virgen en latín.'}</p></div>
     <div class="grupo"><h3>Canto</h3>
       ${seg('cantado',[['si','Cantado','cantado'],['no','Recitado','recitado']],CANTA()?'si':'no')}
-      ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas','trad')}</div>
+      ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas')}</div>
     ${grupoApp()}`);
 }
 /* Grupo «App» de Opciones (Juana, 11/12/2026): instalar, guardar todo para usar sin conexión y pantalla completa.
