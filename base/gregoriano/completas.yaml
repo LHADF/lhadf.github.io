@@ -186,6 +186,8 @@ himno:
     - Amen. = Amén.
 
 # Respuesta a la lectura breve
+# Cantada, con la melodía del Liber Usualis (Juana, 12/12/2026)
+lectura_respuesta_partitura: deo-gratias-lectura.gabc
 lectura_respuesta:
   - Deo grátias. = Demos gracias a Dios.
 # …y palabra por palabra, para la traducción interlineal (como en el Benedicámus de horas.yaml)

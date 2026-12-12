@@ -937,6 +937,8 @@ function horaHTML(){
       case 'resp': h+=respHTML(sec); break;
       case 'mariana': h+=marianaHTML(sec); break;
       case 'deo':   // ℟. Deo grátias, con su traducción (interlineal, palabra por palabra; si no, debajo)
+        // cantado, en partitura, con la melodía del Liber (Juana, 12/12/2026)
+        if(S.canto && CANTA() && sec.gabc){ h+=partituraHTML(sec.gabc, S.trad?sec.glosa:null, false); break; }
         h+= S.trad&&sec.il ? `<div class="vr il"><p><span class="k">℟.</span> <b class="segs">${interHTML(sec.il)}</b></p></div>`
           : `<div class="vr"><p><span class="k">℟.</span> <b>${esc(sec.t)}</b>${sec.tr&&S.trad?`<span class="gl">${esc(sec.tr)}</span>`:''}</p></div>`; break;   // la traducción, solo si está activa
       case 'examen': h+=examenHTML(sec); break;

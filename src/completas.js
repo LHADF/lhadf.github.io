@@ -223,10 +223,12 @@ function marcarOracion(texto, tono){
 // examinado *», «Que Dios *», «El que se aborrece *», «Santa María *»; detrás, solo el posesivo pospuesto («Dios mío *»).
 // «No *», «Yo *», «Señor *», «El Señor *», «En medio *», «Alégrate *», «Padre * justo», «¿Quién *».
 // Devuelve la posición del corte en el texto (el asterisco va ahí, con un espacio a cada lado) o -1.
-const ANT_ATONAS=new Set(('el la los las lo un una unos unas al del a ante bajo con contra de desde en entre hacia hasta para por según sin '
+const ANT_ATONAS=new Set(('el la los las lo un una unos unas al del a ante bajo con contra de desde durante en entre hacia hasta mediante para por según sin '
   +'sobre tras y e ni o u pero mas sino que porque pues si como cuando aunque mientras donde quien quienes cual cuales cuyo cuya cuyos cuyas '
   +'mi mis tu tus su sus nuestro nuestra nuestros nuestras vuestro vuestra vuestros vuestras me te se nos os le les '
   +'he has ha hemos habéis han había habías habíamos habíais habían habrá habrás habremos habréis habrán haya hayas hayamos hayáis hayan '
+  // «haber» en gerundio o infinitivo, con su participio (Juana, 12/12/2026): «Habiéndose enterado *», «Habiendo sido echado *»
+  +'habiendo habiéndose habiéndole habiéndoles habiéndolo habiéndola habiéndolos habiéndolas habiéndonos habiéndoos habiéndome habiéndote haber sido '
   +'san oh tan muy cuán qué cuánto cuánta cuántos cuántas cada este esta estos estas ese esa esos esas aquel aquella aquellos aquellas').split(' '));
 const ANT_POSP=new Set('mío mía míos mías tuyo tuya tuyos tuyas suyo suya suyos suyas nuestro nuestra nuestros nuestras vuestro vuestra vuestros vuestras'.split(' '));
 // adjetivos que en las antífonas van antes del sustantivo (no se separan de él) y formas copulativas (ahí no hay sustantivo)
@@ -642,7 +644,7 @@ function armar(fecha, region){
 
   sec('lectura','Lectura breve',{ref:J.lectura.ref});
   S.push({k:'lectura', es:true, t:{es:J.lectura.texto}});
-  S.push({k:'deo', t:GR.lectura_respuesta[0][0], il:GR.lectura_respuesta_glosa, tr:GR.lectura_respuesta[0][1]});   // ℟. Deo grátias (la dicen todos)
+  S.push({k:'deo', t:GR.lectura_respuesta[0][0], il:GR.lectura_respuesta_glosa, tr:GR.lectura_respuesta[0][1], gabc:GR.lectura_respuesta_gabc, glosa:GR.lectura_respuesta_glosa});   // ℟. Deo grátias (la dicen todos)
 
   if(el.especial){
     sec('responsorio','En lugar del responsorio breve');

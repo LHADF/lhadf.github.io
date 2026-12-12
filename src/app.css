@@ -61,7 +61,7 @@ svg.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;st
 .dia .bio{align-self:flex-start;border:0;background:none;padding:0;min-height:44px;display:inline-flex;align-items:center;font-family:var(--sans);font-size:var(--f-dato);color:var(--rubric);text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--line2)}
 
 .portada{padding-top:max(10px,env(safe-area-inset-top,0px)) !important}
-.dia .meta{display:flex;flex-wrap:wrap;gap:1px 12px;font-size:var(--f-dato);line-height:1.35;color:var(--ink2)}
+.dia .meta{display:flex;flex-wrap:wrap;align-items:center;gap:1px 12px;font-size:var(--f-dato);line-height:1.35;color:var(--ink2)}
 .dia h2 .tit{display:block;margin-top:.15em;font-size:max(.62em,.8rem);line-height:1.25;font-weight:400;font-style:italic;color:var(--ink2)}
 /* rayita suave entre el nombre y los datos del día */
 .dia .meta{border-top:1px solid var(--line2);padding-top:7px}
@@ -115,8 +115,9 @@ svg.ico-cal{width:21px;height:21px;stroke-width:1.4}
 .navdia .iconbtn{font-size:1.5rem;line-height:1}
 .hoybtn{border:1px solid var(--borde-ctrl);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:44px;font-family:var(--sans);font-size:var(--f-dato);color:var(--rubric)}
 .region{display:flex;flex-direction:column;gap:8px;font-family:var(--sans);font-size:var(--f-dato);color:var(--ink2)}
-.arco{position:relative;background:var(--perg-arco);border-radius:999px 999px var(--r-1) var(--r-1);overflow:hidden;height:100%;aspect-ratio:.72}
-.dia.crece .arco{height:calc(13.5rem - 28px);align-self:end}
+/* Alto y ancho fijos (Juana, 12/12/2026): con height:100% y aspect-ratio en la columna auto de la grilla, Safari del iPhone a
+   veces calculaba mal el ancho y el arco quedaba desproporcionado, encima del texto. 13.5rem es el alto de la tarjeta; 28px, su relleno. */
+.arco{position:relative;background:var(--perg-arco);border-radius:999px 999px var(--r-1) var(--r-1);overflow:hidden;height:calc(13.5rem - 28px);width:calc((13.5rem - 28px)*.72);flex:none;align-self:end}
 /* la imagen entra entera, apoyada abajo, dentro del arco (también las verticales) */
 .ilu{position:absolute;inset:16% 10% 7%;background:var(--tinta-ilus);-webkit-mask:var(--ilu) center bottom/contain no-repeat;mask:var(--ilu) center bottom/contain no-repeat}
 .cals{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 -8px}

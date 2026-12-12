@@ -48,11 +48,11 @@ dedicacion:
   padrenuestro_intro: 'Terminemos nuestra oración con las palabras que Cristo nos enseñó:'
   oraciones:
   - para: Cuando el Oficio se celebra en la misma iglesia dedicada
-    texto: 'Señor, tú que nos haces revivir cada año el día de la consagración de esta iglesia: escucha las súplicas de tu pueblo y concédenos que, en este lugar, sepamos ofrecerte siempre un servicio digno y obtengamos de ti una redención cada vez más plena. Por nuestro Señor Jesucristo.'
+    texto: 'Señor, tú que nos haces revivir cada año el día de la consagración de esta iglesia: escucha las súplicas de tu pueblo y concédenos que, en este lugar, sepamos ofrecerte siempre un servicio digno y obtengamos de ti una redención cada vez más plena. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
   - para: Cuando el Oficio se celebra fuera de la iglesia dedicada
-    texto: 'Señor, tú que con piedras vivas y elegidas edificas el templo eterno de tu gloria: acrecienta los dones que el Espíritu ha dado a la Iglesia para que tu pueblo fiel, creciendo como cuerpo de Cristo, llegue a ser la nueva y definitiva Jerusalén. Por nuestro Señor Jesucristo.'
+    texto: 'Señor, tú que con piedras vivas y elegidas edificas el templo eterno de tu gloria: acrecienta los dones que el Espíritu ha dado a la Iglesia para que tu pueblo fiel, creciendo como cuerpo de Cristo, llegue a ser la nueva y definitiva Jerusalén. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
   - para: ''
-    texto: 'Señor, Dios nuestro, que has congregado tu Iglesia y has hecho de ella el cuerpo de tu Hijo: haz que tu pueblo, reunido en tu nombre, te venere, te ame, te siga y, llevado por ti, alcance el reino que le tienes prometido. Por nuestro Señor Jesucristo.'
+    texto: 'Señor, Dios nuestro, que has congregado tu Iglesia y has hecho de ella el cuerpo de tu Hijo: haz que tu pueblo, reunido en tu nombre, te venere, te ame, te siga y, llevado por ti, alcance el reino que le tienes prometido. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
   opciones:
     himno:
     - Nueva Jerusalén y ciudad santa
@@ -120,11 +120,11 @@ dedicacion:
     padrenuestro_intro: 'Terminemos nuestra oración con las palabras que Cristo nos enseñó:'
     oraciones:
     - para: Cuando el Oficio se celebra en la misma iglesia dedicada
-      texto: 'Señor, tú que nos haces revivir cada año el día de la consagración de esta iglesia: escucha las súplicas de tu pueblo y concédenos que, en este lugar, sepamos ofrecerte siempre un servicio digno y obtengamos de ti una redención cada vez más plena. Por nuestro Señor Jesucristo.'
+      texto: 'Señor, tú que nos haces revivir cada año el día de la consagración de esta iglesia: escucha las súplicas de tu pueblo y concédenos que, en este lugar, sepamos ofrecerte siempre un servicio digno y obtengamos de ti una redención cada vez más plena. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
     - para: Cuando el Oficio se celebra fuera de la iglesia dedicada
-      texto: 'Señor, tú que con piedras vivas y elegidas edificas el templo eterno de tu gloria: acrecienta los dones que el Espíritu ha dado a la Iglesia para que tu pueblo fiel, creciendo como cuerpo de Cristo, llegue a ser la nueva y definitiva Jerusalén. Por nuestro Señor Jesucristo.'
+      texto: 'Señor, tú que con piedras vivas y elegidas edificas el templo eterno de tu gloria: acrecienta los dones que el Espíritu ha dado a la Iglesia para que tu pueblo fiel, creciendo como cuerpo de Cristo, llegue a ser la nueva y definitiva Jerusalén. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
     - para: ''
-      texto: 'Señor, Dios nuestro, que has congregado tu Iglesia y has hecho de ella el cuerpo de tu Hijo: haz que tu pueblo, reunido en tu nombre, te venere, te ame, te siga y, llevado por ti, alcance el reino que le tienes prometido. Por nuestro Señor Jesucristo.'
+      texto: 'Señor, Dios nuestro, que has congregado tu Iglesia y has hecho de ella el cuerpo de tu Hijo: haz que tu pueblo, reunido en tu nombre, te venere, te ame, te siga y, llevado por ti, alcance el reino que le tienes prometido. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
     pascua:
       salmodia:
       - ant: 'En las plazas de Jerusalén reina la alegría, y en sus villas resuena el canto de gozo: «Aleluia.»'
@@ -191,21 +191,21 @@ virgen-maria:
   padrenuestro_intro: 'Confiando en el Señor, que hizo obras grandes en María, pidamos al Padre que colme también de bienes al mundo hambriento:'
   oraciones:
   - para: Tiempo de Adviento
-    texto: Dios nuestro, cuyo Verbo inefable fue recibido por la Virgen Inmaculada cuando aceptó tu designio, manifestado por el anuncio del ángel, e, inundada por la luz del Espíritu Santo, fue convertida en mansión de la divinidad, concédenos que también nosotros, a imitación suya, aceptemos siempre sincera y humildemente tu voluntad. Por nuestro Señor Jesucristo.
+    texto: Dios nuestro, cuyo Verbo inefable fue recibido por la Virgen Inmaculada cuando aceptó tu designio, manifestado por el anuncio del ángel, e, inundada por la luz del Espíritu Santo, fue convertida en mansión de la divinidad, concédenos que también nosotros, a imitación suya, aceptemos siempre sincera y humildemente tu voluntad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: Tiempo de Navidad
-    texto: Señor Dios, que por la maternidad virginal de María has dado a los hombres los tesoros de la salvación, haz que sintamos la intercesión de la Virgen Madre, de quien hemos recibido al autor de la vida, Jesucristo, Hijo tuyo y Señor nuestro. Él que vive y reina contigo.
+    texto: Señor Dios, que por la maternidad virginal de María has dado a los hombres los tesoros de la salvación, haz que sintamos la intercesión de la Virgen Madre, de quien hemos recibido al autor de la vida, Jesucristo, Hijo tuyo y Señor nuestro. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Señor Dios todopoderoso, haz que, por la intercesión de santa María, la Virgen, nosotros, tus hijos, gocemos de plena salud de alma y cuerpo, vivamos alegres en medio de las dificultades del mundo y alcancemos la felicidad de tu reino eterno. Por nuestro Señor Jesucristo.
+    texto: Señor Dios todopoderoso, haz que, por la intercesión de santa María, la Virgen, nosotros, tus hijos, gocemos de plena salud de alma y cuerpo, vivamos alegres en medio de las dificultades del mundo y alcancemos la felicidad de tu reino eterno. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Perdona, Señor, las culpas de tus fieles y haz que, quienes no logramos agradarte con nuestros actos seamos salvados por la intercesión de la Madre de tu Hijo, nuestro Señor Jesucristo. Él que vive y reina contigo.
+    texto: Perdona, Señor, las culpas de tus fieles y haz que, quienes no logramos agradarte con nuestros actos seamos salvados por la intercesión de la Madre de tu Hijo, nuestro Señor Jesucristo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Ven en ayuda de nuestra debilidad, Dios de misericordia, y haz que, al recordar hoy a la Madre de tu Hijo, por su intercesión nos veamos libres de nuestras culpas. Por nuestro Señor Jesucristo.
+    texto: Ven en ayuda de nuestra debilidad, Dios de misericordia, y haz que, al recordar hoy a la Madre de tu Hijo, por su intercesión nos veamos libres de nuestras culpas. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Que venga en nuestra ayuda, Señor, la poderosa intercesión de la Virgen María; así nos veremos libres de todo peligro y gozaremos de tu paz. Por nuestro Señor Jesucristo.
+    texto: Que venga en nuestra ayuda, Señor, la poderosa intercesión de la Virgen María; así nos veremos libres de todo peligro y gozaremos de tu paz. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Concédenos, Señor, la valiosa intercesión de la Virgen María, cuya gloriosa memoria hoy celebramos, y danos parte en los dones de tu amor por la intercesión de aquella a la que hiciste llena de gracia. Por nuestro Señor Jesucristo.
+    texto: Concédenos, Señor, la valiosa intercesión de la Virgen María, cuya gloriosa memoria hoy celebramos, y danos parte en los dones de tu amor por la intercesión de aquella a la que hiciste llena de gracia. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Te pedimos, Señor, que la maternal intercesión de la Madre de tu Hijo libre de los males del mundo y conduzca a los gozos de tu reino a los fieles que se alegran al saberse protegidos por la Virgen María. Por nuestro Señor Jesucristo.
+    texto: Te pedimos, Señor, que la maternal intercesión de la Madre de tu Hijo libre de los males del mundo y conduzca a los gozos de tu reino a los fieles que se alegran al saberse protegidos por la Virgen María. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   opciones:
     # himno:
     # - Todos te deben servir  # oculto 25/11/2026: del libro, y hay himno de sync
@@ -290,21 +290,21 @@ virgen-maria:
     padrenuestro_intro: 'Confiando en el Señor, que hizo obras grandes en María, pidamos al Padre que colme también de bienes al mundo hambriento:'
     oraciones:
     - para: Tiempo de Adviento
-      texto: Dios nuestro, cuyo Verbo inefable fue recibido por la Virgen Inmaculada cuando aceptó tu designio, manifestado por el anuncio del ángel, e, inundada por la luz del Espíritu Santo, fue convertida en mansión de la divinidad, concédenos que también nosotros, a imitación suya, aceptemos siempre sincera y humildemente tu voluntad. Por nuestro Señor Jesucristo.
+      texto: Dios nuestro, cuyo Verbo inefable fue recibido por la Virgen Inmaculada cuando aceptó tu designio, manifestado por el anuncio del ángel, e, inundada por la luz del Espíritu Santo, fue convertida en mansión de la divinidad, concédenos que también nosotros, a imitación suya, aceptemos siempre sincera y humildemente tu voluntad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: Tiempo de Navidad
-      texto: Señor Dios, que por la maternidad virginal de María has dado a los hombres los tesoros de la salvación, haz que sintamos la intercesión de la Virgen Madre, de quien hemos recibido al autor de la vida, Jesucristo, Hijo tuyo y Señor nuestro. Que vive y reina contigo.
+      texto: Señor Dios, que por la maternidad virginal de María has dado a los hombres los tesoros de la salvación, haz que sintamos la intercesión de la Virgen Madre, de quien hemos recibido al autor de la vida, Jesucristo, Hijo tuyo y Señor nuestro. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Señor Dios todopoderoso, haz que, por la intercesión de santa María, la Virgen, nosotros, tus hijos, gocemos de plena salud de alma y cuerpo, vivamos alegres en medio de las dificultades del mundo y alcancemos la felicidad de tu reino eterno. Por nuestro Señor Jesucristo.
+      texto: Señor Dios todopoderoso, haz que, por la intercesión de santa María, la Virgen, nosotros, tus hijos, gocemos de plena salud de alma y cuerpo, vivamos alegres en medio de las dificultades del mundo y alcancemos la felicidad de tu reino eterno. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Perdona, Señor, las culpas de tus fieles y haz que quienes no logramos agradarte con nuestros actos seamos salvados por la intercesión de la Madre de tu Hijo, nuestro Señor Jesucristo. Él que vive y reina contigo.
+      texto: Perdona, Señor, las culpas de tus fieles y haz que quienes no logramos agradarte con nuestros actos seamos salvados por la intercesión de la Madre de tu Hijo, nuestro Señor Jesucristo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Ven en ayuda de nuestra debilidad, Dios de misericordia, y haz que, al recordar hoy a la Madre de tu Hijo, por su intercesión nos veamos libres de nuestras culpas. Por nuestro Señor Jesucristo.
+      texto: Ven en ayuda de nuestra debilidad, Dios de misericordia, y haz que, al recordar hoy a la Madre de tu Hijo, por su intercesión nos veamos libres de nuestras culpas. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Que venga en nuestra ayuda, Señor, la poderosa intercesión de la Virgen María; así nos veremos libres de todo peligro y gozaremos de tu paz. Por nuestro Señor Jesucristo.
+      texto: Que venga en nuestra ayuda, Señor, la poderosa intercesión de la Virgen María; así nos veremos libres de todo peligro y gozaremos de tu paz. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Concédenos, Señor, la valiosa intercesión de la Virgen María, cuya gloriosa memoria hoy celebramos, y danos parte en los dones de tu amor por la intercesión de aquella a la que hiciste llena de gracia. Por nuestro Señor Jesucristo.
+      texto: Concédenos, Señor, la valiosa intercesión de la Virgen María, cuya gloriosa memoria hoy celebramos, y danos parte en los dones de tu amor por la intercesión de aquella a la que hiciste llena de gracia. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Te pedimos, Señor, que la maternal intercesión de la Madre de tu Hijo libre de los males del mundo y conduzca a los gozos de tu reino a los fieles que se alegran al saberse protegidos por la Virgen María. Por nuestro Señor Jesucristo.
+      texto: Te pedimos, Señor, que la maternal intercesión de la Madre de tu Hijo libre de los males del mundo y conduzca a los gozos de tu reino a los fieles que se alegran al saberse protegidos por la Virgen María. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     opciones:
       ant_magnificat:
       - Me felicitarán todas las generaciones, porque Dios ha mirado la humillación de su esclava.
@@ -509,13 +509,13 @@ varios-martires:
   padrenuestro_intro: ''
   oraciones:
   - para: ''
-    texto: 'Dios todopoderoso y eterno, que diste a los santos mártires N. y N. la valentía de aceptar la muerte por el nombre de Cristo: concede también tu fuerza a nuestra debilidad para que, a ejemplo de aquellos que no dudaron en morir por ti, nosotros sepamos también ser fuertes, confesando tu nombre con nuestras vidas. Por nuestro Señor Jesucristo.'
+    texto: 'Dios todopoderoso y eterno, que diste a los santos mártires N. y N. la valentía de aceptar la muerte por el nombre de Cristo: concede también tu fuerza a nuestra debilidad para que, a ejemplo de aquellos que no dudaron en morir por ti, nosotros sepamos también ser fuertes, confesando tu nombre con nuestras vidas. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
   - para: ''
-    texto: Que la poderosa intercesión de los santos mártires N. y N. sea nuestra ayuda, Señor, y que su oración nos haga fuertes en la confesión intrépida de tu verdad. Por nuestro Señor Jesucristo.
+    texto: Que la poderosa intercesión de los santos mártires N. y N. sea nuestra ayuda, Señor, y que su oración nos haga fuertes en la confesión intrépida de tu verdad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: las mártires vírgenes
-    texto: Tú, Señor, que nos alegras hoy con la fiesta anual de las santas N. y N., concédenos la ayuda de sus méritos, ya que has querido iluminarnos con el ejemplo de su virginidad y de su fortaleza. Por nuestro Señor Jesucristo.
+    texto: Tú, Señor, que nos alegras hoy con la fiesta anual de las santas N. y N., concédenos la ayuda de sus méritos, ya que has querido iluminarnos con el ejemplo de su virginidad y de su fortaleza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: las santas mujeres
-    texto: Señor, ya que por don tuyo la fuerza se realiza en la debilidad, concede a cuantos estamos celebrando la victoria de las santas mártires N. y N. que obtengamos la fortaleza de vencer nuestras dificultades como ellas vencieron los tormentos del martirio. Por nuestro Señor Jesucristo.
+    texto: Señor, ya que por don tuyo la fuerza se realiza en la debilidad, concede a cuantos estamos celebrando la victoria de las santas mártires N. y N. que obtengamos la fortaleza de vencer nuestras dificultades como ellas vencieron los tormentos del martirio. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   pascua:
     salmodia:
     - ant: Los cuerpos de los santos fueron sepultados en paz, y su fama vive por generaciones. Aleluia.
@@ -595,13 +595,13 @@ varios-martires:
     padrenuestro_intro: ''
     oraciones:
     - para: ''
-      texto: 'Dios todopoderoso y eterno, que diste a los santos mártires N. y N. la valentía de aceptar la muerte por el nombre de Cristo: concede también tu fuerza a nuestra debilidad para que, a ejemplo de aquellos que no dudaron en morir por ti, nosotros sepamos también ser fuertes, confesando tu nombre con nuestras vidas. Por nuestro Señor Jesucristo.'
+      texto: 'Dios todopoderoso y eterno, que diste a los santos mártires N. y N. la valentía de aceptar la muerte por el nombre de Cristo: concede también tu fuerza a nuestra debilidad para que, a ejemplo de aquellos que no dudaron en morir por ti, nosotros sepamos también ser fuertes, confesando tu nombre con nuestras vidas. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
     - para: ''
-      texto: Que la poderosa intercesión de los santos mártires N. y N. sea nuestra ayuda, Señor, y que su oración nos haga fuertes en la confesión intrépida de tu verdad. Por nuestro Señor Jesucristo.
+      texto: Que la poderosa intercesión de los santos mártires N. y N. sea nuestra ayuda, Señor, y que su oración nos haga fuertes en la confesión intrépida de tu verdad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: las mártires vírgenes
-      texto: Tú, Señor, que nos alegras hoy con la fiesta anual de las santas N. y N., concédenos la ayuda de sus méritos, ya que has querido iluminarnos con el ejemplo de su virginidad y de su fortaleza. Por nuestro Señor Jesucristo.
+      texto: Tú, Señor, que nos alegras hoy con la fiesta anual de las santas N. y N., concédenos la ayuda de sus méritos, ya que has querido iluminarnos con el ejemplo de su virginidad y de su fortaleza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: las santas mujeres
-      texto: Señor, ya que por don tuyo la fuerza se realiza en la debilidad, concede a cuantos estamos celebrando la victoria de las santas mártires N. y N. que obtengamos la fortaleza de vencer nuestras dificultades como ellas vencieron los tormentos del martirio. Por nuestro Señor Jesucristo.
+      texto: Señor, ya que por don tuyo la fuerza se realiza en la debilidad, concede a cuantos estamos celebrando la victoria de las santas mártires N. y N. que obtengamos la fortaleza de vencer nuestras dificultades como ellas vencieron los tormentos del martirio. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     pascua:
       salmodia:
       - ant: Muchos tormentos sufrieron los santos antes de alcanzar la palma del martirio. Aleluia.
@@ -683,13 +683,13 @@ un-martir:
   padrenuestro_intro: ''
   oraciones:
   - para: ''
-    texto: Dios de poder y misericordia, que diste tu fuerza al mártir san N. para que pudiera resistir el dolor de su martirio, concédenos que quienes celebramos hoy el día de su victoria, con tu protección, vivamos libres de las asechanzas del enemigo. Por nuestro Señor Jesucristo.
+    texto: Dios de poder y misericordia, que diste tu fuerza al mártir san N. para que pudiera resistir el dolor de su martirio, concédenos que quienes celebramos hoy el día de su victoria, con tu protección, vivamos libres de las asechanzas del enemigo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Dios todopoderoso y eterno, que concediste a san N. luchar por la fe hasta derramar su sangre, haz que, ayudados por su intercesión, soportemos por tu amor nuestras dificultades y con valentía caminemos hacia ti que eres la fuente de toda vida. Por nuestro Señor Jesucristo.
+    texto: Dios todopoderoso y eterno, que concediste a san N. luchar por la fe hasta derramar su sangre, haz que, ayudados por su intercesión, soportemos por tu amor nuestras dificultades y con valentía caminemos hacia ti que eres la fuente de toda vida. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: una mártir virgen
-    texto: Tú, Señor, que nos alegras hoy con la fiesta anual de santa N., concédenos la ayuda de sus méritos, ya que has querido iluminarnos con el ejemplo de su virginidad y de su fortaleza. Por nuestro Señor Jesucristo.
+    texto: Tú, Señor, que nos alegras hoy con la fiesta anual de santa N., concédenos la ayuda de sus méritos, ya que has querido iluminarnos con el ejemplo de su virginidad y de su fortaleza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: una mujer mártir
-    texto: Señor, ya que por don tuyo la fuerza se realiza en la debilidad, concede a cuantos estamos celebrando la victoria de la santa mártir N. que obtengamos la fortaleza de vencer nuestras dificultades como ella venció los tormentos del martirio. Por nuestro Señor Jesucristo.
+    texto: Señor, ya que por don tuyo la fuerza se realiza en la debilidad, concede a cuantos estamos celebrando la victoria de la santa mártir N. que obtengamos la fortaleza de vencer nuestras dificultades como ella venció los tormentos del martirio. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   opciones:
     himno:
     - Palabra del Señor ya rubricada
@@ -768,13 +768,13 @@ un-martir:
     padrenuestro_intro: ''
     oraciones:
     - para: ''
-      texto: Dios de poder y misericordia, que diste tu fuerza al mártir san N. para que pudiera resistir el dolor de su martirio, concédenos que quienes celebramos hoy el día de su victoria, con tu protección, vivamos libres de las asechanzas del enemigo. Por nuestro Señor Jesucristo.
+      texto: Dios de poder y misericordia, que diste tu fuerza al mártir san N. para que pudiera resistir el dolor de su martirio, concédenos que quienes celebramos hoy el día de su victoria, con tu protección, vivamos libres de las asechanzas del enemigo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Dios todopoderoso y eterno, que concediste a san N. luchar por la fe hasta derramar su sangre, haz que, ayudados por su intercesión, soportemos por tu amor nuestras dificultades y con valentía caminemos hacia ti que eres la fuente de toda vida. Por nuestro Señor Jesucristo.
+      texto: Dios todopoderoso y eterno, que concediste a san N. luchar por la fe hasta derramar su sangre, haz que, ayudados por su intercesión, soportemos por tu amor nuestras dificultades y con valentía caminemos hacia ti que eres la fuente de toda vida. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: una mártir virgen
-      texto: Tú, Señor, que nos alegras hoy con la fiesta anual de santa N., concédenos la ayuda de sus méritos, ya que has querido iluminarnos con el ejemplo de su virginidad y de su fortaleza. Por nuestro Señor Jesucristo.
+      texto: Tú, Señor, que nos alegras hoy con la fiesta anual de santa N., concédenos la ayuda de sus méritos, ya que has querido iluminarnos con el ejemplo de su virginidad y de su fortaleza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: una mujer mártir
-      texto: Señor, ya que por don tuyo la fuerza se realiza en la debilidad, concede a cuantos estamos celebrando la victoria de la santa mártir N. que obtengamos la fortaleza de vencer nuestras dificultades como ella venció los tormentos del martirio. Por nuestro Señor Jesucristo.
+      texto: Señor, ya que por don tuyo la fuerza se realiza en la debilidad, concede a cuantos estamos celebrando la victoria de la santa mártir N. que obtengamos la fortaleza de vencer nuestras dificultades como ella venció los tormentos del martirio. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     pascua:
       salmodia:
       - ant: Si uno se pone de mi parte ante los hombres, también el Hijo del hombre se pondrá de su parte ante el Padre. Aleluia.
@@ -910,17 +910,17 @@ pastores:
   padrenuestro_intro: 'Digamos juntos la oración que Cristo nos enseñó como modelo de toda oración:'
   oraciones:
   - para: un santo papa
-    texto: Dios todopoderoso y eterno, que quisiste que san N., papa, presidiera a todo tu pueblo y lo iluminara con su ejemplo y sus palabras, por su intercesión protege a los pastores de la Iglesia y a sus rebaños y hazlos progresar por el camino de la salvación eterna. Por nuestro Señor Jesucristo.
+    texto: Dios todopoderoso y eterno, que quisiste que san N., papa, presidiera a todo tu pueblo y lo iluminara con su ejemplo y sus palabras, por su intercesión protege a los pastores de la Iglesia y a sus rebaños y hazlos progresar por el camino de la salvación eterna. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo obispo
-    texto: Señor, tú que colocaste a san N. en el número de los santos pastores y lo hiciste brillar por el ardor de la caridad y de aquella fe que vence al mundo, haz que también nosotros, por su intercesión, perseveremos firmes en la fe y arraigados en el amor merezcamos así participar de su gloria. Por nuestro Señor Jesucristo.
+    texto: Señor, tú que colocaste a san N. en el número de los santos pastores y lo hiciste brillar por el ardor de la caridad y de aquella fe que vence al mundo, haz que también nosotros, por su intercesión, perseveremos firmes en la fe y arraigados en el amor merezcamos así participar de su gloria. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo fundador de una Iglesia
-    texto: Señor, tú que por la predicación de san N. [obispo] llamaste a nuestros padres a la luz admirable del Evangelio, te pedimos que, por su intercesión, nosotros crezcamos también en tu gracia y en el conocimiento de nuestro Señor Jesucristo. Que vive y reina contigo.
+    texto: Señor, tú que por la predicación de san N. [obispo] llamaste a nuestros padres a la luz admirable del Evangelio, te pedimos que, por su intercesión, nosotros crezcamos también en tu gracia y en el conocimiento de nuestro Señor Jesucristo. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo pastor
-    texto: Señor, luz de los fieles y pastor de las almas, tú que elegiste a san N. [obispo] para que, en la Iglesia apacentara tus ovejas con su palabra y las iluminara con su ejemplo, te pedimos que, por su intercesión, nos concedas perseverar en la fe que él nos enseñó con su palabra y seguir el camino que nos mostró con su ejemplo. Por nuestro Señor Jesucristo.
+    texto: Señor, luz de los fieles y pastor de las almas, tú que elegiste a san N. [obispo] para que, en la Iglesia apacentara tus ovejas con su palabra y las iluminara con su ejemplo, te pedimos que, por su intercesión, nos concedas perseverar en la fe que él nos enseñó con su palabra y seguir el camino que nos mostró con su ejemplo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Señor, tú que diste a san N. la abundancia del espíritu de verdad y de amor para que fuera un buen pastor de tu pueblo, concede a cuantos celebramos hoy su fiesta adelantar en la virtud, imitando sus ejemplos, y sentirnos protegidos con su valiosa intercesión. Por nuestro Señor Jesucristo.
+    texto: Señor, tú que diste a san N. la abundancia del espíritu de verdad y de amor para que fuera un buen pastor de tu pueblo, concede a cuantos celebramos hoy su fiesta adelantar en la virtud, imitando sus ejemplos, y sentirnos protegidos con su valiosa intercesión. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo misionero
-    texto: Dios y Señor nuestro, que con tu amor hacia los hombres quisiste que san N. anunciara a los pueblos la riqueza insondable que es Cristo, concédenos, por su intercesión, crecer en el conocimiento del misterio de Cristo y vivir siempre según las enseñanzas del Evangelio, fructificando con toda clase de buenas obras. Por nuestro Señor Jesucristo.
+    texto: Dios y Señor nuestro, que con tu amor hacia los hombres quisiste que san N. anunciara a los pueblos la riqueza insondable que es Cristo, concédenos, por su intercesión, crecer en el conocimiento del misterio de Cristo y vivir siempre según las enseñanzas del Evangelio, fructificando con toda clase de buenas obras. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   opciones:
     ant_magnificat:
     - Te doy gracias, Cristo, pastor bueno, porque has querido glorificarme; te suplico que las ovejas que pusiste a mi cuidado participen conmigo eternamente de tu gloria.
@@ -991,17 +991,17 @@ pastores:
     padrenuestro_intro: 'Digamos juntos la oración que Cristo nos enseñó como modelo de toda oración:'
     oraciones:
     - para: un santo papa
-      texto: Dios todopoderoso y eterno, que quisiste que san N., papa, presidiera a todo tu pueblo y lo iluminara con su ejemplo y sus palabras, por su intercesión protege a los pastores de la Iglesia y a sus rebaños y hazlos progresar por el camino de la salvación eterna. Por nuestro Señor Jesucristo.
+      texto: Dios todopoderoso y eterno, que quisiste que san N., papa, presidiera a todo tu pueblo y lo iluminara con su ejemplo y sus palabras, por su intercesión protege a los pastores de la Iglesia y a sus rebaños y hazlos progresar por el camino de la salvación eterna. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo obispo
-      texto: Señor, tú que colocaste a san N. en el número de los santos pastores y lo hiciste brillar por el ardor de la caridad y de aquella fe que vence al mundo, haz que también nosotros, por su intercesión, perseveremos firmes en la fe y arraigados en el amor merezcamos así participar de su gloria. Por nuestro Señor Jesucristo.
+      texto: Señor, tú que colocaste a san N. en el número de los santos pastores y lo hiciste brillar por el ardor de la caridad y de aquella fe que vence al mundo, haz que también nosotros, por su intercesión, perseveremos firmes en la fe y arraigados en el amor merezcamos así participar de su gloria. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo fundador de una Iglesia
-      texto: Señor, tú que por la predicación de san N. [obispo] llamaste a nuestros padres a la luz admirable del Evangelio, te pedimos que, por su intercesión, nosotros crezcamos también en tu gracia y en el conocimiento de nuestro Señor Jesucristo. Que vive y reina contigo.
+      texto: Señor, tú que por la predicación de san N. [obispo] llamaste a nuestros padres a la luz admirable del Evangelio, te pedimos que, por su intercesión, nosotros crezcamos también en tu gracia y en el conocimiento de nuestro Señor Jesucristo. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo pastor
-      texto: Señor, luz de los fieles y pastor de las almas, tú que elegiste a san N. [obispo] para que, en la Iglesia apacentara tus ovejas con su palabra y las iluminara con su ejemplo, te pedimos que, por su intercesión, nos concedas perseverar en la fe que él nos enseñó con su palabra y seguir el camino que nos mostró con su ejemplo. Por nuestro Señor Jesucristo.
+      texto: Señor, luz de los fieles y pastor de las almas, tú que elegiste a san N. [obispo] para que, en la Iglesia apacentara tus ovejas con su palabra y las iluminara con su ejemplo, te pedimos que, por su intercesión, nos concedas perseverar en la fe que él nos enseñó con su palabra y seguir el camino que nos mostró con su ejemplo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Señor, tú que diste a san N. la abundancia del espíritu de verdad y de amor para que fuera un buen pastor de tu pueblo, concede a cuantos celebramos hoy su fiesta adelantar en la virtud, imitando sus ejemplos, y sentirnos protegidos con su valiosa intercesión. Por nuestro Señor Jesucristo.
+      texto: Señor, tú que diste a san N. la abundancia del espíritu de verdad y de amor para que fuera un buen pastor de tu pueblo, concede a cuantos celebramos hoy su fiesta adelantar en la virtud, imitando sus ejemplos, y sentirnos protegidos con su valiosa intercesión. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo misionero
-      texto: Dios y Señor nuestro, que con tu amor hacia los hombres quisiste que san N. anunciara a los pueblos la riqueza insondable que es Cristo, concédenos, por su intercesión, crecer en el conocimiento del misterio de Cristo y vivir siempre según las enseñanzas del Evangelio, fructificando con toda clase de buenas obras. Por nuestro Señor Jesucristo.
+      texto: Dios y Señor nuestro, que con tu amor hacia los hombres quisiste que san N. anunciara a los pueblos la riqueza insondable que es Cristo, concédenos, por su intercesión, crecer en el conocimiento del misterio de Cristo y vivir siempre según las enseñanzas del Evangelio, fructificando con toda clase de buenas obras. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     pascua:
       salmodia:
       - ant: Os daré pastores conforme a mi corazón, que os apacienten con ciencia y doctrina.
@@ -1052,7 +1052,7 @@ doctores:
   ant_magnificat: Oh doctor admirable, luz de la Iglesia santa, san N., fiel cumplidor de la ley, ruega por nosotros al Hijo de Dios.
   oraciones:
   - para: ''
-    texto: Tú, Señor, que concediste a san N. un conocimiento profundo de la sabiduría divina, concédenos, por su intercesión, ser siempre fieles a tu palabra y llevarla a la práctica en nuestra vida. Por nuestro Señor Jesucristo.
+    texto: Tú, Señor, que concediste a san N. un conocimiento profundo de la sabiduría divina, concédenos, por su intercesión, ser siempre fieles a tu palabra y llevarla a la práctica en nuestra vida. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   pascua:
     responsorio:
     - - V
@@ -1088,7 +1088,7 @@ doctores:
     ant_magnificat: Quien cumpla y enseñe mi ley será grande en el reino de los cielos.
     oraciones:
     - para: ''
-      texto: Tú, Señor, que concediste a san N. un conocimiento profundo de la sabiduría divina, concédenos, por su intercesión, ser siempre fieles a tu palabra y llevarla a la práctica en nuestra vida. Por nuestro Señor Jesucristo.
+      texto: Tú, Señor, que concediste a san N. un conocimiento profundo de la sabiduría divina, concédenos, por su intercesión, ser siempre fieles a tu palabra y llevarla a la práctica en nuestra vida. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
       texto: Invitatorio.
     pascua:
@@ -1150,9 +1150,9 @@ virgenes:
   padrenuestro_intro: 'Oremos con Jesús, diciendo a nuestro Padre:'
   oraciones:
   - para: ''
-    texto: Tú, Señor, que te complaces en habitar en los limpios y sinceros de corazón, por intercesión de santa N., virgen, concédenos vivir de tal manera que merezcamos tenerte siempre entre nosotros. Por nuestro Señor Jesucristo.
+    texto: Tú, Señor, que te complaces en habitar en los limpios y sinceros de corazón, por intercesión de santa N., virgen, concédenos vivir de tal manera que merezcamos tenerte siempre entre nosotros. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Escucha, Señor, nuestras plegarias y concede a los que celebramos la virtud de santa N., virgen, crecer siempre en tu amor y perseverar en él hasta el fin. Que vive y reina contigo.
+    texto: Escucha, Señor, nuestras plegarias y concede a los que celebramos la virtud de santa N., virgen, crecer siempre en tu amor y perseverar en él hasta el fin. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: varias santas vírgenes
     texto: Te pedimos, Señor, que manifiestes la grandeza de tu amor hacia nosotros, para que así como hoy podemos alegrarnos al celebrar la fiesta de las santas vírgenes N. y N., así podamos también disfrutar un día de su compañía en la felicidad de tu reino.
   # opciones:
@@ -1228,11 +1228,11 @@ virgenes:
     padrenuestro_intro: 'Oremos con Jesús, diciendo a nuestro Padre:'
     oraciones:
     - para: ''
-      texto: Tú, Señor, que te complaces en habitar en los limpios y sinceros de corazón, por intercesión de santa N., virgen, concédenos vivir de tal manera que merezcamos tenerte siempre entre nosotros. Por nuestro Señor Jesucristo.
+      texto: Tú, Señor, que te complaces en habitar en los limpios y sinceros de corazón, por intercesión de santa N., virgen, concédenos vivir de tal manera que merezcamos tenerte siempre entre nosotros. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Escucha, Señor, nuestras plegarias y concede a los que celebramos la virtud de santa N., virgen, crecer siempre en tu amor y perseverar en él hasta el fin. Que vive y reina contigo.
+      texto: Escucha, Señor, nuestras plegarias y concede a los que celebramos la virtud de santa N., virgen, crecer siempre en tu amor y perseverar en él hasta el fin. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: varias santas vírgenes
-      texto: Te pedimos, Señor, que manifiestes la grandeza de tu amor hacia nosotros, para que así como hoy podemos alegrarnos al celebrar la fiesta de las santas vírgenes N. y N., así podamos también disfrutar un día de su compañía en la felicidad de tu reino. Por nuestro Señor Jesucristo.
+      texto: Te pedimos, Señor, que manifiestes la grandeza de tu amor hacia nosotros, para que así como hoy podemos alegrarnos al celebrar la fiesta de las santas vírgenes N. y N., así podamos también disfrutar un día de su compañía en la felicidad de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     pascua:
       salmodia:
       - ant: Venid, hijas, contemplad al Señor y quedaréis radiantes. Aleluia.
@@ -1305,27 +1305,27 @@ santos-varones:
   padrenuestro_intro: 'Porque nos llamamos y somos hijos de Dios, nos atrevemos a decir:'
   oraciones:
   - para: ''
-    texto: Confesamos, Señor, que sólo tú eres santo y que sin ti nadie es bueno, y humildemente te pedimos que la intercesión de san N. venga en nuestra ayuda para que de tal forma vivamos en el mundo que merezcamos llegar a la contemplación de tu gloria. Por nuestro Señor Jesucristo.
+    texto: Confesamos, Señor, que sólo tú eres santo y que sin ti nadie es bueno, y humildemente te pedimos que la intercesión de san N. venga en nuestra ayuda para que de tal forma vivamos en el mundo que merezcamos llegar a la contemplación de tu gloria. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Concédenos, Señor todopoderoso, que el ejemplo de san N. nos estimule a una vida más perfecta y que cuantos celebramos su fiesta sepamos también imitar sus ejemplos. Por nuestro Señor Jesucristo.
+    texto: Concédenos, Señor todopoderoso, que el ejemplo de san N. nos estimule a una vida más perfecta y que cuantos celebramos su fiesta sepamos también imitar sus ejemplos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: varios santos
-    texto: Dios todopoderoso y eterno, que al premiar a los santos nos ofreces una prueba de tu gran amor hacia los hombres, te pedimos que la intercesión y el ejemplo de los santos nos sirva siempre de ayuda para seguir más fielmente a Jesucristo, tu Hijo. Él que vive y reina contigo.
+    texto: Dios todopoderoso y eterno, que al premiar a los santos nos ofreces una prueba de tu gran amor hacia los hombres, te pedimos que la intercesión y el ejemplo de los santos nos sirva siempre de ayuda para seguir más fielmente a Jesucristo, tu Hijo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo religioso
-    texto: Tú, Señor, que concediste a san N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de este santo, la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Él que vive y reina contigo.
+    texto: Tú, Señor, que concediste a san N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de este santo, la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo abad
-    texto: Tú, Señor, que nos has dado un modelo de perfección evangélica en la vida ejemplar de san N., abad, concédenos en medio de los acontecimientos de este mundo, que sepamos adherirnos, con todo nuestro corazón, a los bienes de tu reino eterno. Él que vive y reina contigo.
+    texto: Tú, Señor, que nos has dado un modelo de perfección evangélica en la vida ejemplar de san N., abad, concédenos en medio de los acontecimientos de este mundo, que sepamos adherirnos, con todo nuestro corazón, a los bienes de tu reino eterno. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo que se distinguió en el ejercicio de las obras de misericordia
-    texto: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de san N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+    texto: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de san N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo educador
-    texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a san N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo.
+    texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a san N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Proclamamos, Señor, que sólo tú eres santo, sólo tú eres bueno y nadie puede serlo sin tu gracia; por eso te pedimos que, mediante la intercesión de san N. nos ayudes a vivir de tal forma en el mundo, que nunca nos veamos privados de tu gloria. Por nuestro Señor Jesucristo.
+    texto: Proclamamos, Señor, que sólo tú eres santo, sólo tú eres bueno y nadie puede serlo sin tu gracia; por eso te pedimos que, mediante la intercesión de san N. nos ayudes a vivir de tal forma en el mundo, que nunca nos veamos privados de tu gloria. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Concédenos, Dios todopoderoso, que el ejemplo de los santos nos estimule a una vida más perfecta, para que al celebrar la memoria de san N., lo sepamos imitar en las obras. Por nuestro Señor Jesucristo.
+    texto: Concédenos, Dios todopoderoso, que el ejemplo de los santos nos estimule a una vida más perfecta, para que al celebrar la memoria de san N., lo sepamos imitar en las obras. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: varios santos
-    texto: 'Dios todopoderoso y eterno, tú has querido darnos una prueba suprema de tu amor en la glorificación de tus santos: concédenos ahora que su intercesión nos ayude y su ejemplo nos mueva a imitar fielmente a tu Hijo, Jesucristo. Que vive y reina contigo.'
+    texto: 'Dios todopoderoso y eterno, tú has querido darnos una prueba suprema de tu amor en la glorificación de tus santos: concédenos ahora que su intercesión nos ayude y su ejemplo nos mueva a imitar fielmente a tu Hijo, Jesucristo. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
   - para: un santo que se ha consagrado a una actividad caritativa
-    texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de san N., podamos ser un día contados entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+    texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de san N., podamos ser un día contados entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   pascua:
     salmodia:
     - ant: Fue hallado intachable y perfecto; su gloria será eterna. Aleluia.
@@ -1397,27 +1397,27 @@ santos-varones:
     padrenuestro_intro: 'Porque nos llamamos y somos hijos de Dios, nos atrevemos a decir:'
     oraciones:
     - para: ''
-      texto: Confesamos, Señor, que sólo tú eres santo y que sin ti nadie es bueno, y humildemente te pedimos que la intercesión de san N. venga en nuestra ayuda para que de tal forma vivamos en el mundo que merezcamos llegar a la contemplación de tu gloria. Por nuestro Señor Jesucristo.
+      texto: Confesamos, Señor, que sólo tú eres santo y que sin ti nadie es bueno, y humildemente te pedimos que la intercesión de san N. venga en nuestra ayuda para que de tal forma vivamos en el mundo que merezcamos llegar a la contemplación de tu gloria. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Concédenos, Señor todopoderoso, que el ejemplo de san N. nos estimule a una vida más perfecta y que cuantos celebramos su fiesta sepamos también imitar sus ejemplos. Por nuestro Señor Jesucristo.
+      texto: Concédenos, Señor todopoderoso, que el ejemplo de san N. nos estimule a una vida más perfecta y que cuantos celebramos su fiesta sepamos también imitar sus ejemplos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: varios santos
-      texto: Dios todopoderoso y eterno, que al premiar a los santos nos ofreces una prueba de tu gran amor hacia los hombres, te pedimos que la intercesión y el ejemplo de los santos nos sirva siempre de ayuda para seguir más fielmente a Jesucristo, tu Hijo. Él que vive y reina contigo.
+      texto: Dios todopoderoso y eterno, que al premiar a los santos nos ofreces una prueba de tu gran amor hacia los hombres, te pedimos que la intercesión y el ejemplo de los santos nos sirva siempre de ayuda para seguir más fielmente a Jesucristo, tu Hijo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo religioso
-      texto: Tú, Señor, que concediste a san N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de este santo, la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Él que vive y reina contigo.
+      texto: Tú, Señor, que concediste a san N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de este santo, la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo abad
-      texto: Tú, Señor, que nos has dado un modelo de perfección evangélica en la vida ejemplar de san N., abad, concédenos en medio de los acontecimientos de este mundo, que sepamos adherirnos, con todo nuestro corazón, a los bienes de tu reino eterno. Él que vive y reina contigo.
+      texto: Tú, Señor, que nos has dado un modelo de perfección evangélica en la vida ejemplar de san N., abad, concédenos en medio de los acontecimientos de este mundo, que sepamos adherirnos, con todo nuestro corazón, a los bienes de tu reino eterno. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo que se distinguió en el ejercicio de las obras de misericordia
-      texto: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de san N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+      texto: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de san N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo educador
-      texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a san N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo.
+      texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a san N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Proclamamos, Señor, que sólo tú eres santo, sólo tú eres bueno y nadie puede serlo sin tu gracia; por eso te pedimos que, mediante la intercesión de san N. nos ayudes a vivir de tal forma en el mundo, que nunca nos veamos privados de tu gloria. Por nuestro Señor Jesucristo.
+      texto: Proclamamos, Señor, que sólo tú eres santo, sólo tú eres bueno y nadie puede serlo sin tu gracia; por eso te pedimos que, mediante la intercesión de san N. nos ayudes a vivir de tal forma en el mundo, que nunca nos veamos privados de tu gloria. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Concédenos, Dios todopoderoso, que el ejemplo de los santos nos estimule a una vida más perfecta, para que al celebrar la memoria de san N., lo sepamos imitar en las obras. Por nuestro Señor Jesucristo.
+      texto: Concédenos, Dios todopoderoso, que el ejemplo de los santos nos estimule a una vida más perfecta, para que al celebrar la memoria de san N., lo sepamos imitar en las obras. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: varios santos
-      texto: 'Dios todopoderoso y eterno, tú has querido darnos una prueba suprema de tu amor en la glorificación de tus santos: concédenos ahora que su intercesión nos ayude y su ejemplo nos mueva a imitar fielmente a tu Hijo, Jesucristo. Que vive y reina contigo.'
+      texto: 'Dios todopoderoso y eterno, tú has querido darnos una prueba suprema de tu amor en la glorificación de tus santos: concédenos ahora que su intercesión nos ayude y su ejemplo nos mueva a imitar fielmente a tu Hijo, Jesucristo. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
     - para: un santo que se ha consagrado a una actividad caritativa
-      texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de san N., podamos ser un día contados entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+      texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de san N., podamos ser un día contados entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     pascua:
       salmodia:
       - ant: Alabad a nuestro Dios, todos sus santos. Aleluia.
@@ -1488,27 +1488,27 @@ santas-mujeres:
   padrenuestro_intro: 'Fieles a la recomendación del Salvador, digamos al Padre común:'
   oraciones:
   - para: ''
-    texto: Tú, Señor, que todos los años nos alegras con la fiesta de santa N., concede a los que estamos celebrando su memoria imitar también los ejemplos de su vida santa. Por nuestro Señor Jesucristo.
+    texto: Tú, Señor, que todos los años nos alegras con la fiesta de santa N., concede a los que estamos celebrando su memoria imitar también los ejemplos de su vida santa. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Concédenos, Señor, un conocimiento profundo y un amor intenso a tu santo nombre, semejantes a los que diste a santa N., para que así, sirviéndote con sinceridad y lealtad, a ejemplo suyo también nosotros te agrademos con nuestra fe y con nuestras obras. Por nuestro Señor Jesucristo.
+    texto: Concédenos, Señor, un conocimiento profundo y un amor intenso a tu santo nombre, semejantes a los que diste a santa N., para que así, sirviéndote con sinceridad y lealtad, a ejemplo suyo también nosotros te agrademos con nuestra fe y con nuestras obras. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: varias santas mujeres
-    texto: Señor todopoderoso y eterno, que nos has dado como ejemplo para imitar la vida de las santas N. y N., concédenos también que su valiosa intercesión venga siempre en nuestra ayuda. Por nuestro Señor Jesucristo.
+    texto: Señor todopoderoso y eterno, que nos has dado como ejemplo para imitar la vida de las santas N. y N., concédenos también que su valiosa intercesión venga siempre en nuestra ayuda. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: una santa religiosa
-    texto: Tú, Señor, que concediste a santa N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de esta santa, la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Él que vive y reina contigo.
+    texto: Tú, Señor, que concediste a santa N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de esta santa, la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: una santa que se distinguió por el ejercicio de las obras de misericordia
-    texto: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de santa N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+    texto: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de santa N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: una santa educadora
-    texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a santa N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo.
+    texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a santa N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Señor Dios, que cada año nos alegras con la fiesta de santa N., concede a los que celebramos su memoria imitar también los ejemplos de su vida santa. Por nuestro Señor Jesucristo.
+    texto: Señor Dios, que cada año nos alegras con la fiesta de santa N., concede a los que celebramos su memoria imitar también los ejemplos de su vida santa. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Derrama, Señor, sobre nosotros el espíritu de tu sabiduría y amor con que llenaste a tu hija santa N., para que, a imitación suya, te obedezcamos siempre con sencillez y te agrademos con nuestra fe y nuestras buenas obras. Por nuestro Señor Jesucristo.
+    texto: Derrama, Señor, sobre nosotros el espíritu de tu sabiduría y amor con que llenaste a tu hija santa N., para que, a imitación suya, te obedezcamos siempre con sencillez y te agrademos con nuestra fe y nuestras buenas obras. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: varias santas mujeres
-    texto: Dios todopoderoso, la admirable vida de tus santas N. y N. nos da a todos ejemplo saludable; concédenos ahora que su poderosa intercesión nos obtenga también las ayudas del cielo. Por nuestro Señor Jesucristo.
+    texto: Dios todopoderoso, la admirable vida de tus santas N. y N. nos da a todos ejemplo saludable; concédenos ahora que su poderosa intercesión nos obtenga también las ayudas del cielo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo que se ha consagrado a una actividad caritativa
-    texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de santa N., podamos ser un día contados entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+    texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de santa N., podamos ser un día contados entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: un santo educador
-    texto: Señor, tú elegiste entre tus fieles a santa N. para que mostrara a sus hermanos el camino que conduce a ti; concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro Maestro, para que un día logremos alcanzar, junto con nuestros hermanos, la gloria de tu reino. Por nuestro Señor Jesucristo.
+    texto: Señor, tú elegiste entre tus fieles a santa N. para que mostrara a sus hermanos el camino que conduce a ti; concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro Maestro, para que un día logremos alcanzar, junto con nuestros hermanos, la gloria de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   opciones:
     himno:
     - Finísimo fue el lino con que ella
@@ -1575,27 +1575,27 @@ santas-mujeres:
     padrenuestro_intro: 'Fieles a la recomendación del Salvador, digamos al Padre común:'
     oraciones:
     - para: ''
-      texto: Tú, Señor, que todos los años nos alegras con la fiesta de santa N., concede a los que estamos celebrando su memoria imitar también los ejemplos de su vida santa. Por nuestro Señor Jesucristo.
+      texto: Tú, Señor, que todos los años nos alegras con la fiesta de santa N., concede a los que estamos celebrando su memoria imitar también los ejemplos de su vida santa. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Concédenos, Señor, un conocimiento profundo y un amor intenso a tu santo nombre, semejantes a los que diste a santa N., para que así, sirviéndote con sinceridad y lealtad, a ejemplo suyo también nosotros te agrademos con nuestra fe y con nuestras obras. Por nuestro Señor Jesucristo.
+      texto: Concédenos, Señor, un conocimiento profundo y un amor intenso a tu santo nombre, semejantes a los que diste a santa N., para que así, sirviéndote con sinceridad y lealtad, a ejemplo suyo también nosotros te agrademos con nuestra fe y con nuestras obras. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: varias santas mujeres
-      texto: Señor todopoderoso y eterno, que nos has dado como ejemplo para imitar la vida de las santas N. y N., concédenos también que su valiosa intercesión venga siempre en nuestra ayuda. Por nuestro Señor Jesucristo.
+      texto: Señor todopoderoso y eterno, que nos has dado como ejemplo para imitar la vida de las santas N. y N., concédenos también que su valiosa intercesión venga siempre en nuestra ayuda. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: una santa religiosa
-      texto: Tú, Señor, que concediste a santa N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de esta santa, la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Él que vive y reina contigo.
+      texto: Tú, Señor, que concediste a santa N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de esta santa, la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: una santa que se distinguió por el ejercicio de las obras de misericordia
-      texto: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de santa N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+      texto: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de santa N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: una santa educadora
-      texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a santa N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo.
+      texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a santa N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Señor Dios, que cada año nos alegras con la fiesta de santa N., concede a los que celebramos su memoria imitar también los ejemplos de su vida santa. Por nuestro Señor Jesucristo.
+      texto: Señor Dios, que cada año nos alegras con la fiesta de santa N., concede a los que celebramos su memoria imitar también los ejemplos de su vida santa. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Derrama, Señor, sobre nosotros el espíritu de tu sabiduría y amor con que llenaste a tu hija santa N., para que, a imitación suya, te obedezcamos siempre con sencillez y te agrademos con nuestra fe y nuestras buenas obras. Por nuestro Señor Jesucristo.
+      texto: Derrama, Señor, sobre nosotros el espíritu de tu sabiduría y amor con que llenaste a tu hija santa N., para que, a imitación suya, te obedezcamos siempre con sencillez y te agrademos con nuestra fe y nuestras buenas obras. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: varias santas mujeres
-      texto: Dios todopoderoso, la admirable vida de tus santas N. y N. nos da a todos ejemplo saludable; concédenos ahora que su poderosa intercesión nos obtenga también las ayudas del cielo. Por nuestro Señor Jesucristo.
+      texto: Dios todopoderoso, la admirable vida de tus santas N. y N. nos da a todos ejemplo saludable; concédenos ahora que su poderosa intercesión nos obtenga también las ayudas del cielo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo que se ha consagrado a una actividad caritativa
-      texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de santa N., podamos ser un día contados entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+      texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de santa N., podamos ser un día contados entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo educador
-      texto: Señor, tú elegiste entre tus fieles a santa N. para que mostrara a sus hermanos el camino que conduce a ti; concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro Maestro, para que un día logremos alcanzar, junto con nuestros hermanos, la gloria de tu reino. Por nuestro Señor Jesucristo.
+      texto: Señor, tú elegiste entre tus fieles a santa N. para que mostrara a sus hermanos el camino que conduce a ti; concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro Maestro, para que un día logremos alcanzar, junto con nuestros hermanos, la gloria de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     pascua:
       salmodia:
       - ant: Bendito sea el nombre del Señor, que ha hecho por mí prodigios de misericordia.
@@ -1637,13 +1637,13 @@ religiosos:
     ant_magnificat: «El que no renuncia a todos sus bienes no puede ser discípulo mío», dice el Señor.
     oraciones:
     - para: ''
-      texto: Tú, Señor, que concediste a san [santa] N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de este santo [esta santa], la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Que vive y reina contigo.
+      texto: Tú, Señor, que concediste a san [santa] N. el don de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de este santo [esta santa], la gracia de que, viviendo fielmente nuestra vocación, tendamos hacia la perfección que nos propones en la persona de tu Hijo. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo abad
-      texto: Tú, Señor, que nos has dado un modelo de perfección evangélica en la vida ejemplar de san N., abad, concédenos en medio de los acontecimientos de este mundo, que sepamos adherirnos, con todo nuestro corazón, a los bienes de tu reino eterno. Por nuestro Señor Jesucristo.
+      texto: Tú, Señor, que nos has dado un modelo de perfección evangélica en la vida ejemplar de san N., abad, concédenos en medio de los acontecimientos de este mundo, que sepamos adherirnos, con todo nuestro corazón, a los bienes de tu reino eterno. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Señor, tú que otorgaste a san [santa] N. la gracia de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de este santo [esta santa], la gracia de vivir fielmente nuestra vocación, para que así tendamos a la perfección que tú nos has propuesto en la persona de tu Hijo. Que vive y reina contigo.
+      texto: Señor, tú que otorgaste a san [santa] N. la gracia de imitar con fidelidad a Cristo pobre y humilde, concédenos también a nosotros, por intercesión de este santo [esta santa], la gracia de vivir fielmente nuestra vocación, para que así tendamos a la perfección que tú nos has propuesto en la persona de tu Hijo. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: un santo abad
-      texto: Señor, tú que nos has querido dejarnos en san N., abad, un claro testimonio de perfección evangélica, concédenos, por su intercesión, abrazar de corazón las realidades del cielo en medio de las vicisitudes de este mundo. Por nuestro Señor Jesucristo.
+      texto: Señor, tú que nos has querido dejarnos en san N., abad, un claro testimonio de perfección evangélica, concédenos, por su intercesión, abrazar de corazón las realidades del cielo en medio de las vicisitudes de este mundo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     pascua:
       ant_magnificat: «El que no renuncia a todos sus bienes no puede ser discípulo mío», dice el Señor. Aleluia.
     variantes:
@@ -1663,7 +1663,7 @@ caridad:
     ant_magnificat: Dichoso quien se apiada de los pobres; quien imita al Señor ama la misericordia.
     oraciones:
     - para: ''
-      texto: Señor, Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de san [santa] N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+      texto: Señor, Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de san [santa] N., seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
       texto: Señor, Dios todopoderoso, tú nos has revelado que toda la ley se compendia en el amor a ti y al prójimo; concédenos que, imitando la caridad de san
     - para: ''
@@ -1681,9 +1681,9 @@ educadores:
     ant_magnificat: Guarda, hijo mío, los consejos de tu padre, no rechaces las instrucciones de tu madre, llévalos siempre atados al corazón.
     oraciones:
     - para: ''
-      texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a san [santa] N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo.
+      texto: Señor Dios todopoderoso, que de entre tus fieles elegiste a san [santa] N. para que manifestara a sus hermanos el camino que conduce a ti, concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro maestro, para que logremos así alcanzar un día, junto con nuestros hermanos, la gloria de tu reino eterno. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     - para: ''
-      texto: Señor, tú elegiste entre tus fieles a san [santa] N. para que mostrara a sus hermanos el camino que conduce a ti; concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro Maestro, para que un día logremos alcanzar, junto con nuestros hermanos, la gloria de tu reino. Por nuestro Señor Jesucristo.
+      texto: Señor, tú elegiste entre tus fieles a san [santa] N. para que mostrara a sus hermanos el camino que conduce a ti; concédenos que su ejemplo nos ayude a seguir a Jesucristo, nuestro Maestro, para que un día logremos alcanzar, junto con nuestros hermanos, la gloria de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
     pascua:
       ant_magnificat: Guarda, hijo mío, los consejos de tu padre, no rechaces las instrucciones de tu madre, llévalos siempre atados al corazón. Aleluia.
 difuntos:
@@ -1733,29 +1733,29 @@ difuntos:
   padrenuestro_intro: 'Que el mismo Señor, que lloró junto al sepulcro de Lázaro y que, en su propia agonía, acudió conmovido al Padre, nos ayude a decir:'
   oraciones:
   - para: ''
-    texto: Escucha, Señor, nuestras súplicas, para que, al confesar la resurrección de Jesucristo, tu Hijo, se afiance también la esperanza de que nuestro hermano N. resucitará. Por nuestro Señor Jesucristo.
+    texto: Escucha, Señor, nuestras súplicas, para que, al confesar la resurrección de Jesucristo, tu Hijo, se afiance también la esperanza de que nuestro hermano N. resucitará. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Oh Dios, gloria de los fieles y vida de los justos, nosotros, los redimidos por la muerte y resurrección de tu Hijo, te pedimos que acojas con bondad a tu siervo [sierva] N. y pues creyó en la resurrección futura, merezca alcanzar los gozos de la eterna bienaventuranza. Por nuestro Señor Jesucristo.
+    texto: Oh Dios, gloria de los fieles y vida de los justos, nosotros, los redimidos por la muerte y resurrección de tu Hijo, te pedimos que acojas con bondad a tu siervo [sierva] N. y pues creyó en la resurrección futura, merezca alcanzar los gozos de la eterna bienaventuranza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Presta oídos, Señor, a las oraciones con que imploramos tu misericordia en favor de nuestro hermano [nuestra hermana] N.; tú que lo hiciste miembro de la Iglesia durante su vida mortal, llévalo [llévala] contigo a la patria de la luz, para que ahora participe también de la ciudadanía de los santos. Por nuestro Señor Jesucristo.
+    texto: Presta oídos, Señor, a las oraciones con que imploramos tu misericordia en favor de nuestro hermano [nuestra hermana] N.; tú que lo hiciste miembro de la Iglesia durante su vida mortal, llévalo [llévala] contigo a la patria de la luz, para que ahora participe también de la ciudadanía de los santos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: varios difuntos
-    texto: Oh Dios, que resucitaste a tu Hijo para que, venciendo a la muerte, entrara en tu reino, concede a tus hijos N. y N. , difuntos que, superada su condición mortal, puedan contemplarte para siempre como su Creador y Salvador. Por nuestro Señor Jesucristo.
+    texto: Oh Dios, que resucitaste a tu Hijo para que, venciendo a la muerte, entrara en tu reino, concede a tus hijos N. y N. , difuntos que, superada su condición mortal, puedan contemplarte para siempre como su Creador y Salvador. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: los hermanos, familiares y bienhechores difuntos
-    texto: Oh Dios, que concedes el perdón de los pecados y quieres la salvación de los hombres, por intercesión de santa María, la Virgen, y de todos los santos, concede a nuestros hermanos, parientes y bienhechores que han salido ya de este mundo alcanzar la eterna bienaventuranza. Por nuestro Señor Jesucristo.
+    texto: Oh Dios, que concedes el perdón de los pecados y quieres la salvación de los hombres, por intercesión de santa María, la Virgen, y de todos los santos, concede a nuestros hermanos, parientes y bienhechores que han salido ya de este mundo alcanzar la eterna bienaventuranza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: Escucha, Señor, nuestras súplicas y haz que, al proclamar nuestra fe en la resurrección de tu Hijo, se avive también nuestra esperanza en la resurrección de nuestros hermanos. Por nuestro Señor Jesucristo.
+    texto: Escucha, Señor, nuestras súplicas y haz que, al proclamar nuestra fe en la resurrección de tu Hijo, se avive también nuestra esperanza en la resurrección de nuestros hermanos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
     texto: Señor, Dios nuestro, gloria de los fieles y vida de los justos, nosotros, los redimidos por la muerte y resurrección de tu Hijo, te pedimos que acojas con bondad a tu siervo [sierva]
   - para: ''
-    texto: 'Confiados, Señor, en tu misericordia, te presentamos nuestras oraciones en favor de nuestro hermano [nuestra hermana] N., miembro de tu Iglesia peregrina durante su vida mortal: llévalo [llévala] contigo a la patria de la luz, para que participe también ahora de la ciudadanía de tus elegidos. Por nuestro Señor Jesucristo.'
+    texto: 'Confiados, Señor, en tu misericordia, te presentamos nuestras oraciones en favor de nuestro hermano [nuestra hermana] N., miembro de tu Iglesia peregrina durante su vida mortal: llévalo [llévala] contigo a la patria de la luz, para que participe también ahora de la ciudadanía de tus elegidos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
   - para: ''
-    texto: bienaventuranza. Por nuestro Señor Jesucristo.
+    texto: bienaventuranza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: ''
-    texto: 'Confiados, Señor, en tu misericordia, te presentamos nuestras oraciones en favor de nuestro hermano [nuestra hermana] N., miembro de tu Iglesia peregrina durante su vida mortal: llévalo [llévala] contigo a la patria de la luz, para que participe también ahora de la ciudadanía de tus elegidos. Por nuestro Señor Jesucristo.'
+    texto: 'Confiados, Señor, en tu misericordia, te presentamos nuestras oraciones en favor de nuestro hermano [nuestra hermana] N., miembro de tu Iglesia peregrina durante su vida mortal: llévalo [llévala] contigo a la patria de la luz, para que participe también ahora de la ciudadanía de tus elegidos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
   - para: varios difuntos
-    texto: Señor Dios, que resucitaste a tu Hijo, para que venciendo a la muerte entrara en tu reino, concede a tus siervos N. y N. , hijos tuyos, que, superada su condición mortal, puedan contemplarte a ti, su Creador y Redentor. Por nuestro Señor Jesucristo.
+    texto: Señor Dios, que resucitaste a tu Hijo, para que venciendo a la muerte entrara en tu reino, concede a tus siervos N. y N. , hijos tuyos, que, superada su condición mortal, puedan contemplarte a ti, su Creador y Redentor. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   - para: los hermanos, familiares y bienhechores difuntos
-    texto: Señor Dios, que concedes el perdón de los pecados y quieres la salvación de los hombres, por intercesión de santa María, la Virgen, y de todos los santos, concede a nuestros hermanos, familiares y bienhechores que han salido ya de este mundo alcanzar la eterna bienaventuranza. Por nuestro Señor Jesucristo.
+    texto: Señor Dios, que concedes el perdón de los pecados y quieres la salvación de los hombres, por intercesión de santa María, la Virgen, y de todos los santos, concede a nuestros hermanos, familiares y bienhechores que han salido ya de este mundo alcanzar la eterna bienaventuranza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   opciones:
     # himno:
     # - ¡Líbrame de esta carne de pecado  # oculto 25/11/2026: del libro, y hay himno de sync

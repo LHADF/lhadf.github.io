@@ -78,6 +78,8 @@ function ajustarTraducciones(svg){
     let x=+l.getAttribute("x")||0; const s=l.textContent, pre=(s.match(/^\s*(?:\d+\.|[℣℟]\.?|\*|[VR]\/\.?)?\s*/)||[""])[0];
     if(pre.length && pre.length<s.length){ try{ x+=l.getSubStringLength(0,pre.length); }catch(e){} }
     t.setAttribute("x",x); t.removeAttribute("transform"); });
+  // línea de base de un texto, en la pantalla (con las transformaciones de su grupo y la suya)
+  const base=t=>{ try{ const p=svg.createSVGPoint(); p.x=+t.getAttribute("x")||0; p.y=+t.getAttribute("y")||0; return p.matrixTransform(t.getScreenCTM()).y; }catch(e){ return t.getBoundingClientRect().bottom; } };
   const mover=(t,dx,dy)=>{ const m=(t.getAttribute("transform")||"").match(/translate\(([-\d.e]+),([-\d.e]+)\)/); t.setAttribute("transform",`translate(${(m?+m[1]:0)+dx},${(m?+m[2]:0)+dy})`); };
   const filasL=[...new Set([...svg.querySelectorAll("text.lyric")].map(t=>Math.round(t.getBoundingClientRect().top)))].sort((a,b)=>a-b);
   for(let pasada=0;pasada<2;pasada++){
@@ -92,7 +94,12 @@ function ajustarTraducciones(svg){
       const ult=xs[xs.length-1], r=ult.getBoundingClientRect();
       if(r.right>cr.right+2){
         const propia=filasL.filter(f=>f<y).pop(), sigL=filasL.find(f=>f>y);
-        if(pasada===0 && sigL!==undefined && propia!==undefined && xs.length>1 && r.left>cr.left+cr.width*0.55){ mover(ult,(cr.left+2-r.left)*k,(sigL-propia)*k); movida=true; }
+        if(pasada===0 && sigL!==undefined && propia!==undefined && xs.length>1 && r.left>cr.left+cr.width*0.55){
+          // baja al renglón siguiente, a la altura de las traducciones de ese renglón (por la línea de base, no por el borde
+          // de la caja: tildes y cursivas la corren; Juana, 12/12/2026: «descansemos» quedaba más abajo que «en paz»)
+          const yb=base(ult), deAbajo=ts.filter(o=>o!==ult).map(base).filter(b=>b>yb+4);
+          const dy=deAbajo.length ? Math.min(...deAbajo)-yb : sigL-propia;
+          mover(ult,(cr.left+2-r.left)*k,dy*k); movida=true; }
         else { const base=xs[0].getBoundingClientRect().left, esc=Math.max(.72,(cr.right-base)/(r.right-base));
           xs.forEach(t=>{ const tr=t.getBoundingClientRect(); t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*esc)+"px"; mover(t,-(tr.left-base)*(1-esc)*k,0); }); } // sobre su propio tamaño (un % tomaría el del texto general)
       }

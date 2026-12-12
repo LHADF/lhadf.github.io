@@ -835,7 +835,10 @@ test('antífonas de salmos y cánticos: asterisco de la entonación (primera pal
     'Alégrate, María, llena de gracia, el Señor está contigo.': 'Alégrate,', 'En medio de la tempestad, Jesús dormía.': 'En medio',
     'Padre justo, si es verdad que el mundo no te ha conocido.': 'Padre', '¿Quién subirá al monte del Señor?': '¿Quién',
     'En tu juicio, Señor, acuérdate de la misericordia.': 'En tu juicio,',
-    'Ten piedad de mí, Señor, y escucha mi oración.': 'Ten piedad', 'El Espíritu Santo descenderá sobre ti, María.': 'El Espíritu Santo', 'Recibid el Espíritu Santo; quedan perdonados los pecados.': 'Recibid',
+    'Ten piedad de mí, Señor, y escucha mi oración.': 'Ten piedad',
+    // «durante» es preposición; «haber» en gerundio y «sido» van con el participio (Juana, 12/12/2026)
+    'Durante la noche, bendecid al Señor.': 'Durante la noche,', 'Durante su vida amaron a Cristo.': 'Durante su vida',
+    'Habiéndose enterado Juan en la cárcel de las obras de Cristo.': 'Habiéndose enterado', 'Hemos sido reconciliados con Dios.': 'Hemos sido reconciliados', 'El Espíritu Santo descenderá sobre ti, María.': 'El Espíritu Santo', 'Recibid el Espíritu Santo; quedan perdonados los pecados.': 'Recibid',
   };
   for (const [t, c] of Object.entries(casos)) assert.equal(corte(t), c, t);
   // la primera vez lleva asterisco; la repetición final, no (toda en negrita)

@@ -109,12 +109,12 @@ Santísimo Nombre de Jesús:
         - te alabamos y te adoramos, Señor.
     padrenuestro_intro: 'Gracias a Jesucristo somos hijos de Dios; por eso nos atrevemos a decir:'
   fuente: 'Laudes y Vísperas: propio de ADF (PDF de CRU, 2026). Oficio de lectura: del libro. Falta el himno Jesu dulcis memoria (Ad Fontes 44).'
-  oracion_libro: Oh Dios, que fundaste la salvación del género humano en la encarnación de tu Palabra, concede a tu pueblo la misericordia que implora, para que todos sepan que no ha de ser invocado otro Nombre que el de tu Unigénito. Él, que vive y reina contigo.
+  oracion_libro: Oh Dios, que fundaste la salvación del género humano en la encarnación de tu Palabra, concede a tu pueblo la misericordia que implora, para que todos sepan que no ha de ser invocado otro Nombre que el de tu Unigénito. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 San Raimundo de Peñafort, presbítero:
   nombre_libro: San Raimundo de Peñafort, Presbítero
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Oh Dios, que diste a san Raimundo de Peñafort una entrañable misericordia para con los cautivos y los pecadores, concédenos por su intercesión que, rotas las cadenas del pecado, nos sintamos libres para cumplir tu divina voluntad. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que diste a san Raimundo de Peñafort una entrañable misericordia para con los cautivos y los pecadores, concédenos por su intercesión que, rotas las cadenas del pecado, nos sintamos libres para cumplir tu divina voluntad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: QUE EL DIOS DEL AMOR Y DE LA PAZ PURIFIQUE VUESTROS CORAZONES
@@ -339,7 +339,7 @@ Santa Ágata, virgen y mártir:
   nombre_libro: Santa Águeda, Virgen y Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir o del Común de vírgenes.
-  oracion: Te rogamos, Señor, que la virgen santa Águeda nos alcancen tu perdón, pues ella fue agradable a tus ojos por la fortaleza que mostró en su martirio y por el mérito de su castidad. Por nuestro Señor Jesucristo.
+  oracion: Te rogamos, Señor, que la virgen santa Águeda nos alcancen tu perdón, pues ella fue agradable a tus ojos por la fortaleza que mostró en su martirio y por el mérito de su castidad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: SU BONDAD PROVENÍA DEL MISMO DIOS, FUENTE DE TODO BIEN.
@@ -379,7 +379,7 @@ Bienaventurada Virgen María de Lourdes:
   nombre_libro: Nuestra Señora de Lourdes
   comun_libro: virgen-maria
   indicacion: Del Común de la Santísima Virgen María.
-  oracion: Dios de misericordia, remedia con el amparo del cielo nuestro desvalimiento, para que, cuantos celebramos la memoria de la inmaculada Virgen María, Madre de Dios, podamos, por su intercesión, vernos libres de nuestros pecados. Por nuestro Señor Jesucristo.
+  oracion: Dios de misericordia, remedia con el amparo del cielo nuestro desvalimiento, para que, cuantos celebramos la memoria de la inmaculada Virgen María, Madre de Dios, podamos, por su intercesión, vernos libres de nuestros pecados. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LA SEÑORA ME HABLÓ
@@ -415,7 +415,7 @@ Siete Santos Fundadores de la Orden de los Siervos de la Virgen María, religios
   nombre_libro: Los Siete Santos Fundadores de la Orden de los Siervos de María
   comun_libro: santos-varones
   indicacion: 'Del Común de santos varones: para santos religiosos'
-  oracion: Señor, infunde en nosotros el espíritu de amor que llevó a estos santos hermanos a venerar con la mayor devoción a la Madre de Dios, y les impulsó a conducir a tu pueblo al conocimiento y al amor de tu nombre. Por nuestro Señor Jesucristo.
+  oracion: Señor, infunde en nosotros el espíritu de amor que llevó a estos santos hermanos a venerar con la mayor devoción a la Madre de Dios, y les impulsó a conducir a tu pueblo al conocimiento y al amor de tu nombre. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: HAGAMOS EL ELOGIO DE LOS HOMBRES ILUSTRES
@@ -451,7 +451,7 @@ San Hermenegildo, mártir:
   nombre_libro: San Hermenegildo, Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir.
-  oracion: Oh Dios, que suscitaste en tu Iglesia a san Hermenegildo, mártir, como intrépido defensor de la fe, concédenos a cuantos veneramos hoy la memoria de su martirio la unidad en la confesión de tu nombre y la perseverancia en tu amor. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que suscitaste en tu Iglesia a san Hermenegildo, mártir, como intrépido defensor de la fe, concédenos a cuantos veneramos hoy la memoria de su martirio la unidad en la confesión de tu nombre y la perseverancia en tu amor. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LA CARIDAD, GARANTÍA DE LA UNIDAD DE LA IGLESIA
@@ -489,7 +489,7 @@ San Anselmo, obispo y doctor de la Iglesia:
   nombre_libro: San Anselmo, Obispo y Doctor de la Iglesia
   comun_libro: pastores
   indicacion: Del Común de pastores o de doctores de la Iglesia.
-  oracion: Señor Dios, tú has concedido a tu obispo san Anselmo el don de investigar y enseñar, para que pudiera penetrar tus insondables misterios y los supiera enseñar a tu pueblo, haz que la luz de la fe venga en ayuda de nuestra inteligencia, para que las verdades que tú nos has revelado colmen nuestros anhelos de saber. Por nuestro Señor Jesucristo.
+  oracion: Señor Dios, tú has concedido a tu obispo san Anselmo el don de investigar y enseñar, para que pudiera penetrar tus insondables misterios y los supiera enseñar a tu pueblo, haz que la luz de la fe venga en ayuda de nuestra inteligencia, para que las verdades que tú nos has revelado colmen nuestros anhelos de saber. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: 1938,1,111-113.121-122) QUE TE CONOZCA Y TE AME PARA QUE ENCUENTRE EN TI MI ALEGRÍA
@@ -527,7 +527,7 @@ San Jorge, mártir:
   nombre_libro: San Jorge, Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir.
-  oracion: Señor, alabamos tu poder y te rogamos que san Jorge, fiel imitador de la pasión de tu Hijo, sea para nosotros protector generoso en nuestra debilidad. Por nuestro Señor Jesucristo.
+  oracion: Señor, alabamos tu poder y te rogamos que san Jorge, fiel imitador de la pasión de tu Hijo, sea para nosotros protector generoso en nuestra debilidad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PROTEGIDO INEXPUGNABLEMENTE CON EL ESTANDARTE DE LA CRUZ
@@ -567,7 +567,7 @@ San Fidel de Sigmaringen, presbítero y mártir:
   nombre_libro: San Fidel de Sigmaringa, Presbítero y Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir.
-  oracion: Señor Dios, que te has dignado conceder la palma del martirio a san Fidel de Sigmaringa, cuando, abrasado en tu amor, se entregaba a la propagación de la fe; concédenos, te rogamos, que, arraigados como él, en el amor, lleguemos a conocer el poder de la resurrección de Jesucristo. Él que vive y reina contigo.
+  oracion: Señor Dios, que te has dignado conceder la palma del martirio a san Fidel de Sigmaringa, cuando, abrasado en tu amor, se entregaba a la propagación de la fe; concédenos, te rogamos, que, arraigados como él, en el amor, lleguemos a conocer el poder de la resurrección de Jesucristo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: HOMBRE FIEL POR SU NOMBRE Y POR SU VIDA
@@ -607,7 +607,7 @@ San Luis María Grignon de Montfort, presbítero:
   nombre_libro: San Luis María Grignon de Monfort, Presbítero
   comun_libro: pastores
   indicacion: 'Del Común de pastores: presbíteros, o del Común de santos varones.'
-  oracion: Oh Dios, sabiduría eterna, que hiciste al presbítero San Luis María insigne testigo y maestro de la total consagración a Cristo, tu Hijo, por mano de su Madre, la bienaventurada Virgen María; concédenos que, siguiendo su mismo camino espiritual, podamos extender tu reino en el mundo. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, sabiduría eterna, que hiciste al presbítero San Luis María insigne testigo y maestro de la total consagración a Cristo, tu Hijo, por mano de su Madre, la bienaventurada Virgen María; concédenos que, siguiendo su mismo camino espiritual, podamos extender tu reino en el mundo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: TODO TUYO
@@ -639,7 +639,7 @@ San Pío V, papa:
   nombre_libro: San Pío V, Papa
   comun_libro: pastores
   indicacion: 'Del Común de pastores: para un santo papa.'
-  oracion: Señor, tú que has suscitado providencialmente en la Iglesia al papa san Pío quinto, para proteger la fe y dignificar el culto, concédenos, por su intercesión, participar con fe viva y con amor fecundo en tus santos misterios. Por nuestro Señor Jesucristo.
+  oracion: Señor, tú que has suscitado providencialmente en la Iglesia al papa san Pío quinto, para proteger la fe y dignificar el culto, concédenos, por su intercesión, participar con fe viva y con amor fecundo en tus santos misterios. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LA IGLESIA ESTÁ FUNDADA SOBRE LA PIEDRA QUE CONFESÓ PEDRO
@@ -673,7 +673,7 @@ San Pancracio, mártir:
   nombre_libro: San Pancracio, Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir.
-  oracion: Señor, que se alegre tu Iglesia, confiada en la protección de san Pancracio, y que por los ruegos de tu mártir se mantenga fiel a ti y se consolide en la paz verdadera. Por nuestro Señor Jesucristo.
+  oracion: Señor, que se alegre tu Iglesia, confiada en la protección de san Pancracio, y que por los ruegos de tu mártir se mantenga fiel a ti y se consolide en la paz verdadera. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: '[1966), 489-491) CON ÉL ESTARÉ EN LA TRIBULACIÓN'
@@ -705,7 +705,7 @@ Bienaventurada Virgen María de Fátima:
   nombre_libro: La Bienaventurada Virgen María de Fátima
   comun_libro: virgen-maria
   indicacion: 'Todo del Común de Santa María Virgen, excepto lo siguiente:'
-  oracion: Oh Dios, que a la Madre de tu Hijo la hiciste también Madre nuestra, concédenos que, perseverando en la penitencia y la plegaria por la salvación del mundo, podamos promover cada día con mayor eficacia el reino de Cristo. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que a la Madre de tu Hijo la hiciste también Madre nuestra, concédenos que, perseverando en la penitencia y la plegaria por la salvación del mundo, podamos promover cada día con mayor eficacia el reino de Cristo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: MARÍA SOLA ABRAZA AL QUE TODO EL UNIVERSO NO ABARCA
@@ -794,7 +794,7 @@ San Juan I, papa y mártir:
   nombre_libro: San Juan I, Papa y Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir o del Común de pastores.
-  oracion: Oh Dios, remunerador de las almas fieles, que has consagrado este día con el martirio del papa san Juan primero; escucha las oraciones de tu pueblo y concédenos imitar la constancia en la fe de aquel cuyos méritos veneramos. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, remunerador de las almas fieles, que has consagrado este día con el martirio del papa san Juan primero; escucha las oraciones de tu pueblo y concédenos imitar la constancia en la fe de aquel cuyos méritos veneramos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PORQUE LA VIDA DE JESUCRISTO SEA MANIFIESTA EN NOSOTROS
@@ -826,7 +826,7 @@ San Bernardino de Siena, presbítero:
   nombre_libro: San Bernardino de Siena, Presbítero
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Señor Dios, que infundiste en el corazón de san Bernardino de Siena un amor admirable al nombre de Jesús; concédenos, por su intercesión y sus méritos, vivir siempre impulsados por el espíritu de tu amor. Por nuestro Señor Jesucristo.
+  oracion: Señor Dios, que infundiste en el corazón de san Bernardino de Siena un amor admirable al nombre de Jesús; concédenos, por su intercesión y sus méritos, vivir siempre impulsados por el espíritu de tu amor. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EL NOMBRE DE JESÚS, LUZ DE LOS PREDICADORES
@@ -860,7 +860,7 @@ San Cristóbal Magallanes, presbítero, y compañeros, mártires:
   nombre_libro: San Cristóbal Magallanes, Presbítero, y Compañeros Mártires
   comun_libro: varios-martires
   indicacion: Del Común de varios mártires.
-  oracion: Dios todopoderoso y eterno, que a san Cristóbal, presbítero, y a sus compañeros los hiciste fieles a Cristo Rey hasta el martirio, concédenos, por su intercesión, perseverar en la confesión de la fe verdadera y poder ajustarnos siempre a los mandatos de tu amor. Por nuestro Señor Jesucristo.
+  oracion: Dios todopoderoso y eterno, que a san Cristóbal, presbítero, y a sus compañeros los hiciste fieles a Cristo Rey hasta el martirio, concédenos, por su intercesión, perseverar en la confesión de la fe verdadera y poder ajustarnos siempre a los mandatos de tu amor. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EL QUE DÉ TESTIMONIO DE LA VERDAD SERÁ MÁRTIR DE CRISTO
@@ -900,7 +900,7 @@ Santa Rita de Cascia, religiosa:
   nombre_libro: Santa Rita de Casia, Religiosa
   comun_libro: santas-mujeres
   indicacion: 'Del Común de santas mujeres: para los santos religiosos.'
-  oracion: Te pedimos, Señor, que nos concedas la sabiduría y la fortaleza de la cruz, con las que te dignaste enriquecer a santa Rita, para que, compartiendo las tribulaciones de la pasión de Cristo, podamos participar más íntimamente en su misterio pascual. Por nuestro Señor Jesucristo.
+  oracion: Te pedimos, Señor, que nos concedas la sabiduría y la fortaleza de la cruz, con las que te dignaste enriquecer a santa Rita, para que, compartiendo las tribulaciones de la pasión de Cristo, podamos participar más íntimamente en su misterio pascual. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LAS PALABRAS DE JESUCRISTO PERMANECEN EN NOSOTROS
@@ -928,7 +928,7 @@ María, Auxilio de los Cristianos:
   nombre_libro: Santa María, Auxilio de los Cristianos
   comun_libro: virgen-maria
   indicacion: Del Común de Santa María Virgen. O bien en Perú como en "Nuestra Señora de la Paz", 28 de julio (Tomo III).
-  oracion: 'Oh Dios, que hiciste a la Virgen María madre y auxilio de los cristianos: fortalece a tu Iglesia con su intercesión, para que pueda soportar con paciencia y vencer con amor las opresiones interiores y externas, y así manifestar abiertamente a los hombres el misterio de Cristo. Él que vive y reina contigo.'
+  oracion: 'Oh Dios, que hiciste a la Virgen María madre y auxilio de los cristianos: fortalece a tu Iglesia con su intercesión, para que pueda soportar con paciencia y vencer con amor las opresiones interiores y externas, y así manifestar abiertamente a los hombres el misterio de Cristo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
   oficio:
     lectura2:
       titulo: MIRA A MARÍA, ESTRELLA DEL MAR
@@ -970,7 +970,7 @@ San Agustín de Canterbury, obispo:
   nombre_libro: San Agustín de Cantorbery, Obispo
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Señor Dios, que por la predicación de tu obispo san Agustín de Cantorbery llevaste a los pueblos de Inglaterra la luz del Evangelio, concédenos que el fruto de su trabajo apostólico perdure en tu Iglesia con perenne fecundidad. Por nuestro Señor Jesucristo.
+  oracion: Señor Dios, que por la predicación de tu obispo san Agustín de Cantorbery llevaste a los pueblos de Inglaterra la luz del Evangelio, concédenos que el fruto de su trabajo apostólico perdure en tu Iglesia con perenne fecundidad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LOS INGLESES HAN SIDO REVESTIDOS POR LA LUZ DE LA SANTA FE
@@ -1000,7 +1000,7 @@ Nuestro Señor Jesucristo, Sumo y Eterno Sacerdote:
   nombre_libro: Jesucristo, Sumo y Eterno Sacerdote
   comun_libro: ''
   indicacion: ''
-  oracion: Oh Dios, que para gloria tuya y salvación del género humano constituiste a tu Hijo único sumo y eterno Sacerdote; concede a quienes él eligió para ministros y dispensadores de sus misterios la gracia de ser fieles en el cumplimiento del ministerio recibido. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que para gloria tuya y salvación del género humano constituiste a tu Hijo único sumo y eterno Sacerdote; concede a quienes él eligió para ministros y dispensadores de sus misterios la gracia de ser fieles en el cumplimiento del ministerio recibido. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   invitatorio:
     inv_ant: Glorifiquemos a Cristo, que tiene el sacerdocio que no pasa.
   oficio:
@@ -1177,7 +1177,7 @@ San Fernando de Castilla, rey:
   nombre_libro: San Fernando
   comun_libro: santos-varones
   indicacion: Del Común de santos varones.
-  oracion: Oh Dios, que elegiste al rey san Fernando como defensor de tu Iglesia en la tierra, escucha las súplicas de tu pueblo que te pide tenerlo como protector en el cielo. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que elegiste al rey san Fernando como defensor de tu Iglesia en la tierra, escucha las súplicas de tu pueblo que te pide tenerlo como protector en el cielo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EL PODER TEMPORAL PUESTO AL SERVICIO DE DIOS Y DE LA IGLESIA
@@ -1203,7 +1203,7 @@ San Marcelino y Pedro, mártires:
   nombre_libro: San Marcelino y San Pedro, Mártires
   comun_libro: varios-martires
   indicacion: Del Común de varios mártires.
-  oracion: Señor, tú has hecho del glorioso testimonio de tus mártires san Marcelino y san Pedro nuestra protección y defensa; concédenos la gracia de seguir sus ejemplos y de vernos continuamente sostenidos por su intercesión. Por nuestro Señor Jesucristo.
+  oracion: Señor, tú has hecho del glorioso testimonio de tus mártires san Marcelino y san Pedro nuestra protección y defensa; concédenos la gracia de seguir sus ejemplos y de vernos continuamente sostenidos por su intercesión. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LOS QUE SON COMPAÑEROS DE CRISTO EN EL SUFRIR TAMBIÉN LO SON EN EL BUEN ÁNIMO
@@ -1241,7 +1241,7 @@ San Norberto, obispo:
   nombre_libro: San Norberto, Obispo
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Señor, tú hiciste del obispo san Norberto un pastor admirable de tu Iglesia por su espíritu de oración y su celo apostólico; te rogamos que, por su intercesión, tu pueblo encuentre siempre pastores ejemplares que lo conduzcan a la salvación. Por nuestro Señor Jesucristo.
+  oracion: Señor, tú hiciste del obispo san Norberto un pastor admirable de tu Iglesia por su espíritu de oración y su celo apostólico; te rogamos que, por su intercesión, tu pueblo encuentre siempre pastores ejemplares que lo conduzcan a la salvación. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: GRANDE ENTRE LOS GRANDES Y EXIGUO ENTRE LOS PEQUEÑOS
@@ -1271,7 +1271,7 @@ San Efrén, diácono y doctor de la Iglesia:
   nombre_libro: San Efrén, Diácono y Doctor de la Iglesia
   comun_libro: doctores
   indicacion: Del Común de doctores de la Iglesia.
-  oracion: Señor, infunde en nuestros corazones el Espíritu Santo que con su inspiración impulsaba a tu diácono san Efrén a cantar con alegría tus misterios y a consagrar su vida a tu servicio. Por nuestro Señor Jesucristo.
+  oracion: Señor, infunde en nuestros corazones el Espíritu Santo que con su inspiración impulsaba a tu diácono san Efrén a cantar con alegría tus misterios y a consagrar su vida a tu servicio. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LOS DESIGNIOS DIVINOS SON FIGURA DEL MUNDO ESPIRITUAL
@@ -1431,7 +1431,7 @@ San Josemaría Escrivá de Balaguer, presbítero:
   nombre_libro: San Josemaría Escrivá de Balaguer, Presbítero
   comun_libro: pastores
   indicacion: 'Del Común de pastores, excepto lo siguiente:'
-  oracion: Oh Dios, que has suscitado en la Iglesia a san Josemaría, sacerdote, para proclamar la vocación universal a la santidad y al apostolado, concédenos, por su intercesión y su ejemplo, que en el ejercicio del trabajo ordinario nos configuremos a tu Hijo Jesucristo y sirvamos con ardiente amor a la obra de la Redención. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que has suscitado en la Iglesia a san Josemaría, sacerdote, para proclamar la vocación universal a la santidad y al apostolado, concédenos, por su intercesión y su ejemplo, que en el ejercicio del trabajo ordinario nos configuremos a tu Hijo Jesucristo y sirvamos con ardiente amor a la obra de la Redención. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     himno: Josemaría fue maestro, rector, padre nutricio
     lectura2:
@@ -1468,7 +1468,7 @@ Santos Protomártires de la Iglesia romana:
   nombre_libro: Santos Protomártires de la Santa Iglesia Romana
   comun_libro: un-martir
   indicacion: Del Común de mártires.
-  oracion: Señor, Dios nuestro, que santificaste los comienzos de la Iglesia romana con la sangre abundante de los mártires, concédenos que su valentía en el combate nos infunda el espíritu de fortaleza y la santa alegría de la victoria. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, que santificaste los comienzos de la Iglesia romana con la sangre abundante de los mártires, concédenos que su valentía en el combate nos infunda el espíritu de fortaleza y la santa alegría de la victoria. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: HABIENDO SUFRIDO POR ENVIDIA, SE HAN CONVERTIDO EN UN MAGNÍFICO EJEMPLO
@@ -1760,7 +1760,7 @@ San Eusebio de Vercelli, presbítero:
   nombre_libro: San Eusebio de Vercelli, Obispo
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Concédenos, Señor, Dios nuestro, imitar la fortaleza de tu obispo san Eusebio de Vercelli al proclamar su fe en la divinidad de tu Hijo, y haz que, perseverando en esa misma fe de la que fue maestro, merezcamos un día participar de la vida divina de Cristo. Él que vive y reina contigo.
+  oracion: Concédenos, Señor, Dios nuestro, imitar la fortaleza de tu obispo san Eusebio de Vercelli al proclamar su fe en la divinidad de tu Hijo, y haz que, perseverando en esa misma fe de la que fue maestro, merezcamos un día participar de la vida divina de Cristo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: HE CORRIDO HASTA LA META, HE MANTENIDO LA FE
@@ -1788,7 +1788,7 @@ Dedicación de la Basílica de Santa María la Mayor:
   nombre_libro: La Dedicación de la Basílica de Santa María
   comun_libro: virgen-maria
   indicacion: Del Común de santa María Virgen.
-  oracion: Perdona, Señor, los pecados de tus hijos y ya que nuestras obras no pueden complacerte haz que quienes no logramos agradarte con nuestros actos seamos salvados por la intercesión de la Madre de tu Hijo. Él que vive y reina contigo.
+  oracion: Perdona, Señor, los pecados de tus hijos y ya que nuestras obras no pueden complacerte haz que quienes no logramos agradarte con nuestros actos seamos salvados por la intercesión de la Madre de tu Hijo. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: ALABANZAS DE LA MADRE DE DIOS
@@ -1826,12 +1826,12 @@ San Cayetano, presbítero:
   nombre_libro: San Cayetano, Presbítero
   comun_libro: pastores
   indicacion: 'Del Común de pastores o del Común de santos varones: para religiosos.'
-  oracion: Señor, Dios nuestro, que concediste a san Cayetano imitar el modo de vivir de los apóstoles, concédenos, por su intercesión y ejemplo, poner en ti nuestra confianza y buscar siempre el reino de los cielos. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, que concediste a san Cayetano imitar el modo de vivir de los apóstoles, concédenos, por su intercesión y ejemplo, poner en ti nuestra confianza y buscar siempre el reino de los cielos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 Santa Juana Francisca Frémiot de Chantal, religiosa:
   nombre_libro: Santa Juana Francisca de Chantal, Religiosa
   comun_libro: santas-mujeres
   indicacion: 'Del Común de santas mujeres: para religiosos.'
-  oracion: Señor, Dios nuestro, que adornaste con excelsas virtudes a santa Juana Francisca de Chantal en los distintos estados de su vida, concédenos, por su intercesión, caminar fielmente según nuestra vocación, para dar siempre testimonio de la luz. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, que adornaste con excelsas virtudes a santa Juana Francisca de Chantal en los distintos estados de su vida, concédenos, por su intercesión, caminar fielmente según nuestra vocación, para dar siempre testimonio de la luz. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: ES FUERTE EL AMOR COMO LA MUERTE
@@ -1871,7 +1871,7 @@ Santos Ponciano, papa, e Hipólito, mártires:
   nombre_libro: San Ponciano, Papa, y San Hipólito, Presbítero, Mártires
   comun_libro: un-martir
   indicacion: Del Común de mártires o del Común de pastores.
-  oracion: Te rogamos, Señor, que el glorioso martirio de tus santos aumente en nosotros los deseos de amarte y fortalezca la fe en nuestros corazones. Por nuestro Señor Jesucristo.
+  oracion: Te rogamos, Señor, que el glorioso martirio de tus santos aumente en nosotros los deseos de amarte y fortalezca la fe en nuestros corazones. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: FE INQUEBRANTABLE
@@ -1901,7 +1901,7 @@ San Juan Eudes, presbítero:
   nombre_libro: San Juan Eudes, Presbítero
   comun_libro: pastores
   indicacion: 'Del Común de pastores o del Común de santos varones: para religiosos.'
-  oracion: Oh Dios, que elegiste a san Juan Eudes para anunciar al mundo las insondables riquezas del misterio de Cristo, concédenos, te rogamos, que por su palabra y su ejemplo crezcamos en el conocimiento de tu verdad y vivamos según el Evangelio. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que elegiste a san Juan Eudes para anunciar al mundo las insondables riquezas del misterio de Cristo, concédenos, te rogamos, que por su palabra y su ejemplo crezcamos en el conocimiento de tu verdad y vivamos según el Evangelio. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: FUENTE DE SALVACIÓN Y DE VIDA VERDADERA
@@ -1931,7 +1931,7 @@ San Luis de Francia, rey:
   nombre_libro: San Luís de Francia
   comun_libro: santos-varones
   indicacion: Del Común de santos varones.
-  oracion: Oh Dios, que has trasladado a san Luis de Francia desde los afanes del gobierno temporal al reino de tu gloria, concédenos, por su intercesión, buscar ante todo tu reino en medio de nuestras ocupaciones temporales. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que has trasladado a san Luis de Francia desde los afanes del gobierno temporal al reino de tu gloria, concédenos, por su intercesión, buscar ante todo tu reino en medio de nuestras ocupaciones temporales. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EL REY JUSTO HACE ESTABLE EL PAÍS
@@ -1965,7 +1965,7 @@ San José de Calasanz, presbítero:
   nombre_libro: San José de Calasanz, Presbítero
   comun_libro: santos-varones
   indicacion: 'Del Común de santos varones: para educadores, o del Común de pastores.'
-  oracion: Señor, Dios nuestro, que has enriquecido a san José de Calasanz con la caridad y la paciencia, para que pudiera entregarse sin descanso a la formación humana y cristiana de los niños, concédenos, te rogamos, imitar en su servicio a la verdad al que veneramos hoy como maestro de sabiduría. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, que has enriquecido a san José de Calasanz con la caridad y la paciencia, para que pudiera entregarse sin descanso a la formación humana y cristiana de los niños, concédenos, te rogamos, imitar en su servicio a la verdad al que veneramos hoy como maestro de sabiduría. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PROCUREMOS VIVIR UNIDOS A CRISTO Y AGRADARLE SÓLO A ÉL
@@ -1995,7 +1995,7 @@ San Pedro Claver, presbítero:
   nombre_libro: San Pedro Claver, Presbítero
   comun_libro: pastores
   indicacion: Del Común de pastores, o para los que se han consagrado a una actividad caritativa.
-  oracion: Oh Dios, que fortaleciste a San Pedro Claver con admirable caridad y paciencia para ser esclavo de los esclavos; concédenos por su intercesión buscar lo que es de Jesucristo amando a nuestros hermanos con obras y de verdad. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que fortaleciste a San Pedro Claver con admirable caridad y paciencia para ser esclavo de los esclavos; concédenos por su intercesión buscar lo que es de Jesucristo amando a nuestros hermanos con obras y de verdad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: null
@@ -2013,12 +2013,12 @@ San Pedro Claver, presbítero:
       - - R
         - Os aseguro que cada vez que lo hicisteis con uno de estos humildes hermanos, conmigo lo hicisteis.
   laudes:
-    ant_benedictus: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de san Pedro Claver, seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo.
+    ant_benedictus: Señor Dios todopoderoso, que nos has revelado que el amor a Dios y al prójimo es el compendio de toda tu ley, haz que, imitando la caridad de san Pedro Claver, seamos contados un día entre los elegidos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 Santísimo Nombre de la bienaventurada Virgen María:
   nombre_libro: Santo Nombre de María
   comun_libro: virgen-maria
   indicacion: 'Todo del Común de santa María Virgen, excepto lo siguiente:'
-  oracion: Te pedimos, Dios Todopoderoso, que a cuantos celebran el nombre glorioso de santa María Virgen, ella les consiga los beneficios de tu misericordia. Por nuestro Señor Jesucristo.
+  oracion: Te pedimos, Dios Todopoderoso, que a cuantos celebran el nombre glorioso de santa María Virgen, ella les consiga los beneficios de tu misericordia. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PIENSA EN MARÍA E INVÓCALA EN TODOS LOS MOMENTOS
@@ -2044,7 +2044,7 @@ San Roberto Belarmino, presbítero y doctor de la Iglesia:
   nombre_libro: San Roberto Belarmino, Obispo y Doctor de la Iglesia
   comun_libro: pastores
   indicacion: Del Común de pastores o del Común de doctores de la Iglesia.
-  oracion: Señor, tú que dotaste a san Roberto Belarmino de santidad y sabiduría admirable para defender la fe de tu Iglesia, concede a tu pueblo, por su intercesión, la gracia de vivir con la alegría de profesar plenamente la fe verdadera. Por nuestro Señor Jesucristo.
+  oracion: Señor, tú que dotaste a san Roberto Belarmino de santidad y sabiduría admirable para defender la fe de tu Iglesia, concede a tu pueblo, por su intercesión, la gracia de vivir con la alegría de profesar plenamente la fe verdadera. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: INCLINA MI CORAZÓN A TUS PRECEPTOS
@@ -2072,7 +2072,7 @@ San Jenaro, obispo y mártir:
   nombre_libro: San Jenaro, Obispo y Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir o del Común de pastores.
-  oracion: Tú que nos concedes, Señor, venerar la memoria de tu mártir san Jenaro, otórganos también la gracia de gozar de su compañía en el cielo. Por nuestro Señor Jesucristo.
+  oracion: Tú que nos concedes, Señor, venerar la memoria de tu mártir san Jenaro, otórganos también la gracia de gozar de su compañía en el cielo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: SOY OBISPO PARA VOSOTROS, SOY CRISTIANO CON VOSOTROS
@@ -2098,7 +2098,7 @@ Santos Cosme y Damián, mártires:
   nombre_libro: San Cosme y San Damián, Mártires
   comun_libro: un-martir
   indicacion: Del Común de mártires.
-  oracion: Proclamamos, Señor, tu grandeza al celebrar la memoria de tus mártires Cosme y Damián, porque a ellos les diste el premio de la gloria y a nosotros nos proteges con tu maravillosa providencia. Por nuestro Señor Jesucristo.
+  oracion: Proclamamos, Señor, tu grandeza al celebrar la memoria de tus mártires Cosme y Damián, porque a ellos les diste el premio de la gloria y a nosotros nos proteges con tu maravillosa providencia. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PRECIOSA ES LA MUERTE DE LOS MÁRTIRES, COMPARADA CON EL PRECIO DE LA MUERTE DE CRISTO
@@ -2134,7 +2134,7 @@ San Wenceslao, mártir:
   nombre_libro: San Wenceslao, Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir.
-  oracion: Señor, Dios nuestro, que inspiraste a tu mártir san Wenceslao preferir el reino de los cielos al reino de este mundo, concédenos por sus ruegos, llegar a negarnos a nosotros mismos para seguirte a ti de todo corazón. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, que inspiraste a tu mártir san Wenceslao preferir el reino de los cielos al reino de este mundo, concédenos por sus ruegos, llegar a negarnos a nosotros mismos para seguirte a ti de todo corazón. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: CUANDO UN REY JUZGA LEALMENTE A LOS DESVALIDOS, SU TRONO ESTÁ SIEMPRE FIRME
@@ -2184,7 +2184,7 @@ San Bruno, presbítero:
   nombre_libro: San Bruno, Presbítero
   comun_libro: pastores
   indicacion: 'Del Común de pastores o del Común de santos varones: para religiosos.'
-  oracion: Señor, Dios nuestro, tú que llamaste a san Bruno para que te sirviera en la soledad, concédenos, por su intercesión, que, en medio de las vicisitudes de este mundo, vivamos entregados siempre a ti. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, tú que llamaste a san Bruno para que te sirviera en la soledad, concédenos, por su intercesión, que, en medio de las vicisitudes de este mundo, vivamos entregados siempre a ti. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: SE ALEGRA MI ESPÍRITU EN EL SEÑOR
@@ -2212,7 +2212,7 @@ San Dionisio, obispo, y compañeros, mártires:
   nombre_libro: San Dionisio, Obispo, y Compañeros Mártires
   comun_libro: un-martir
   indicacion: Del Común de mártires.
-  oracion: Oh Dios, que enviaste a san Dionisio y a sus compañeros a proclamar tu gloria ante las gentes, y les dotaste de admirable fortaleza en el martirio, concédenos imitarlos en su desprecio a la soberbia del mundo, para que no temamos nunca sus ataques. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que enviaste a san Dionisio y a sus compañeros a proclamar tu gloria ante las gentes, y les dotaste de admirable fortaleza en el martirio, concédenos imitarlos en su desprecio a la soberbia del mundo, para que no temamos nunca sus ataques. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: SÉ UN TESTIGO FIEL Y VALEROSO
@@ -2242,7 +2242,7 @@ San Calixto I, papa y mártir:
   nombre_libro: San Calixto I, Papa y Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir o del Común de pastores.
-  oracion: Escucha, Señor, las súplicas de tu pueblo y concédenos la protección del papa san Calixto, cuyo martirio celebramos llenos de alegría. Por nuestro Señor Jesucristo.
+  oracion: Escucha, Señor, las súplicas de tu pueblo y concédenos la protección del papa san Calixto, cuyo martirio celebramos llenos de alegría. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EN LA PERSECUCIÓN SE INFLIGE LA MUERTE, PERO SIGUE LA INMORTALIDAD
@@ -2270,7 +2270,7 @@ Santa Margarita María de Alacoque, virgen:
   nombre_libro: Santa Margarita María de Alacoque, Virgen
   comun_libro: virgenes
   indicacion: 'Del Común de vírgenes, o del Común de santas mujeres: para religiosos.'
-  oracion: Infunde, Señor, en nuestros corazones el mismo espíritu con que enriqueciste a santa Margarita María de Alacoque, para que lleguemos a un conocimiento profundo del misterio incomparable del amor de Cristo y alcancemos nuestra plenitud según la plenitud total de Dios. Por nuestro Señor Jesucristo.
+  oracion: Infunde, Señor, en nuestros corazones el mismo espíritu con que enriqueciste a santa Margarita María de Alacoque, para que lleguemos a un conocimiento profundo del misterio incomparable del amor de Cristo y alcancemos nuestra plenitud según la plenitud total de Dios. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: DEBEMOS CONOCER EL AMOR DE CRISTO, QUE EXCEDE TODO CONOCIMIENTO
@@ -2300,7 +2300,7 @@ San Pablo de la Cruz, presbítero:
   nombre_libro: San Pablo de la Cruz, Presbítero
   comun_libro: pastores
   indicacion: 'Del Común de pastores, o del Común de santos varones: para religiosos.'
-  oracion: Concédenos, Señor, que san Pablo de la Cruz, cuyo único amor fue Cristo crucificado, nos alcance tu gracia, para que, estimulados por su ejemplo, nos abracemos con fortaleza a la cruz de cada día. Por nuestro Señor Jesucristo.
+  oracion: Concédenos, Señor, que san Pablo de la Cruz, cuyo único amor fue Cristo crucificado, nos alcance tu gracia, para que, estimulados por su ejemplo, nos abracemos con fortaleza a la cruz de cada día. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PREDICAMOS A CRISTO CRUCIFICADO
@@ -2328,7 +2328,7 @@ San Juan Pablo II, papa:
   nombre_libro: Beato Juan Pablo Ii, Papa
   comun_libro: pastores
   indicacion: 'Del Común de pastores: para un papa.'
-  oracion: Oh Dios, rico en misericordia, que has querido que el beato Juan Pablo II, papa, guiara toda tu Iglesia, te pedimos que, instruidos por sus enseñanzas, nos concedas abrir confiadamente nuestros corazones a la gracia salvadora de Cristo, único redentor del hombre. Él, que vive y reina.
+  oracion: Oh Dios, rico en misericordia, que has querido que el beato Juan Pablo II, papa, guiara toda tu Iglesia, te pedimos que, instruidos por sus enseñanzas, nos concedas abrir confiadamente nuestros corazones a la gracia salvadora de Cristo, único redentor del hombre. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: null
@@ -2372,7 +2372,7 @@ San Juan Capistrano, presbítero:
   nombre_libro: San Juan de Capistrano, Presbítero
   comun_libro: pastores
   indicacion: 'Del Común de pastores: misioneros'
-  oracion: Oh Dios, que suscitaste a san Juan de Capistrano para confortar a tu pueblo en las adversidades, te rogamos humildemente que reafirmes nuestra confianza en tu protección y conserves en paz a tu Iglesia. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que suscitaste a san Juan de Capistrano para confortar a tu pueblo en las adversidades, te rogamos humildemente que reafirmes nuestra confianza en tu protección y conserves en paz a tu Iglesia. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LA VIDA DE LOS CLÉRIGOS VIRTUOSOS ILUMINA Y SERENA
@@ -2400,7 +2400,7 @@ Todos los Fieles Difuntos:
   nombre_libro: Conmemoración de Todos los Fieles Difuntos
   comun_libro: ''
   indicacion: ''
-  oracion: Escucha, Señor, nuestras súplicas, para que, al confesar la resurrección de Jesucristo, tu Hijo, se afiance también nuestra esperanza de que todos tus hijos resucitarán. Por nuestro Señor Jesucristo.
+  oracion: Escucha, Señor, nuestras súplicas, para que, al confesar la resurrección de Jesucristo, tu Hijo, se afiance también nuestra esperanza de que todos tus hijos resucitarán. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: MURAMOS CON CRISTO, Y VIVIREMOS CON ÉL
@@ -2438,7 +2438,7 @@ San Leandro de Sevilla, obispo:
   nombre_libro: San Leandro, Obispo
   comun_libro: pastores
   indicacion: 'Del Común de pastores: obispos, o del Común de santos varones.'
-  oracion: Oh Dios, que por medio de tu obispo san Leandro mantuviste en tu Iglesia la integridad de la fe, concede a tu pueblo permanecer siempre libre de todos los errores. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que por medio de tu obispo san Leandro mantuviste en tu Iglesia la integridad de la fe, concede a tu pueblo permanecer siempre libre de todos los errores. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: GOZO DE LA UNIDAD DE LA IGLESIA
@@ -2479,7 +2479,7 @@ Santa Gertrudis, virgen:
   nombre_libro: Santa Gertrudis, Virgen
   comun_libro: virgenes
   indicacion: 'Del Común de vírgenes o del Común de santas mujeres: para religiosos.'
-  oracion: Oh Dios, que hiciste del corazón de tu virgen santa Gertrudis una gozosa morada para ti, por su oración y sus méritos, ilumina las tinieblas de nuestro corazón y concédenos experimentar con alegría tu presencia y tu acción entre nosotros. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que hiciste del corazón de tu virgen santa Gertrudis una gozosa morada para ti, por su oración y sus méritos, ilumina las tinieblas de nuestro corazón y concédenos experimentar con alegría tu presencia y tu acción entre nosotros. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: TUVISTE SOBRE MÍ DESIGNIOS DE PAZ Y NO DE AFLICCIÓN
@@ -2509,7 +2509,7 @@ San Alberto Magno, obispo y doctor de la Iglesia:
   nombre_libro: San Alberto Magno, Obispo y Doctor de la Iglesia
   comun_libro: pastores
   indicacion: 'Del Común de pastores o del Común de doctores de la Iglesia, excepto lo siguiente:'
-  oracion: Señor, tú que has hecho insigne al obispo san Alberto Magno, porque supo conciliar de modo admirable la ciencia divina con la sabiduría humana, concédenos a nosotros aceptar de tal forma su magisterio que, por medio del progreso de las ciencias, lleguemos a conocerte y a amarte mejor. Por nuestro Señor Jesucristo.
+  oracion: Señor, tú que has hecho insigne al obispo san Alberto Magno, porque supo conciliar de modo admirable la ciencia divina con la sabiduría humana, concédenos a nosotros aceptar de tal forma su magisterio que, por medio del progreso de las ciencias, lleguemos a conocerte y a amarte mejor. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PASTOR Y DOCTOR PARA LA EDIFICACIÓN DEL CUERPO DE CRISTO
@@ -2541,7 +2541,7 @@ San Clemente I, papa y mártir:
   nombre_libro: San Clemente I, Papa y Mártir
   comun_libro: un-martir
   indicacion: Del Común de un mártir o del Común de pastores.
-  oracion: Dios todopoderoso y eterno, que te muestras admirable en la gloria de tus santos, concédenos celebrar con alegría la fiesta de san Clemente, sacerdote y mártir de tu Hijo, que dio testimonio con su muerte de los misterios que celebraba y confirmó con el ejemplo lo que predicó con su palabra. Por nuestro Señor Jesucristo.
+  oracion: Dios todopoderoso y eterno, que te muestras admirable en la gloria de tus santos, concédenos celebrar con alegría la fiesta de san Clemente, sacerdote y mártir de tu Hijo, que dio testimonio con su muerte de los misterios que celebraba y confirmó con el ejemplo lo que predicó con su palabra. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: MARAVILLOSOS SON LOS DONES DE DIOS
@@ -2575,7 +2575,7 @@ Santa Catalina de Alejandría, virgen y mártir:
   nombre_libro: Santa Catalina de Alejandría, Virgen y Mártir
   comun_libro: un-martir
   indicacion: 'Del Común de un mártir, o del Común de vírgenes, excepto lo siguiente:'
-  oracion: Dios todopoderoso y eterno, que diste a tu pueblo la virgen y mártir invicta santa Catalina, concédenos, por su intercesión, ser fortalecidos en una fe constante y trabajar sin desmayo por la unidad de la Iglesia. Por nuestro Señor Jesucristo.
+  oracion: Dios todopoderoso y eterno, que diste a tu pueblo la virgen y mártir invicta santa Catalina, concédenos, por su intercesión, ser fortalecidos en una fe constante y trabajar sin desmayo por la unidad de la Iglesia. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: ¿CÓMO SEGUIR A CRISTO?
@@ -2601,7 +2601,7 @@ San Columbano, abad:
   nombre_libro: San Columbano, Abad
   comun_libro: pastores
   indicacion: 'Del Común de pastores: misioneros, o del Común de santos varones: para religiosos.'
-  oracion: Señor, Dios nuestro, que has unido de modo admirable en el abad san Columbano la tarea de la evangelización y el amor a la vida monástica, concédenos, por su intercesión y su ejemplo, que te busquemos a ti sobre todas las cosas y trabajemos por la propagación de tu reino. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, que has unido de modo admirable en el abad san Columbano la tarea de la evangelización y el amor a la vida monástica, concédenos, por su intercesión y su ejemplo, que te busquemos a ti sobre todas las cosas y trabajemos por la propagación de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LA GRANDEZA DEL HOMBRE CONSISTE EN SU SEMEJANZA CON DIOS, CON TAL DE QUE LA CONSERVE
@@ -2629,7 +2629,7 @@ San Juan Damasceno, presbítero y doctor de la Iglesia:
   nombre_libro: San Juan Damasceno, Presbítero y Doctor de la Iglesia
   comun_libro: pastores
   indicacion: 'Del Común de pastores: para un presbítero, y de doctores de la Iglesia.'
-  oracion: Te rogamos, Señor, que nos ayude en todo momento la intercesión de san Juan Damasceno, para que la fe verdadera que tan admirablemente enseñó sea siempre nuestra luz y nuestra fuerza. Por nuestro Señor Jesucristo.
+  oracion: Te rogamos, Señor, que nos ayude en todo momento la intercesión de san Juan Damasceno, para que la fe verdadera que tan admirablemente enseñó sea siempre nuestra luz y nuestra fuerza. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: ME LLAMASTE, SEÑOR, PARA SERVIR A TUS HIJOS
@@ -2669,7 +2669,7 @@ San Juan Diego Cuauhtlatoatzin, religioso:
   nombre_libro: San Juan Diego de Cuauhtlatoatzin
   comun_libro: santos-varones
   indicacion: Puede usarse el himno de Laudes y Vísperas o del Común de los santos varones o del Propio del tiempo.
-  oracion: Dios nuestro, que concediste a Juan Diego el privilegio de ser el mensajero de la siempre Virgen María de Guadalupe, Madre del Salvador, concédenos por su intercesión la gracia de transformarnos en templos vivos de tu reino. Por nuestro Señor Jesucristo.
+  oracion: Dios nuestro, que concediste a Juan Diego el privilegio de ser el mensajero de la siempre Virgen María de Guadalupe, Madre del Salvador, concédenos por su intercesión la gracia de transformarnos en templos vivos de tu reino. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     himno: ¡Dancemos! ¡cantemos!
     lectura2:
@@ -2698,7 +2698,7 @@ San Dámaso I, papa:
   nombre_libro: San Dámaso I, Papa
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Concédenos la gracia, Señor, de glorificarte siempre por el triunfo de tus mártires, a quienes profesó devoción entrañable el papa san Dámaso. Por nuestro Señor Jesucristo.
+  oracion: Concédenos la gracia, Señor, de glorificarte siempre por el triunfo de tus mártires, a quienes profesó devoción entrañable el papa san Dámaso. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: DAMOS CULTO A LOS MÁRTIRES CON UN CULTO DE AMOR Y PARTICIPACIÓN
@@ -2732,7 +2732,7 @@ San Jerónimo Emiliano, presbítero:
   nombre_libro: San Jerónimo Emiliani
   comun_libro: santos-varones
   indicacion: 'Del Común de santos varones: para los santos educadores.'
-  oracion: Señor, Dios de las misericordias, que hiciste a san Jerónimo Emiliani padre y protector de los huérfanos; concédenos, por su intercesión, la gracia de permanecer siempre fieles al espíritu de adopción que nos hace verdaderos hijos tuyos. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios de las misericordias, que hiciste a san Jerónimo Emiliani padre y protector de los huérfanos; concédenos, por su intercesión, la gracia de permanecer siempre fieles al espíritu de adopción que nos hace verdaderos hijos tuyos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: SÓLO EN EL SEÑOR DEBEMOS CONFIAR
@@ -2768,7 +2768,7 @@ San Juan de Ávila, presbítero y doctor de la Iglesia:
   nombre_libro: San Juan de Ávila, Presbítero
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Oh Dios, que hiciste de san Juan de Ávila un maestro ejemplar para tu pueblo por la santidad de su vida y por su celo apostólico, haz que también en nuestros días crezca la Iglesia en santidad por el celo ejemplar de tus ministros. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que hiciste de san Juan de Ávila un maestro ejemplar para tu pueblo por la santidad de su vida y por su celo apostólico, haz que también en nuestros días crezca la Iglesia en santidad por el celo ejemplar de tus ministros. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EL SACERDOTE DEBE SER SANTO
@@ -2794,7 +2794,7 @@ San Beda el Venerable, abad y doctor de la Iglesia:
   nombre_libro: San Beda el Venerable, Presbítero y Doctor de la Iglesia
   comun_libro: pastores
   indicacion: Del Común de pastores o de doctores de la Iglesia.
-  oracion: Señor Dios, que has iluminado a tu Iglesia con la sabiduría de san Beda el Venerable, concede a tus siervos la gracia de ser constantemente orientados por las enseñanzas de tu santo presbítero y ayudados por sus méritos. Por nuestro Señor Jesucristo.
+  oracion: Señor Dios, que has iluminado a tu Iglesia con la sabiduría de san Beda el Venerable, concede a tus siervos la gracia de ser constantemente orientados por las enseñanzas de tu santo presbítero y ayudados por sus méritos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: DESEO VER A CRISTO
@@ -2890,7 +2890,7 @@ San Apolinar, obispo y mártir:
   nombre_libro: San Apolinar, Obispo y Mártir
   comun_libro: pastores
   indicacion: 'Del Común de pastores: obispo, o del Común de un mártir.'
-  oracion: Conduce, Señor, a tus fieles por el camino de la eterna salvación, que tu obispo san Apolinar enseñó con su doctrina y martirio, y haz que, perseverando en tus mandamientos, merezcamos ser coronados con él. Por nuestro Señor Jesucristo.
+  oracion: Conduce, Señor, a tus fieles por el camino de la eterna salvación, que tu obispo san Apolinar enseñó con su doctrina y martirio, y haz que, perseverando en tus mandamientos, merezcamos ser coronados con él. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EL MÁRTIR REINA Y VIVE
@@ -2944,7 +2944,7 @@ Santa Teresa Benedicta de la Cruz (Edith Stein), virgen y mártir:
   nombre_libro: Santa Teresa Benedicta de la Cruz (edith Stein), Religiosa y Mártir, Patrona de Europa
   comun_libro: un-martir
   indicacion: 'Del Común de mártires o del Común de santas mujeres: para religiosos, excepto lo siguiente:'
-  oracion: Dios de nuestros padres, llénanos de la ciencia de la cruz con la que colmaste, en el martirio, a santa Teresa Benedicta, y concédenos, por su intercesión, que te busquemos siempre a ti, la Verdad más alta, y que hasta la muerte guardemos fielmente la alianza de amor eterno que, para salvar el mundo, has sellado con la sangre de tu Hijo. Por nuestro Señor Jesucristo.
+  oracion: Dios de nuestros padres, llénanos de la ciencia de la cruz con la que colmaste, en el martirio, a santa Teresa Benedicta, y concédenos, por su intercesión, que te busquemos siempre a ti, la Verdad más alta, y que hasta la muerte guardemos fielmente la alianza de amor eterno que, para salvar el mundo, has sellado con la sangre de tu Hijo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LA PUERTA DE LA VIDA SE ABRE A LOS QUE CREEN EN EL CRUCIFICADO
@@ -2965,7 +2965,7 @@ San Roque, penitente:
   nombre_libro: San Roque
   comun_libro: ''
   indicacion: ''
-  oracion: Te suplicamos, Señor, protejas a tu pueblo con tu constante bondad, y por los méritos del bienaventurado Roque, lo preserves de todo contagio de alma y cuerpo. Por nuestro Señor Jesucristo.
+  oracion: Te suplicamos, Señor, protejas a tu pueblo con tu constante bondad, y por los méritos del bienaventurado Roque, lo preserves de todo contagio de alma y cuerpo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: NO PUEDE OCULTARSE LA LUZ DE LOS CRISTIANOS
@@ -3005,7 +3005,7 @@ San Juan XXIII, papa:
   nombre_libro: Beato Juan Xxiii, Papa
   comun_libro: pastores
   indicacion: Del Común de pastores,
-  oracion: Dios Todopoderoso y eterno, que en el beato Juan XXIII, papa, has hecho resplandecer para todo el mundo el ejemplo de un buen pastor, concédenos, por su intercesión, difundir con alegría la plenitud de la caridad cristiana. Por nuestro Señor Jesucristo.
+  oracion: Dios Todopoderoso y eterno, que en el beato Juan XXIII, papa, has hecho resplandecer para todo el mundo el ejemplo de un buen pastor, concédenos, por su intercesión, difundir con alegría la plenitud de la caridad cristiana. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EL BUEN PASTOR OFRECE LA VIDA POR SUS OVEJAS
@@ -3029,7 +3029,7 @@ San Antonio María Claret, obispo:
   nombre_libro: San Antonio María Claret, Obispo
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Oh Dios, que concediste a tu obispo san Antonio María Claret una caridad y un valor admirables para anunciar el Evangelio a los pueblos, concédenos, por su intercesión, que, buscando siempre tu voluntad en todas las cosas, trabajemos generosamente por ganar nuevos hermanos para Cristo. Que vive y reina contigo.
+  oracion: Oh Dios, que concediste a tu obispo san Antonio María Claret una caridad y un valor admirables para anunciar el Evangelio a los pueblos, concédenos, por su intercesión, que, buscando siempre tu voluntad en todas las cosas, trabajemos generosamente por ganar nuevos hermanos para Cristo. Que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: NOS APREMIA EL AMOR DE CRISTO
@@ -3057,7 +3057,7 @@ San Nicolás, obispo:
   nombre_libro: San Nicolás, Obispo
   comun_libro: pastores
   indicacion: 'Del Común de pastores: para un obispo.'
-  oracion: Imploramos, Señor, tu misericordia y te suplicamos que, por la intercesión de tu obispo san Nicolás, nos protejas en todos los peligros, para que podamos caminar seguros por la senda de la salvación. Por nuestro Señor Jesucristo.
+  oracion: Imploramos, Señor, tu misericordia y te suplicamos que, por la intercesión de tu obispo san Nicolás, nos protejas en todos los peligros, para que podamos caminar seguros por la senda de la salvación. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: QUE LA FUERZA DEL AMOR SUPERE EL PESAR POR LA MUERTE
@@ -3099,7 +3099,7 @@ San Pedro Damián, obispo y doctor de la Iglesia:
   nombre_libro: San Pedro Damiani, Obispo y Doctor de la Iglesia
   comun_libro: pastores
   indicacion: Del Común de pastores o de doctores de la Iglesia.
-  oracion: Dios todopoderoso, concédenos seguir con fidelidad los consejos y ejemplos de san Pedro Damiani, obispo, para que, amando a Cristo sobre todas las cosas, y dedicados siempre al servicio de tu Iglesia, merezcamos llegar a los gozos eternos. Por nuestro Señor Jesucristo.
+  oracion: Dios todopoderoso, concédenos seguir con fidelidad los consejos y ejemplos de san Pedro Damiani, obispo, para que, amando a Cristo sobre todas las cosas, y dedicados siempre al servicio de tu Iglesia, merezcamos llegar a los gozos eternos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: TRAS LA TRISTEZA, ESPERA CON ALEGRÍA EL GOZO
@@ -3177,7 +3177,7 @@ Dedicación de las Basílicas de San Pedro y San Pablo:
   nombre_libro: La Dedicación de las Basílicas de los Apóstoles San Pedro y San Pablo
   comun_libro: apostoles
   indicacion: 'Del Común de los apóstoles, excepto lo siguiente:'
-  oracion: Defiende a tu Iglesia, Señor, con la protección de los apóstoles y, pues ha recibido por ellos el primer anuncio del Evangelio, reciba también, por su intercesión, aumento de gracia hasta el fin de los tiempos. Por nuestro Señor Jesucristo.
+  oracion: Defiende a tu Iglesia, Señor, con la protección de los apóstoles y, pues ha recibido por ellos el primer anuncio del Evangelio, reciba también, por su intercesión, aumento de gracia hasta el fin de los tiempos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PEDRO Y PABLO, DOS VÁSTAGOS PLANTADOS POR DIOS
@@ -3209,7 +3209,7 @@ Dedicación de las Basílicas de San Pedro y San Pablo:
     ant_magnificat: Los cuerpos de los santos fueron sepultados en paz, vive su fama por generaciones.
 Divino Niño Jesús:
   fuente: 'Propio de ADF: «Liturgia de las horas del Divino Niño Jesús» (PDF de CRU, 2026). Solo I Vísperas, Laudes y II Vísperas. Donde el PDF difiere de la Liturgia de las Horas que cita, va el texto de la Liturgia de las Horas (CRU, 19/11/2026).'
-  oracion: Concédenos, oh Padre, reconocer y adorar tu gloria en la pobreza de tu Hijo hecho hombre, y adorar tu divina grandeza en la humildad de su infancia; haz que, acogiendo el reino de los cielos como hijos, obtengamos el premio prometido a los humildes de corazón. Por nuestro Señor Jesucristo.
+  oracion: Concédenos, oh Padre, reconocer y adorar tu gloria en la pobreza de tu Hijo hecho hombre, y adorar tu divina grandeza en la humildad de su infancia; haz que, acogiendo el reino de los cielos como hijos, obtengamos el premio prometido a los humildes de corazón. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   invitatorio:
     inv_ant: Venid a adorar al Niño que se nos ha dado, sobre cuyos hombros está el imperio.
   visperas1:
@@ -3335,7 +3335,7 @@ Divino Niño Jesús:
     padrenuestro_intro: 'Hermanos, sintiéndonos todos hijos de Dios, digamos a nuestro Padre del cielo:'
 San Juan ante la Puerta Latina:
   fuente: 'Propio de ADF: «San Juan ante la Puerta Latina. Oficio (borrador)» (PDF de CRU, 2026). Laudes y Vísperas; lo demás, del 27 de diciembre.'
-  oracion: Dios nuestro, que nos descubriste los arcanos de tu Verbo por medio del apóstol san Juan, concédenos alcanzar una debida comprensión de todo aquello que él ha hecho llegar a nuestros oídos. Por nuestro Señor Jesucristo, tu Hijo.
+  oracion: Dios nuestro, que nos descubriste los arcanos de tu Verbo por medio del apóstol san Juan, concédenos alcanzar una debida comprensión de todo aquello que él ha hecho llegar a nuestros oídos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   laudes:
     himno: Juan, que en el pecho del Señor sagrado
     salmodia:
@@ -3564,7 +3564,7 @@ San Patricio, obispo:
   nombre_libro: San Patricio, Obispo
   comun_libro: pastores
   indicacion: 'En los lugares donde se celebra como fiesta o solemnidad: Del Común de pastores.'
-  oracion: Oh Dios, que elegiste a tu obispo san Patricio para que anunciara tu gloria a los pueblos de Irlanda, concede, por su intercesión y sus méritos, a cuantos se glorían de llamarse cristianos, la gracia de proclamar siempre tus maravillas delante de los hombres. Por nuestro Señor Jesucristo.
+  oracion: Oh Dios, que elegiste a tu obispo san Patricio para que anunciara tu gloria a los pueblos de Irlanda, concede, por su intercesión y sus méritos, a cuantos se glorían de llamarse cristianos, la gracia de proclamar siempre tus maravillas delante de los hombres. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: MUCHOS PUEBLOS RENACIERON A DIOS POR MÍ
@@ -3590,7 +3590,7 @@ San Cirilo de Jerusalén, obispo y doctor de la Iglesia:
   nombre_libro: San Cirilo de Jerusalén, Obispo y Doctor de la Iglesia
   comun_libro: pastores
   indicacion: 'En los lugares donde se celebra como fiesta o solemnidad: Del Común de pastores o del Común de doctores de la Iglesia.'
-  oracion: Señor, Dios nuestro, que has permitido a tu Iglesia penetrar con mayor profundidad en los sacramentos de salvación, por la predicación de san Cirilo, obispo de Jerusalén, concédenos, por su intercesión, llegar a conocer de tal modo a tu Hijo que podamos participar con mayor abundancia de su vida divina. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, que has permitido a tu Iglesia penetrar con mayor profundidad en los sacramentos de salvación, por la predicación de san Cirilo, obispo de Jerusalén, concédenos, por su intercesión, llegar a conocer de tal modo a tu Hijo que podamos participar con mayor abundancia de su vida divina. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: PREPARAD LIMPIOS LOS VASOS PARA RECIBIR AL ESPÍRITU SANTO
@@ -3628,7 +3628,7 @@ San Isidoro de Sevilla, obispo y doctor de la Iglesia:
   nombre_libro: San Isidoro de Sevilla, Obispo y Doctor de la Iglesia
   comun_libro: pastores
   indicacion: Del Común de pastores o de doctores de la Iglesia.
-  oracion: Señor, Dios todopoderoso, tú elegiste a san Isidoro, obispo y doctor de la Iglesia, para que fuese testimonio y fuente del humano saber; concédenos, por su intercesión, una búsqueda atenta y una aceptación generosa de tu eterna verdad. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios todopoderoso, tú elegiste a san Isidoro, obispo y doctor de la Iglesia, para que fuese testimonio y fuente del humano saber; concédenos, por su intercesión, una búsqueda atenta y una aceptación generosa de tu eterna verdad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: EL OBISPO DEBE TENER SU PUERTA ABIERTA A TODO EL QUE LLEGUE
@@ -3684,7 +3684,7 @@ San Vicente Ferrer, presbítero:
   nombre_libro: San Vicente Ferrer, Presbítero
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Dios todopoderoso, tú que elegiste a san Vicente Ferrer ministro de la predicación evangélica, concédenos la gracia de ver glorioso en el cielo a nuestro Señor Jesucristo, cuya venida a este mundo, como juez, anunció san Vicente en su predicación. Por nuestro Señor Jesucristo.
+  oracion: Dios todopoderoso, tú que elegiste a san Vicente Ferrer ministro de la predicación evangélica, concédenos la gracia de ver glorioso en el cielo a nuestro Señor Jesucristo, cuya venida a este mundo, como juez, anunció san Vicente en su predicación. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: DEL MODO DE PREDICAR
@@ -3726,7 +3726,7 @@ San Pedro Canisio, presbítero y doctor de la Iglesia:
   nombre_libro: San Pedro Canisio, Presbítero y Doctor de la Iglesia
   comun_libro: doctores
   indicacion: Del Común de doctores de la Iglesia.
-  oracion: Señor, Dios nuestro, que fortaleciste a san Pedro Canisio con la virtud y la ciencia para salvaguardar la unidad de la fe, concede a la comunidad de creyentes perseverar en la confesión de tu nombre, y a todos los que buscan la verdad, el gozo de encontrarte. Por nuestro Señor Jesucristo.
+  oracion: Señor, Dios nuestro, que fortaleciste a san Pedro Canisio con la virtud y la ciencia para salvaguardar la unidad de la fe, concede a la comunidad de creyentes perseverar en la confesión de tu nombre, y a todos los que buscan la verdad, el gozo de encontrarte. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: 53-55) UNA PLEGARIA DE SAN PEDRO CANISIO
@@ -3756,7 +3756,7 @@ San Juan de Kety, presbítero:
   nombre_libro: San Juan de Kety, Presbítero
   comun_libro: pastores
   indicacion: Del Común de pastores.
-  oracion: Dios todopoderoso, concédenos crecer en santidad a ejemplo de san Juan de Kety, tu presbítero, para que, ejerciendo el amor y la misericordia con el prójimo, obtengamos nosotros tu perdón. Por nuestro Señor Jesucristo.
+  oracion: Dios todopoderoso, concédenos crecer en santidad a ejemplo de san Juan de Kety, tu presbítero, para que, ejerciendo el amor y la misericordia con el prójimo, obtengamos nosotros tu perdón. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: DIOS ERA EL MISMO EN SU CORAZÓN Y EN SUS LABIOS
@@ -3788,7 +3788,7 @@ Santo Tomás Becket, obispo y mártir:
   nombre_libro: Santo Tomás Becket, Obispo y Mártir
   comun_libro: pastores
   indicacion: Del Común de pastores o del Común de un mártir.
-  oracion: Señor, tú que concediste a tu santo obispo y mártir Tomás Becket una gran fortaleza de ánimo para que sacrificara su vida por defender la justicia y, la libertad de la Iglesia, concédenos, por su intercesión, estar dispuestos a entregar nuestra vida por Cristo en este mundo, para que podamos volver a encontrarla para siempre en el cielo. Por nuestro Señor Jesucristo.
+  oracion: Señor, tú que concediste a tu santo obispo y mártir Tomás Becket una gran fortaleza de ánimo para que sacrificara su vida por defender la justicia y, la libertad de la Iglesia, concédenos, por su intercesión, estar dispuestos a entregar nuestra vida por Cristo en este mundo, para que podamos volver a encontrarla para siempre en el cielo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: NADIE RECIBE EL PREMIO SI NO COMPITE CONFORME AL REGLAMENTO
@@ -3830,7 +3830,7 @@ San Silvestre I, papa:
   nombre_libro: San Silvestre I, Papa
   comun_libro: pastores
   indicacion: 'Del Común de pastores: papa.'
-  oracion: Socorre, Señor, a tu pueblo que se acoge a la intercesión del papa san Silvestre, para que, pasando esta vida bajo tu pastoreo, pueda alcanzar en la gloria la vida que no acaba. Por nuestro Señor Jesucristo.
+  oracion: Socorre, Señor, a tu pueblo que se acoge a la intercesión del papa san Silvestre, para que, pasando esta vida bajo tu pastoreo, pueda alcanzar en la gloria la vida que no acaba. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
   oficio:
     lectura2:
       titulo: LA PAZ DE CONSTANTINO

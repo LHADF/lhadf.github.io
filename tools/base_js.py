@@ -180,6 +180,7 @@ def main():
                 'himno': {'titulo': G['himno']['titulo'], 'gabc': gabc(G['himno']['partitura']), 'traduccion': pares(G['himno']['traduccion'])},
                 'lectura_respuesta': pares(G['lectura_respuesta']),
                 'lectura_respuesta_glosa': pares(G['lectura_respuesta_glosa']),
+                'lectura_respuesta_gabc': gabc(G['lectura_respuesta_partitura']),
                 'responsorio': {k: {'gabc': gabc(v['partitura']), 'traduccion': pares(v['traduccion'])} for k, v in G['responsorio'].items()},
                 'marianas': {k: {'titulo': v['titulo'], 'gabc': gabc(v['partitura']), 'cortes': v.get('cortes'), 'traduccion': pares(v['traduccion'])} for k, v in G['marianas'].items()},
                 'conclusion': {'gabc': gabc(co['partitura']), 'traduccion': pares(co['traduccion'])},
