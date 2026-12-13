@@ -60,7 +60,7 @@ test('reglas de CRU para el acento del metro (modos de un acento)', () => {
   assert.equal(acentoMetro('En la sentencia tendrás razón'), 'drás');                  // fdf: esdrújula
   assert.equal(acentoMetro('En su boca no hay sinceridad'), 'ce');                     // ndf: esdrújula suave
   assert.equal(acentoMetro('en el trono que ha colocado para juzgar'), 'gar');         // ddf con dos débiles: aguda suave
-  assert.equal(acentoMetro('no tengo miedo a Dios'), 'Dios');                          // ddf: sustantivo, siempre fuerte: aguda (CRU, 22/11/2026)
+  assert.equal(acentoMetro('no tengo miedo a Dios'), 'a');                             // ddf con monosílabo final: como la cadencia (Juana, 13/12/2026; antes la aguda)
   assert.equal(acentoMetro('a cantar sus cánticos'), 'cán');                           // esdrújula
   for (const cod of ['2D', '4g', '5a', '8G']) assert.equal(acentoMetro('En su boca no hay sinceridad', cod), 'ce');
 });
@@ -240,7 +240,7 @@ test('versos reales, pautados', () => {
   assert.equal(pautar("¡Oh Dios!, tú eres mi Dios, por ti madrugo, * mi alma está sedienta de ti;", '1g'),
     '¡Oh Dios!, tú eres mi Dios, por [ti] ma[dru]go, | mi alma está se_dien__ta_ [de] ti;');
   // Salmo 35 (miércoles I, Laudes): modo 2
-  assert.equal(pautar('«No tengo miedo a Dios, * ni en su presencia.»', '2D'), '«No tengo miedo a [Dios], | ni en su _pre_[sen]cia.»');
+  assert.equal(pautar('«No tengo miedo a Dios, * ni en su presencia.»', '2D'), '«No tengo miedo [a] Dios, | ni en su _pre_[sen]cia.»');
   assert.equal(pautar('acostado medita el crimen, † se obstina en el mal camino, * no rechaza la maldad.', '2D'),
     'acostado medita el [cri]men, | se obstina en el mal ca[mi]no, | no recha_za_ [la] maldad.');
   // Salmo 109 (domingos, Vísperas): modo 3 a
@@ -331,4 +331,11 @@ test('mediante de un acento: la átona de una sílaba antes de una aguda de dos 
     assert.equal(acentoMetro('El Señor es grande en Sión', cod), 'en');
   }
   assert.equal(acentoMetro('Ángeles del Señor, bendecid al Señor', '1g').split(' ').pop(), 'Se');   // dos acentos: −2, como antes
+});
+
+test('mediante de un acento: la aguda final en lo mínimo (Juana, 13/12/2026)', () => {
+  assert.equal(acentoMetro('y mantiene la paz'), 'la');          // monosílabo final: la átona
+  assert.equal(acentoMetro('de Sión no callaré'), 'ca');         // aguda de tres o más: la antepenúltima
+  assert.equal(acentoMetro('y no hay bienestar'), 'bie');
+  assert.equal(acentoMetro('Te doy gracias, Señor'), 'ñor');     // aguda de dos tras postónica: sigue en la aguda
 });

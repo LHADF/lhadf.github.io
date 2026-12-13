@@ -43,6 +43,7 @@ Finales (posiciones desde el final: −1 la última): −2 F o N → −2 (…fd
 
 **…ddf en la mediante (CRU, 22/11/2026):**
 - Si un pronombre tónico (yo, tú, él, mí, ti, sí) en −1 o −4, tomado como neutro, deja una neutra en −3 o −2, se acentúa esa: «¿No fui yo, **el** Señor?», «ansia **de** ti», «confío **en** ti».
+- Mediante de los modos de un acento, aguda final en lo mínimo (Juana, 13/12/2026): la átona de una sílaba ante una aguda de dos lleva el acento («bendecid **al** Señor»); con monosílabo final o aguda de tres o más sílabas, como en la cadencia («mantiene **la** paz», «no **ca**llaré»); solo las agudas de dos sílabas tras una postónica quedan en la aguda («Te doy gracias, Se**ñor**»).
 - Si no: en los modos de un acento en la mediante (2, 4, 5, 8, 6 alt.), la aguda («para juz**gar**», «bendecid al Se**ñor**», «miedo a **Dios**»); en los de dos acentos (1, 3, 6, 7), −2, aunque sea débil («**pa**ra **juz**gar», «servid al Se**ñor** con **te**mor»).
 - Mitad de dos sílabas con la última fuerte: en los modos de un acento la aguda («Se**ñor**»); en los de dos, la primera, sin segundo acento.
 
