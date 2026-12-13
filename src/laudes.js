@@ -18,7 +18,7 @@ const ciclo=CP.ciclo;   // ciclo dominical A/B/C (completas.js)
 //    la Ascensión en jueves, por ser solemnidad);
 //  - Navidad (tiempo de Navidad) y Pascua (domingo y octava): modo 1 g;
 //  - Viernes y Sábado Santo: modo 4 g.
-const MODOS={domingo:{1:'1g',2:'3a',3:'6F',4:'7a'}, feria:{1:'2D',2:'4g',3:'5a',4:'8G'}};
+const MODOS={domingo:{1:'1g',2:'3a',3:'6altF',4:'7a'}, feria:{1:'2D',2:'4g',3:'5a',4:'8G'}};
 function semanaDe(ref, fRef){
   if(ref.sal) return ref.sal;
   const dom=CP.masDias(fRef, -CP.deIso(fRef).getDay());   // domingo de esa semana

@@ -372,7 +372,7 @@ function selectorModo(sec){
   const cod=SAL.tono(tonoDe(sec)).cod, def=SAL.tono(sec.modo).cod;
   const op=t=>`<option value="${t.cod}"${t.cod===cod?' selected':''}>${esc(t.corta)}</option>`, L=SAL.listaTonos();
   // arriba, los modos que se cantan en el salterio (por semana y domingo); los demás, en «Más modos» (CRU, 20/11/2026)
-  const USADOS=['1g','2D','3a','4g','5a','6F','7a','8G'], usados=USADOS.map(c=>L.find(t=>t.cod===c)).filter(Boolean);
+  const USADOS=['1g','2D','3a','4g','5a','6altF','7a','8G'], usados=USADOS.map(c=>L.find(t=>t.cod===c)).filter(Boolean);
   return `<label class="modo">Modo <select data-chg="tono" data-k="${esc(claveTono(sec))}" data-def="${def}" aria-label="Modo de la salmodia"><optgroup label="Modos">${usados.map(op).join('')}</optgroup><optgroup label="Más modos">${L.filter(t=>!USADOS.includes(t.cod)).map(op).join('')}</optgroup></select><span class="val" aria-hidden="true">${esc((L.find(t=>t.cod===cod)||{}).corta||cod)}</span></label>`;
 }
 // Devuelve las líneas (hemistiquios) de un verso, ya marcadas

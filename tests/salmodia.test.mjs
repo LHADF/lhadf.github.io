@@ -15,7 +15,7 @@ for (const f of ['datos/base.js', 'datos/calendario.js', 'completas.js', 'carga/
   vm.runInNewContext(readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'), ctx);
 const CP = ctx.window.Completas, X = ctx.window.Completas._, LA = ctx.window.Laudes, VI = ctx.window.Visperas;
 const SALMOS = { ...ctx.window.LAUDES.salmos, ...ctx.window.VISPERAS.salmos };
-const MODOS = ['1g', '2D', '3a', '4g', '5a', '6F', '7a', '8G'];
+const MODOS = ['1g', '2D', '3a', '4g', '5a', '6F', '6altF', '7a', '8G'];
 
 // Una mitad de verso pautada, con el acento entre corchetes y las preparatorias entre guiones bajos
 const marca = h => h.pals.map((p, iw) => p.pre + p.sil.map((x, k) => {
@@ -252,7 +252,7 @@ test('modo de la salmodia: uno por semana del salterio y otro por domingo', () =
   // Noviembre de 2026: el 15 es domingo de la semana I; el 18, miércoles de la I; el 22 (Cristo Rey), domingo de la II
   assert.equal(LA.modoDe({ sal: 1, dom: 1 }, '2026-11-15'), '1g');
   assert.equal(LA.modoDe({ sal: 2 }, '2026-11-22'), '3a');
-  assert.equal(LA.modoDe({ sal: 3 }, '2026-11-29'), '6F');
+  assert.equal(LA.modoDe({ sal: 3 }, '2026-11-29'), '6altF');
   assert.equal(LA.modoDe({ sal: 4 }, '2026-12-06'), '7a');
   assert.equal(LA.modoDe({ sal: 1 }, '2026-11-18'), '2D');
   assert.equal(LA.modoDe({ sal: 2 }, '2026-11-24'), '4g');
@@ -269,7 +269,7 @@ test('modo de la salmodia: uno por semana del salterio y otro por domingo', () =
   assert.equal(LA.modoDe(dia('2027-03-26'), '2027-03-26'), '4g');   // Viernes Santo
   assert.equal(LA.modoDe(dia('2027-03-27'), '2027-03-27'), '4g');   // Sábado Santo
   assert.equal(LA.modoDe(dia('2027-05-06'), '2027-05-06'), '3a');   // Ascensión en jueves: domingo de su semana (II), por ser solemnidad
-  assert.equal(LA.modoDe(dia('2027-05-16'), '2027-05-16'), '6F');   // Pentecostés: domingo de su semana (III)
+  assert.equal(LA.modoDe(dia('2027-05-16'), '2027-05-16'), '6altF');   // Pentecostés: domingo de su semana (III)
   // en las horas: el mismo modo para todos los salmos, los cánticos y el cántico evangélico
   assert.equal(m('2026-11-18'), '2D');
   assert.equal(m('2026-11-15'), '1g');
