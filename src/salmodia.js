@@ -272,8 +272,9 @@ const AMBIGUOS=new Set(['yo','tú','él','mí','ti','sí']);
 //   · cadencia y flexa: nunca la última; la antepenúltima («a quién temeré», «bendecid al Señor»), o la penúltima si la
 //     antepenúltima sigue al acento de su propia palabra («sedienta de ti», «se exalta por Dios»);
 //   · mediante en español (22/11/2026): si un pronombre tónico en −1 o −4, tomado como neutro, deja una neutra en −3 o −2,
-//     el acento va ahí («¿No fui yo, el Señor?», «ansia de ti»); si no, en los modos de un acento la aguda
-//     («para juzgar», «bendecid al Señor»), y en los de dos acentos −2, aunque sea débil («servid al Señor con temor»).
+//     el acento va ahí («¿No fui yo, el Señor?», «ansia de ti»); si no, en los modos de un acento, la átona de una
+//     sílaba ante una aguda de dos («bendecid al Señor», «sin maldad»; 13/12/2026) o, si no la hay, la aguda («para juzgar»,
+//     «miedo a Dios»), y en los de dos acentos −2, aunque sea débil («servid al Señor con temor»).
 function acentoFinal(t, cadencia, s, es, dos){
   const n=t.length; if(n===0) return {p:-1,regla:''}; if(n===1) return {p:0,regla:'f'};
   if(t[n-1]==='F'){
@@ -293,6 +294,11 @@ function acentoFinal(t, cadencia, s, es, dos){
         if(t2[n-2]==='N') return {p:n-2, regla:'ddf n'};
       }
     }
+    // un acento: si la antepenúltima es una átona de una sílaba (al, el, del, la, a, de, y…) ante una aguda de dos sílabas,
+    // el acento va en ella, como en la cadencia («bendecid al Señor» en «al»; Juana, 13/12/2026); salvo «en», que es siempre
+    // débil («es grande en Sión» sigue en la aguda); si no, la aguda suave
+    if(!dos && es && s && s[n-3] && s[n-3].mono && s[n-3].atona && !DEBILES_ES.has(String(s[n-3].t).toLowerCase()) && s[n-2].iw===s[n-1].iw && s[n-3].iw!==s[n-2].iw
+       && (n<4 || s[n-4].iw!==s[n-3].iw)) return {p:n-3, regla:'ddf átona'};
     return dos ? {p:n-2, regla:'ddf··'} : {p:n-1, regla:'ddf'};   // dos acentos: −2; uno: aguda suave
   }
   if(t[n-2]==='F') return {p:n-2, regla:'fd'};      // normal: «con ira»

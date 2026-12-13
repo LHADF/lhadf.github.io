@@ -80,7 +80,7 @@ test('agudas en la mediante (CRU, 22/11/2026): un acento, la aguda sin juntar no
     if (T.med.acc.length > 1) { assert.equal(ac('para juzgar * y nada más.', cod), 'pa juz', cod); continue; }   // dos acentos: −2
     assert.equal(um.rol, 'acc'); assert.equal(um.nota, T.med.acc.at(-1).n, cod);   // un acento: la última, con la nota del acento, sola
   }
-  assert.equal(ac('servid al Señor con temor, * y nada más.', '8G'), 'mor');
+  assert.equal(ac('servid al Señor con temor, * y nada más.', '8G'), 'con');   // átona de una sílaba ante aguda de dos (13/12/2026; antes «mor»)
   assert.equal(ac('servid al Señor con temor, * y nada más.', '3a'), 'ñor te');
   // «en» es débil, no neutra (Juana, 4/12/2026): con un acento, la aguda; con dos, −2 (débil, como último recurso)
   assert.equal(ac('confío en ti, * y nada más.', '8G'), 'ti');
@@ -321,4 +321,14 @@ test('las antífonas con † de la base (las del libro) coinciden con el comienz
   for (const [d, e] of Object.entries(ctx.window.BASE.completas.salterio || {})) for (const g of (e && e.salmodia) || [])
     if (/†\s*$/.test(g.ant)) ver(g.ant, g.salmos[0], `Completas ${d}`);
   assert.deepEqual(mal, []);
+});
+
+test('mediante de un acento: la átona de una sílaba antes de una aguda de dos lleva el acento (Juana, 13/12/2026)', () => {
+  for (const cod of ['6altF', '2D', '8G']) {
+    assert.equal(acentoMetro('Ángeles del Señor, bendecid al Señor', cod), 'al');
+    assert.equal(acentoMetro('Dios fiel, sin maldad', cod), 'sin');
+    assert.equal(acentoMetro('Te doy gracias, Señor', cod), 'ñor');     // «gracias»: la antepenúltima es postónica
+    assert.equal(acentoMetro('El Señor es grande en Sión', cod), 'ón');  // «en», siempre débil
+  }
+  assert.equal(acentoMetro('Ángeles del Señor, bendecid al Señor', '1g').split(' ').pop(), 'Se');   // dos acentos: −2, como antes
 });
