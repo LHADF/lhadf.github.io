@@ -82,10 +82,10 @@ test('agudas en la mediante (CRU, 22/11/2026): un acento, la aguda sin juntar no
   }
   assert.equal(ac('servid al Señor con temor, * y nada más.', '8G'), 'con');   // átona de una sílaba ante aguda de dos (13/12/2026; antes «mor»)
   assert.equal(ac('servid al Señor con temor, * y nada más.', '3a'), 'ñor te');
-  // «en» es débil, no neutra (Juana, 4/12/2026): con un acento, la aguda; con dos, −2 (débil, como último recurso)
-  assert.equal(ac('confío en ti, * y nada más.', '8G'), 'ti');
+  // «en» cuenta como las demás átonas (Juana, 13/12/2026; del 4/12 al 13/12 fue siempre débil)
+  assert.equal(ac('confío en ti, * y nada más.', '8G'), 'en');
   assert.equal(ac('confío en ti, * y nada más.', '3a'), 'fí en');
-  assert.deepEqual(S.clasificar(S.plano(S.palabras('estrado en tus pies', 'es')), 'es'), ['D', 'F', 'D', 'D', 'D', 'F']);
+  assert.deepEqual(S.clasificar(S.plano(S.palabras('estrado en tus pies', 'es')), 'es'), ['D', 'F', 'D', 'N', 'D', 'F']);
   assert.equal(ac('el camino que has de seguir, * y nada más.', '8G'), 'de');
   assert.equal(ac('Mi alma tiene ansia de ti, * mi carne tiene sed.', '3a'), 'an de');      // dos acentos: «[an]sia [de] ti»
   assert.equal(ac('Mi alma tiene ansia de ti, * mi carne tiene sed.', '8G'), 'de');
@@ -328,7 +328,7 @@ test('mediante de un acento: la átona de una sílaba antes de una aguda de dos 
     assert.equal(acentoMetro('Ángeles del Señor, bendecid al Señor', cod), 'al');
     assert.equal(acentoMetro('Dios fiel, sin maldad', cod), 'sin');
     assert.equal(acentoMetro('Te doy gracias, Señor', cod), 'ñor');     // «gracias»: la antepenúltima es postónica
-    assert.equal(acentoMetro('El Señor es grande en Sión', cod), 'ón');  // «en», siempre débil
+    assert.equal(acentoMetro('El Señor es grande en Sión', cod), 'en');
   }
   assert.equal(acentoMetro('Ángeles del Señor, bendecid al Señor', '1g').split(' ').pop(), 'Se');   // dos acentos: −2, como antes
 });
