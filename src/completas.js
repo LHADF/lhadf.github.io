@@ -79,6 +79,17 @@ const PEDIDOS=new Set(('haz concede da dales danos ayuda ayúdanos guarda libra 
   +'atiende vela confirma inflama libera consagra purifícanos santifícanos prepara dispón dígnate permite haced trae otorga reconforta alienta '
   +'derrama infunde revístenos viste aparta apártanos desata rompe hazlos haznos hazles conserva guía orienta reanima').split(' '));
 const esPedido=w=>{ const x=w.toLowerCase().replace(/[^a-záéíóúüñ]/g,''); return PEDIDOS.has(x) || /^[a-zñ]*[áéíóú][a-zñ]*(nos|les|los|las|lo|la|le|me|te|se)$/.test(x) && x.length>5 && !/[aá]ndo|[ie][eé]ndo|éndo/.test(x); };   // (no los gerundios: «resucitándolo»)
+// Preces que reza ADF (Juana, 14/12/2026): solo 4. En Vísperas, si la última es por los difuntos, se reza siempre:
+// las 3 primeras y esa. Las demás van en un desplegable, como el examen de conciencia de Completas.
+// Por los difuntos: la última intención de Vísperas del libro (IGLH 186), reconocida por sus palabras.
+const PRECE_DIFUNTOS=/difunt|muert[oa]s\b|han muerto|murieron|mueren\b|fallec|duermen|durmieron|salido (?:ya )?de(?:l| este) mundo|dejado el cuerpo|separados temporalmente de su cuerpo|descanso eterno|eterno descanso|agonizantes|moribundos|llamado hoy a la eternidad|cárceles|esperaron en ti|en este destierro|morada eterna|confiaron en tu misericordia|desean contemplar tu rostro/i;
+const esPreceDifuntos=pr=>PRECE_DIFUNTOS.test(Array.isArray(pr)?pr.join(' '):String(pr||''));
+function precesADF(preces, hora, max=4){
+  const n=(preces||[]).length, i=[...Array(n).keys()];
+  if(n<=max) return {ver:i, ocultas:[]};
+  if(hora==='visperas' && esPreceDifuntos(preces[n-1])) return {ver:[...i.slice(0,max-1), n-1], ocultas:i.slice(max-1,n-1), difuntos:true};
+  return {ver:i.slice(0,max), ocultas:i.slice(max)};
+}
 function marcarPrece(par){
   const [a,b]=par; if(!b) return par;
   const t=a+' '+b, ws=t.split(' ');
@@ -1055,5 +1066,5 @@ function tarjeta(fecha, region){
   return {titulo:hoy.n, tiempo:TIEMPO_TXT[hoy.t]||hoy.t, salterio:hoy.sal?`Semana ${ROMANO(hoy.sal)} del salterio`:'', color:hoy.c, grado:hoy.g, nota:hoy.nota, bio:hoy.bio};
 }
 window.Completas={armar, tarjeta, diaCal, opcionesDia, conmemoraciones, sinConclusion, enRango, iso, deIso, masDias, ciclo, ilustracion, franjaHoraria, calendarios:CAL.calendarios,
-  _:{modo, marcarLectura, marcarPrece, marcarOracion, pausasOracion, partesOracion, tonoOracion, asteriscoAnt, comunConCaso, pasion, parecido, NO_GLORIA, sinGloriaResp, esGloriaLa, domPascua, COMUNES_SANTOS, comunSantos, opcionesComun, elegirComun, himnosComun, himnosLatinos, comunDelHimno, virgenMartir, dosComunes, delComunElegido, etiquetaComun,oracionElegida, textosPascua, notaHora, fuentesComun, fuenteFeria, tienePropio, deCelebracion, oracionComun, comunDe, esDoctor, comun, rubricaVale, enPascua, turno, alternativas, fechaClave, anioBienal, invocacionGabc, recInvocacion, gregPropio, enLineas, recitado, versosDe, oracionCase, pares, enVersos, DIAS, DIAS_TXT, MESES, TIEMPO_TXT, ROMANO}};   // para las otras horas (laudes.js)
+  _:{modo, marcarLectura, marcarPrece, precesADF, esPreceDifuntos, marcarOracion, pausasOracion, partesOracion, tonoOracion, asteriscoAnt, comunConCaso, pasion, parecido, NO_GLORIA, sinGloriaResp, esGloriaLa, domPascua, COMUNES_SANTOS, comunSantos, opcionesComun, elegirComun, himnosComun, himnosLatinos, comunDelHimno, virgenMartir, dosComunes, delComunElegido, etiquetaComun,oracionElegida, textosPascua, notaHora, fuentesComun, fuenteFeria, tienePropio, deCelebracion, oracionComun, comunDe, esDoctor, comun, rubricaVale, enPascua, turno, alternativas, fechaClave, anioBienal, invocacionGabc, recInvocacion, gregPropio, enLineas, recitado, versosDe, oracionCase, pares, enVersos, DIAS, DIAS_TXT, MESES, TIEMPO_TXT, ROMANO}};   // para las otras horas (laudes.js)
 })();

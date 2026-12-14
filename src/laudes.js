@@ -277,7 +277,7 @@ function armar(hora, fecha, region){
   S.push({k:'ant', rep:'ab', es:true});
 
   sec('preces','Preces');
-  S.push({k:'preces', es:true, ...P.preces});
+  S.push({k:'preces', es:true, ...P.preces, hora:LAU?'laudes':'visperas'});   // hora: ADF reza solo 4 (precesADF)
 
   sec('padrenuestro','Padre nuestro');
   S.push({k:'pater', intro: (dia==='domingo' || /^(Fiesta|Solemnidad)/.test(hoy.g) || primeras) ? (P.padrenuestro_intro||'') : '', pares:GL.pater_noster, lineas:X.enLineas(GL.pater_noster, GL.pater_cortes)});   // monición (la del día) solo en domingos, fiestas y solemnidades

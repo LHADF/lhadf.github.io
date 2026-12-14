@@ -1106,3 +1106,24 @@ test('Adviento (hasta el 16/12): los dos himnos en Laudes y Vísperas, siempre e
     assert.equal(ns(VI, f).join(' / '), 'Éste es el tiempo en que llegas / Jesucristo, Palabra del Padre', f);
   }
 });
+
+test('Preces: ADF reza solo 4; en Vísperas, las 3 primeras y la de difuntos (Juana, 14/12/2026)', () => {
+  const X = CP._, A = (...a) => JSON.parse(JSON.stringify(X.precesADF(...a))), P = n => Array.from({ length: n }, (_, i) => ['Prece ' + i + ',', 'escúchanos.']);
+  const dif = ['Tú que quisiste que tu Hijo resucitara el primero de entre los muertos,', 'concede a todos los que son de Cristo resucitar con él.'];
+  assert.deepEqual(A(P(4), 'laudes'), { ver: [0, 1, 2, 3], ocultas: [] });
+  assert.deepEqual(A(P(5), 'laudes'), { ver: [0, 1, 2, 3], ocultas: [4] });
+  assert.deepEqual(A([...P(4), dif], 'visperas'), { ver: [0, 1, 2, 4], ocultas: [3], difuntos: true });
+  assert.deepEqual(A([...P(5), dif], 'visperas'), { ver: [0, 1, 2, 5], ocultas: [3, 4], difuntos: true });
+  assert.deepEqual(A([...P(3), dif], 'visperas'), { ver: [0, 1, 2, 3], ocultas: [] });
+  assert.deepEqual(A(P(5), 'visperas'), { ver: [0, 1, 2, 3], ocultas: [4] });   // la última no es por los difuntos
+  assert.ok(!X.esPreceDifuntos('Sol naciente, ven a iluminar a los que viven en tiniebla y en sombra de muerte.'));
+  // la hora va en la sección; en las Vísperas del salterio la última prece es la de los difuntos
+  let f = '2027-01-11', n = 0, sin = [];
+  for (let k = 0; k < 28; k++, f = CP.masDias(f, 1)) {
+    const s = VI.armar(f, 'ARG').secciones.find(x => x.k === 'preces');
+    assert.equal(s.hora, 'visperas'); n++;
+    if (s.preces && s.preces.length > 4 && !X.precesADF(s.preces, 'visperas').difuntos) sin.push(f);
+  }
+  assert.deepEqual(sin, []);
+  assert.equal(LA.armar('2027-01-11', 'ARG').secciones.find(x => x.k === 'preces').hora, 'laudes');
+});

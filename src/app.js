@@ -6,7 +6,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 
 /* ---------- Estado ---------- */
 const DEF={vista:'hoy', rito:'novus', modo:'canto', salmos:'primer', trad:true,
-  zoom:1, theme:'light', tonos:{}, himno:{}, mariana:{}, examen:false, cal:'', cantado:true};
+  zoom:1, theme:'light', tonos:{}, himno:{}, mariana:{}, examen:false, precesTodas:false, cal:'', cantado:true};
 let S=DEF;
 try{ const g=JSON.parse(localStorage.getItem('septies')||'null'); if(g){ S=Object.assign({},DEF,g); delete S.ves; if(!g.modo) S.modo=g.canto?'canto':(g.lengua==='es'?'es':'la');
   if(g.cal==null) S.cal=g.region==='PGY'?'PGY':''; delete S.region;   // antes se elegía país en Opciones; ahora, calendario en el inicio
@@ -961,12 +961,19 @@ function horaHTML(){
       case 'preces': {
         // Cada prece: flexa (†) en el corte del medio y asterisco (*) al final; la respuesta la dicen todos
         if(sec.renglones){ h+=sec.renglones.map(t=>`<p>${esc(t)}</p>`).join(''); break; }
-        h+=`<p>${esc(sec.intro)}</p><div class="vr"><p class="todos"><span class="k">℟.</span> ${esc(sec.respuesta)}</p></div>`
-          // después de cada prece, la respuesta (la dicen todos)
-          +`<div class="preces">${sec.preces.map(pr=>CP._.marcarPrece(pr)).map(([a,b])=>(b ? `<p><span class="pa">${esc(a)}&nbsp;<span class="sg">†</span></span><span class="pb">${esc(b)}&nbsp;<span class="sg">*</span></span></p>`
+        // después de cada prece, la respuesta (la dicen todos)
+        const prece=pr=>{ const [a,b]=CP._.marcarPrece(pr);
+          return (b ? `<p><span class="pa">${esc(a)}&nbsp;<span class="sg">†</span></span><span class="pb">${esc(b)}&nbsp;<span class="sg">*</span></span></p>`
               : `<p><span class="pa">${esc(a)}&nbsp;<span class="sg">*</span></span></p>`)   // prece sin corte
-              +`<div class="vr"><p class="todos"><span class="k">℟.</span> ${esc(sec.respuesta)}</p></div>`).join('')}</div>`
-; break; }
+            +`<div class="vr"><p class="todos"><span class="k">℟.</span> ${esc(sec.respuesta)}</p></div>`; };
+        // ADF reza solo 4 preces (en Vísperas, la última si es por los difuntos): las demás, en un desplegable
+        // como el del examen de conciencia, con una nota al final de la línea que explica por qué (Juana, 14/12/2026)
+        const A=sec.hora ? CP._.precesADF(sec.preces, sec.hora) : {ver:sec.preces.map((x,i)=>i), ocultas:[]}, oc=new Set(A.ocultas);
+        const pleg=()=>`<div class="sec pleg-pr"><span>${A.ocultas.length===1?'Otra prece':'Otras preces'}</span> <button data-act="precesmas" aria-expanded="${!!S.precesTodas}">${S.precesTodas?'Ocultar':'Mostrar'}</button>`
+          +`<button class="nota" data-act="precesnota" data-v="${A.difuntos?'d':''}" aria-label="Por qué se ocultan estas preces">${ICO_NOTA}</button></div>`;
+        h+=`<p>${esc(sec.intro)}</p><div class="vr"><p class="todos"><span class="k">℟.</span> ${esc(sec.respuesta)}</p></div>`
+          +`<div class="preces">${sec.preces.map((pr,i)=>(i===A.ocultas[0]?pleg():'')+(oc.has(i)&&!S.precesTodas?'':prece(pr))).join('')}</div>`;
+        break; }
       case 'pater':
         { // hasta el asterisco lo entona el que preside; desde ahí, todos (negrita). Un renglón por frase.
           if(sec.esLineas){   // solo español
@@ -1583,6 +1590,9 @@ document.addEventListener('click',e=>{
     case 'conm': S.conm = (S.conm && S.conm.f===S.fecha && S.conm.n===v) ? null : {f:S.fecha, n:v}; cargarDia(); cambio(); break;
     case 'cantado': { const c=v==='si'; if(CANTA()===c) break; S.cantado=c; cambio(); break; }
     case 'examen': S.examen=!S.examen; guardar(); refrescarHoja(); break;
+    case 'precesmas': S.precesTodas=!S.precesTodas; guardar(); refrescarHoja(null, b); break;   // se recuerda, como el examen
+    case 'precesnota': hoja('Preces', `<p class="nota-dia">ADF acostumbra rezar solo 4 preces.</p>`
+      +(v==='d'?`<p class="nota-dia">En Vísperas se reza siempre la última, que es por los difuntos.</p>`:'')); break;
     case 'menos': case 'mas': { const z=Math.min(2,Math.max(.8,Math.round((S.zoom+(a==='mas'?.1:-.1))*10)/10)); if(z===S.zoom) break; S.zoom=z; cambio(); break; }
     case 'instalar': if(_instalar){ const p=_instalar; _instalar=null; cerrar(); p.prompt(); } break;
     case 'sinconexion': guardarSinConexion(); break;
