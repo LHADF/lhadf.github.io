@@ -510,7 +510,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 /* ---------- Desplazamiento automático (Juana, 15/12/2026) ----------
    Dos toques en el texto de la hora lo empiezan (y lo pausan o lo siguen); abajo, centrado, un controlador chico: pausa,
    velocidad (deslizador entre una flecha y dos) y terminar. Semitransparente y desenfocado, como el índice de las partes;
-   a los 3 s sin tocarlo, mientras se desplaza, sus controles se aclaran (el fondo no, para que no se vea el texto a través). Es la segunda excepción a «nada de barras inferiores». */
+   mientras se desplaza, a los 4 s sin tocarlo sus controles se aclaran (el fondo no, para que no se vea el texto a través) y a los 10 s se va; vuelve con un toque en el texto. Es la segunda excepción a «nada de barras inferiores». */
 .auto{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:18;
   display:flex;align-items:center;gap:2px;width:min(340px,calc(100% - 32px));padding:0 2px;border-radius:999px;
   border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 92%,transparent);
@@ -521,6 +521,8 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .auto.quieta{box-shadow:0 2px 8px var(--sombra)}
 .auto.quieta>*{opacity:.4}
 .auto.quieta:hover>*,.auto:focus-within>*{opacity:1}
+/* a los 10 s sin tocarlo, se va: baja un poco y se desvanece; vuelve con un toque en el texto */
+.auto.fuera{opacity:0;transform:translate(-50%,16px);visibility:hidden;pointer-events:none;transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
 :root[data-theme="dark"] .auto{background:color-mix(in srgb,#161616 92%,transparent);border-color:#2a2a2a}
 .auto-b{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin:0;border:0;border-radius:50%;
   background:none;color:var(--ink2);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -542,7 +544,7 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 @keyframes auto-entra{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 .con-auto .hora{padding-bottom:140px}
 .con-auto .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-@media (prefers-reduced-motion:reduce){.auto,.auto>*{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.auto,.auto>*{animation:none;transition:opacity .3s ease}.auto.fuera{transform:translateX(-50%);transition:opacity .3s ease,visibility 0s linear .3s}}
 @media (prefers-reduced-transparency:reduce){.auto{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){.auto{border-color:var(--borde-ctrl)}.auto.quieta>*{opacity:.7}}
 /* En la hora, el doble toque no amplía la página (el pellizco sí): queda para el desplazamiento automático */

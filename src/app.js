@@ -1651,7 +1651,7 @@ window.addEventListener('appinstalled',()=>{ _instalar=null; toast('Cervus insta
    al final, queda en pausa. Mientras se desplaza, la pantalla no se apaga (Wake Lock, donde lo hay). El doble toque se
    puede apagar en Opciones («Desplazamiento automático»), que tiene además el botón «Empezar ahora». */
 const AUTO_MIN=3, AUTO_MAX=80, AUTO_DEF=50;   // deslizador de 0 a 100; 50 ≈ 15 renglones por minuto
-const AU={on:false, pausa:false, pos:0, ult:0, t:0, libre:0, dedo:false, raf:0, lock:null, fade:0, guarda:0};
+const AU={on:false, pausa:false, pos:0, ult:0, t:0, libre:0, dedo:false, raf:0, lock:null, fade:0, apaga:0, aprieta:false, guarda:0};
 const autoRpm=()=>AUTO_MIN*Math.pow(AUTO_MAX/AUTO_MIN, (S.autoVel==null?AUTO_DEF:S.autoVel)/100);
 function autoRenglon(){   // alto de un renglón del texto de la hora, en px
   const a=$('#main article.hora'); if(!a) return 28;
@@ -1680,10 +1680,24 @@ function autoDibujar(){
   autoDespertar();
 }
 function autoValor(r){ r.style.setProperty('--p', r.value+'%'); r.setAttribute('aria-valuetext', Math.round(autoRpm())+' renglones por minuto'); }
-// A los 3 s sin tocarlo, con el desplazamiento en marcha, los controles se aclaran (siguen tocables)
+/* Con el desplazamiento en marcha, el controlador se atenúa a los 4 s sin tocarlo y se va a los 10 s (Juana, 15/12/2026),
+   para dejar solo el texto. Cada toque en el controlador o cambio de velocidad vuelve a contar desde cero, y mientras el dedo
+   está apoyado en él (arrastrando el deslizador) o tiene el foco del teclado no se va. En pausa no se atenúa ni se va.
+   Escondido, vuelve con un toque en el texto de la hora (sin pausar) o con dos toques (que pausan). */
+const AUTO_ATENUA=4000, AUTO_ESCONDE=10000;
 function autoDespertar(){
-  const c=$('#auto'); if(!c) return; c.classList.remove('quieta'); clearTimeout(AU.fade);
-  if(AU.on && !AU.pausa) AU.fade=setTimeout(()=>{ if(AU.on && !AU.pausa) c.classList.add('quieta'); },3000);
+  const c=$('#auto'); if(!c) return;
+  c.classList.remove('quieta','fuera'); c.removeAttribute('aria-hidden'); c.inert=false;
+  clearTimeout(AU.fade); clearTimeout(AU.apaga);
+  if(!AU.on || AU.pausa || AU.aprieta) return;
+  AU.fade=setTimeout(()=>{ if(AU.on && !AU.pausa && !AU.aprieta) c.classList.add('quieta'); },AUTO_ATENUA);
+  AU.apaga=setTimeout(autoEsconder,AUTO_ESCONDE);
+}
+function autoEsconder(){
+  const c=$('#auto'); if(!c || !AU.on || AU.pausa || AU.aprieta) return;
+  if(c.querySelector(':focus-visible')){ AU.apaga=setTimeout(autoEsconder,AUTO_ESCONDE); return; }   // teclado: no se va
+  if(c.contains(document.activeElement)) document.activeElement.blur();
+  c.classList.add('quieta','fuera'); c.setAttribute('aria-hidden','true'); c.inert=true;
 }
 async function autoPantalla(si){   // que la pantalla no se apague mientras se desplaza
   try{
@@ -1709,7 +1723,7 @@ function autoPausa(p){
 function autoFin(){
   if(!AU.on) return;
   AU.on=false; AU.pausa=false; if(AU.raf){ cancelAnimationFrame(AU.raf); AU.raf=0; }
-  clearTimeout(AU.fade); autoPantalla(false); autoDibujar();
+  clearTimeout(AU.fade); clearTimeout(AU.apaga); autoPantalla(false); autoDibujar();
 }
 function autoPaso(ts){
   AU.raf=0; if(!AU.on) return;
@@ -1741,7 +1755,9 @@ document.addEventListener('input',e=>{
   S.autoVel=+r.value; autoValor(r); autoDespertar();
   clearTimeout(AU.guarda); AU.guarda=setTimeout(guardar,400);
 });
-document.addEventListener('pointerdown',e=>{ if(e.target.closest('#auto')) autoDespertar(); },true);
+document.addEventListener('pointerdown',e=>{ if(e.target.closest('#auto')){ AU.aprieta=true; autoDespertar(); } },true);
+const autoSuelto=()=>{ if(AU.aprieta){ AU.aprieta=false; autoDespertar(); } };
+document.addEventListener('pointerup',autoSuelto,true); document.addEventListener('pointercancel',autoSuelto,true);
 // Doble toque en el texto de la hora (no en botones, desplegables ni enlaces): empieza, pausa o sigue
 let _tq=null, _tqAnt=null;
 document.addEventListener('pointerdown',e=>{
@@ -1759,7 +1775,7 @@ document.addEventListener('pointerup',e=>{
   if(a && ahora-a.t<380 && Math.hypot(e.clientX-a.x, e.clientY-a.y)<40){
     _tqAnt=null;
     if(!AU.on) autoEmpezar(); else autoPausa(!AU.pausa);
-  } else _tqAnt={x:e.clientX, y:e.clientY, t:ahora};
+  } else { _tqAnt={x:e.clientX, y:e.clientY, t:ahora}; if(AU.on){ const c=$('#auto'); if(c && c.classList.contains('fuera')) autoDespertar(); } }
 },true);
 document.addEventListener('pointercancel',()=>{ _tq=null; },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && AU.on && !$('#capa') && !_partes.abierto) autoFin(); });
