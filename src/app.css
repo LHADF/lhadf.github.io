@@ -458,9 +458,12 @@ p.rec{margin:0 0 .8em}
 .preces .pb{padding-left:1.1em}
 .preces .sg{color:var(--rubric)}
 /* Las preces que ADF no reza (solo 4): desplegable como el del examen de conciencia; la nota, al final de la línea */
-.preces .pleg-pr{margin:.4em 0 1.1em;scroll-margin-top:0}
-.pleg-pr .nota{order:2;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0 -12px 0 -6px;color:var(--rubric)}
-.pleg-pr .nota .ico{width:19px;height:19px}
+/* Discreto, para no cortar la oración (Juana, 15/12/2026): cursiva fina, gris, sin mayúsculas; raya suave y nota al final */
+.pleg-pr{display:flex;align-items:center;gap:2px;margin:-.3em 0 .7em;font-family:var(--titulo);font-style:italic;font-size:var(--f-dato);color:var(--muted)}
+.pleg-pr::after{content:"";flex:1;height:1px;background:var(--line);margin-left:4px}
+.pleg-pr button{font-family:var(--sans);font-style:normal;font-size:var(--f-dato);letter-spacing:.02em;color:var(--muted);border:0;background:none;min-height:44px;min-width:44px;padding:0 6px;margin:-12px 0}
+.pleg-pr .nota{order:2;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:-12px -12px -12px 0}
+.pleg-pr .nota .ico{width:17px;height:17px}
 
 /* ℣ y ℟ van de a pares: la respuesta, pegada a su versículo; aire antes del versículo siguiente */
 .vr p{margin-bottom:.15em}
