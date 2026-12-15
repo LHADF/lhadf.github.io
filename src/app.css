@@ -503,3 +503,44 @@ p.rec{margin:0 0 .8em}
 /* Mantener apretado no selecciona texto ni abre el menú del sistema (Juana, 11/12/2026); los campos de texto, sí */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+
+/* ---------- Desplazamiento automático (Juana, 15/12/2026) ----------
+   Dos toques en el texto de la hora lo empiezan (y lo pausan o lo siguen); abajo, centrado, un controlador chico: pausa,
+   velocidad (deslizador entre una flecha y dos) y terminar. Semitransparente y desenfocado, como el índice de las partes;
+   a los 3 s sin tocarlo, mientras se desplaza, sus controles se aclaran (el fondo no, para que no se vea el texto a través). Es la segunda excepción a «nada de barras inferiores». */
+.auto{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:18;
+  display:flex;align-items:center;gap:2px;width:min(340px,calc(100% - 32px));padding:0 2px;border-radius:999px;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 92%,transparent);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 4px 18px var(--sombra);
+  font-family:var(--sans);color:var(--muted);transition:opacity .4s ease,transform .25s ease;animation:auto-entra .22s ease-out}
+.auto[hidden]{display:none}
+.auto>*{transition:opacity .4s ease}
+.auto.quieta{box-shadow:0 2px 8px var(--sombra)}
+.auto.quieta>*{opacity:.4}
+.auto.quieta:hover>*,.auto:focus-within>*{opacity:1}
+:root[data-theme="dark"] .auto{background:color-mix(in srgb,#161616 92%,transparent);border-color:#2a2a2a}
+.auto-b{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;margin:0;border:0;border-radius:50%;
+  background:none;color:var(--ink2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.auto-b .ico{width:20px;height:20px}
+.auto-b[data-act="autofin"] .ico{width:16px;height:16px;color:var(--muted)}
+.auto-b:focus-visible{outline:2px solid var(--rubric);outline-offset:-4px}
+.auto-v{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
+.auto-v .ico{flex:none;width:14px;height:14px;stroke-width:1.6;color:var(--muted)}
+.auto input[type=range]{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+.auto input[type=range]:focus-visible{outline:none}
+.auto input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--rubric) var(--p,50%),var(--line2) var(--p,50%))}
+.auto input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--line2)}
+.auto input[type=range]::-moz-range-progress{height:3px;border-radius:2px;background:var(--rubric)}
+.auto input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:#fff;border:.5px solid rgba(0,0,0,.08);box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.auto input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:.5px solid rgba(0,0,0,.08);box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.auto input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--rubric);outline-offset:2px}
+.auto input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--rubric);outline-offset:2px}
+.auto.pausa .auto-v{opacity:.55}
+@keyframes auto-entra{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.con-auto .hora{padding-bottom:140px}
+.con-auto .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){.auto,.auto>*{animation:none;transition:none}}
+@media (prefers-reduced-transparency:reduce){.auto{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){.auto{border-color:var(--borde-ctrl)}.auto.quieta>*{opacity:.7}}
+/* En la hora, el doble toque no amplía la página (el pellizco sí): queda para el desplazamiento automático */
+.hora{touch-action:manipulation}

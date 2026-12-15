@@ -1143,7 +1143,7 @@ function render(){
   $('#atras').hidden=!enHora; $('#top').hidden=!enHora;   // en el inicio no hay barra: los tres puntos van junto a la fecha
   $('#brand').innerHTML= enHora? `${esc(R().nombre||'Completas')}<small>${esc(D.fechaTxt)}</small>` : '<span class="vh">Liturgia de las Horas</span>';
   $('#main').innerHTML= enHora? `<article class="hora" lang="es">${horaHTML()}</article>` : portadaHTML();
-  if(!enHora){ vigilarTitulo(); armarCarrusel(); }
+  if(!enHora){ vigilarTitulo(); armarCarrusel(); if(typeof autoFin==='function') autoFin(); }
   armarPartes();
   if(enHora){ if(!ajustarGlosas($('#main'))) reajustarGlosas(); deslizarElegidos($('#main')); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(reajustarGlosas); marcarLenguas($('#main')); pintar($('#main')); }
 }
@@ -1250,6 +1250,8 @@ const ICO_OP={
   bajar:ICO('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>'),
   otra:ICO('<path d="M19.5 11a7.5 7.5 0 0 0-13.4-4.2L4.5 8.5M4.5 4.5v4h4M4.5 13a7.5 7.5 0 0 0 13.4 4.2l1.6-1.7M19.5 19.5v-4h-4"/>'),
   instalar:ICO('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),
+  toque:ICO('<circle cx="12" cy="12" r="2.6"/><path d="M7.6 7.6a6.2 6.2 0 0 0 0 8.8M16.4 7.6a6.2 6.2 0 0 1 0 8.8"/>'),
+  auto:ICO('<path d="M5 5h10M5 9.5h10M5 14h6M18.5 7v11M15.5 15l3 3 3-3"/>'),
   pantalla:ICO('<path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/>'),
 };
 // seg: [valor, texto, ícono opcional]; sw: con ícono adelante, opcional
@@ -1264,6 +1266,9 @@ function hojaOpciones(){
     <div class="grupo"><h3>Canto</h3>
       ${seg('cantado',[['si','Cantado','cantado'],['no','Recitado','recitado']],CANTA()?'si':'no')}
       ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas')}</div>
+    <div class="grupo"><h3>Desplazamiento automático</h3>
+      ${sw('autotoque',S.autoToque!==false,'Doble toque','Dos toques en el texto de la hora lo empiezan y lo pausan','toque')}
+      ${S.vista==='hora' && !AU.on ? `<p class="autoempieza"><button class="btn con-ico" data-act="autoempezar">${ICO_OP.auto}Empezar ahora</button></p>` : ''}</div>
     ${grupoApp()}`);
 }
 /* Grupo «App» de Opciones (Juana, 11/12/2026): instalar, guardar todo para usar sin conexión y pantalla completa.
@@ -1596,6 +1601,10 @@ document.addEventListener('click',e=>{
     case 'menos': case 'mas': { const z=Math.min(2,Math.max(.8,Math.round((S.zoom+(a==='mas'?.1:-.1))*10)/10)); if(z===S.zoom) break; S.zoom=z; cambio(); break; }
     case 'instalar': if(_instalar){ const p=_instalar; _instalar=null; cerrar(); p.prompt(); } break;
     case 'sinconexion': guardarSinConexion(); break;
+    case 'autotoque': { S.autoToque=S.autoToque===false; guardar(); const sb=$('#capa .sheet-b'), st=sb?sb.scrollTop:0; hojaOpciones(); const nb=$('#capa .sheet-b'); if(nb) nb.scrollTop=st; break; }
+    case 'autoempezar': cerrar(); autoEmpezar(); break;
+    case 'autopausa': autoPausa(!AU.pausa); break;
+    case 'autofin': autoFin(); break;
     case 'pantalla': S.pantalla=!document.fullscreenElement; guardar();
       (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({navigationUI:'hide'}))
       .catch(()=>toast('Este navegador no deja usar la pantalla completa.', 4000)).finally(()=>setTimeout(()=>{ if($('#capa')) hojaOpciones(); },150)); break;
@@ -1632,6 +1641,128 @@ if(window.ILU_DIR && 'serviceWorker' in navigator && (location.protocol==='https
 let _instalar=null;
 window.addEventListener('beforeinstallprompt',e=>{ _instalar=e; });
 window.addEventListener('appinstalled',()=>{ _instalar=null; toast('Cervus instalada'); });
+
+/* ---------- Desplazamiento automático (Juana, 15/12/2026) ----------
+   Dos toques en el texto de la hora empiezan el desplazamiento; con el desplazamiento en marcha, dos toques lo pausan y
+   otros dos lo siguen. Abajo aparece un controlador chico: pausa/seguir, velocidad y terminar. La velocidad va en
+   renglones por minuto (de 3 a 80, escala logarítmica), así que con letra más grande baja igual de rápido para la vista; se
+   recuerda. Se detiene solo mientras hay una hoja abierta, la lista de partes, el dedo apoyado en la pantalla o la app en
+   segundo plano, y sigue después; si la persona desplaza con el dedo, la rueda o el teclado, sigue desde ahí. Al llegar
+   al final, queda en pausa. Mientras se desplaza, la pantalla no se apaga (Wake Lock, donde lo hay). El doble toque se
+   puede apagar en Opciones («Desplazamiento automático»), que tiene además el botón «Empezar ahora». */
+const AUTO_MIN=3, AUTO_MAX=80, AUTO_DEF=50;   // deslizador de 0 a 100; 50 ≈ 15 renglones por minuto
+const AU={on:false, pausa:false, pos:0, ult:0, t:0, libre:0, dedo:false, raf:0, lock:null, fade:0, guarda:0};
+const autoRpm=()=>AUTO_MIN*Math.pow(AUTO_MAX/AUTO_MIN, (S.autoVel==null?AUTO_DEF:S.autoVel)/100);
+function autoRenglon(){   // alto de un renglón del texto de la hora, en px
+  const a=$('#main article.hora'); if(!a) return 28;
+  const cs=getComputedStyle(a), lh=parseFloat(cs.lineHeight);
+  return isFinite(lh) && lh>0 ? lh : parseFloat(cs.fontSize)*1.5;
+}
+const ICO_AU={
+  pausa:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>',
+  seguir:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>',
+  lento:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.5l5 5 5-5"/></svg>',
+  rapido:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6.5l5 5 5-5M7 12.5l5 5 5-5"/></svg>',
+  fin:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+};
+function autoDibujar(){
+  const c=$('#auto'); if(!c) return;
+  if(!AU.on){ c.hidden=true; c.innerHTML=''; document.body.classList.remove('con-auto'); return; }
+  const v=S.autoVel==null?AUTO_DEF:S.autoVel;
+  if(!c.firstChild) c.innerHTML=`<button class="auto-b" data-act="autopausa"></button>`
+    +`<span class="auto-v">${ICO_AU.lento}<input type="range" min="0" max="100" step="1" aria-label="Velocidad">${ICO_AU.rapido}</span>`
+    +`<button class="auto-b" data-act="autofin" aria-label="Terminar el desplazamiento automático">${ICO_AU.fin}</button>`;
+  const b=c.querySelector('[data-act="autopausa"]'), r=c.querySelector('input');
+  b.innerHTML=AU.pausa?ICO_AU.seguir:ICO_AU.pausa; b.setAttribute('aria-label',AU.pausa?'Seguir':'Pausar');
+  if(document.activeElement!==r) r.value=v;
+  autoValor(r);
+  c.classList.toggle('pausa',AU.pausa); c.hidden=false; document.body.classList.add('con-auto');
+  autoDespertar();
+}
+function autoValor(r){ r.style.setProperty('--p', r.value+'%'); r.setAttribute('aria-valuetext', Math.round(autoRpm())+' renglones por minuto'); }
+// A los 3 s sin tocarlo, con el desplazamiento en marcha, los controles se aclaran (siguen tocables)
+function autoDespertar(){
+  const c=$('#auto'); if(!c) return; c.classList.remove('quieta'); clearTimeout(AU.fade);
+  if(AU.on && !AU.pausa) AU.fade=setTimeout(()=>{ if(AU.on && !AU.pausa) c.classList.add('quieta'); },3000);
+}
+async function autoPantalla(si){   // que la pantalla no se apague mientras se desplaza
+  try{
+    if(si && !AU.lock && 'wakeLock' in navigator && document.visibilityState==='visible'){
+      AU.lock=await navigator.wakeLock.request('screen'); AU.lock.addEventListener('release',()=>{ AU.lock=null; });
+      if(!(AU.on && !AU.pausa)) autoPantalla(false);
+    } else if(!si && AU.lock){ const l=AU.lock; AU.lock=null; await l.release(); }
+  }catch(e){ AU.lock=null; }
+}
+function autoEmpezar(){
+  if(S.vista!=='hora') return;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  if(window.scrollY>=max-2) window.scrollTo(0, 0);   // al final de todo: desde el comienzo
+  AU.on=true; AU.pausa=false; AU.pos=AU.ult=window.scrollY; AU.t=0; AU.libre=0;
+  autoDibujar(); autoPantalla(true); if(!AU.raf) AU.raf=requestAnimationFrame(autoPaso);
+}
+function autoPausa(p){
+  if(!AU.on) return;
+  AU.pausa=p; AU.pos=AU.ult=window.scrollY; AU.t=0;
+  if(!p){ const max=document.documentElement.scrollHeight-innerHeight; if(window.scrollY>=max-2){ AU.pausa=true; } }
+  autoDibujar(); autoPantalla(!AU.pausa);
+}
+function autoFin(){
+  if(!AU.on) return;
+  AU.on=false; AU.pausa=false; if(AU.raf){ cancelAnimationFrame(AU.raf); AU.raf=0; }
+  clearTimeout(AU.fade); autoPantalla(false); autoDibujar();
+}
+function autoPaso(ts){
+  AU.raf=0; if(!AU.on) return;
+  const dt=AU.t ? Math.min(.1,(ts-AU.t)/1000) : 0; AU.t=ts;
+  const y=window.scrollY;
+  // la persona desplazó (dedo, rueda, teclado, índice de partes) o la página cambió de alto: se sigue desde ahí
+  if(Math.abs(y-AU.ult)>1.5){ AU.pos=y; AU.libre=ts+600; }
+  const espera=AU.pausa || AU.dedo || document.hidden || !!$('#capa') || _partes.abierto || ts<AU.libre;
+  if(!espera && dt){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    if(AU.pos>=max-1){ AU.ult=y; autoPausa(true); }
+    else {
+      AU.pos=Math.min(max, AU.pos+autoRpm()/60*autoRenglon()*dt);
+      const dpr=window.devicePixelRatio||1, yy=Math.round(AU.pos*dpr)/dpr;
+      if(Math.abs(yy-y)>=1/dpr) window.scrollTo(0,yy);
+    }
+  }
+  AU.ult=window.scrollY;
+  AU.raf=requestAnimationFrame(autoPaso);
+}
+// El dedo apoyado (fuera del controlador) detiene el desplazamiento; al soltar, sigue después de la inercia
+addEventListener('touchstart',e=>{ if(AU.on && !e.target.closest('#auto')) AU.dedo=true; },{passive:true,capture:true});
+const autoSuelta=()=>{ if(AU.dedo){ AU.dedo=false; AU.libre=performance.now()+500; } };
+addEventListener('touchend',autoSuelta,{passive:true,capture:true}); addEventListener('touchcancel',autoSuelta,{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && AU.on && !AU.pausa) autoPantalla(true); });
+// Controlador: velocidad (se recuerda), y se despierta al tocarlo
+document.addEventListener('input',e=>{
+  const r=e.target.closest('#auto input[type=range]'); if(!r) return;
+  S.autoVel=+r.value; autoValor(r); autoDespertar();
+  clearTimeout(AU.guarda); AU.guarda=setTimeout(guardar,400);
+});
+document.addEventListener('pointerdown',e=>{ if(e.target.closest('#auto')) autoDespertar(); },true);
+// Doble toque en el texto de la hora (no en botones, desplegables ni enlaces): empieza, pausa o sigue
+let _tq=null, _tqAnt=null;
+document.addEventListener('pointerdown',e=>{
+  _tq=null;
+  if(S.vista!=='hora' || S.autoToque===false || !e.isPrimary || (e.pointerType==='mouse' && e.button!==0)) return;
+  if(!e.target.closest('#main article.hora') || e.target.closest('button,a,select,input,label,summary,[data-act],[role="switch"],[contenteditable]')) return;
+  _tq={x:e.clientX, y:e.clientY, t:performance.now(), sy:window.scrollY};
+},true);
+document.addEventListener('pointerup',e=>{
+  const q=_tq; _tq=null; if(!q || !e.isPrimary) return;
+  const ahora=performance.now();
+  // un toque: corto y quieto (si la página se movió con el dedo, fue un deslizamiento)
+  if(ahora-q.t>350 || Math.hypot(e.clientX-q.x, e.clientY-q.y)>12 || Math.abs(window.scrollY-q.sy)>12 && !AU.on){ _tqAnt=null; return; }
+  const a=_tqAnt;
+  if(a && ahora-a.t<380 && Math.hypot(e.clientX-a.x, e.clientY-a.y)<40){
+    _tqAnt=null;
+    if(!AU.on) autoEmpezar(); else autoPausa(!AU.pausa);
+  } else _tqAnt={x:e.clientX, y:e.clientY, t:ahora};
+},true);
+document.addEventListener('pointercancel',()=>{ _tq=null; },true);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && AU.on && !$('#capa') && !_partes.abierto) autoFin(); });
 
 // Si se recarga con Laudes abierta, primero se cargan sus datos
 if(S.vista==='hora' && MAYORES[S.hora] && !cargada(S.hora)){ S.vista='hoy'; Promise.all([S.hora, ...(S.hora==='oficio'&&S.unirLaudes?['laudes']:[])].map(cargarHora)).then(()=>{ S.vista='hora'; cargarDia(); render(); }, ()=>{}); }
