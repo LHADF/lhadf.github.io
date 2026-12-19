@@ -128,6 +128,10 @@ def main():
             if h in por_hora and x:
                 por_hora[h][f"{c['fecha']['dia']} de diciembre"] = x
     ants = antifonas_semana()
+    # El libro pone en el sábado III del Salterio (tomo I, pp. 654-655) las antífonas del 24 de diciembre («Tú, Belén…»).
+    # Las del sábado son las de sync («Feria privilegiada de Adviento»), como la Liturgia Horarum (19/12/2026).
+    fp = AC.leer(BASE / 'tiempo' / 'laudes.yaml')['Feria privilegiada de Adviento']['salmodia']
+    ants[('laudes', 'sabado')] = [g['ant'] for g in fp]
     for (h, dd), l in sorted(ants.items()):
         por_hora[h][f'{NOMBRE_DIA[dd]} antes del 24 de diciembre'] = {'antifonas': l}
     # del 7 al 12 de enero (después de la Epifanía, el 6)

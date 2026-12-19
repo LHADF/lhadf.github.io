@@ -452,6 +452,11 @@ test('ferias de fecha fija (17 al 24 de diciembre, 7 al 12 de enero) y las antí
   assert.match(VI.armar('2026-12-17', '').secciones.find(s => s.id === 'ab').t.es, /^Oh Sabiduría/);
   assert.match(VI.armar('2026-12-19', '').secciones.find(s => s.id === 'ab').t.es, /^Oh renuevo/);   // sábado: I Vísperas del domingo
   assert.match(LA.armar('2026-12-24', '').secciones.find(s => s.id === 'a1').t.es, /Belén/);
+  // sábado del 17 al 23: «El Señor viene del Líbano» (sync y Liturgia Horarum), no las del 24 que el libro pone en el Salterio
+  for (const f of ['2026-12-19', '2027-12-18', '2028-12-23']) {
+    const a = id => LA.armar(f, '').secciones.find(s => s.id === id).t.es;
+    assert.match(a('a1'), /^El Señor viene del Líbano/); assert.match(a('a2'), /^Cielos, dejad caer/); assert.match(a('a3'), /^Prepárate, Israel/);
+  }
   assert.notEqual(LA.armar('2026-12-20', '').secciones.find(s => s.id === 'ab').t.es, LA.armar('2026-12-21', '').secciones.find(s => s.id === 'ab').t.es);
   // Domingos III y IV de Adviento (rúbricas del libro): la antífona del cántico evangélico, del día del mes solo desde el 17
   const ab = r => r.secciones.find(s => s.id === 'ab').t.es;
