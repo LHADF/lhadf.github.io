@@ -202,11 +202,17 @@ test('mitad corta en español: sin entonación, directo a la cuerda y la mediant
   assert.equal(g('2D'), '(f3) Ben(e)di(f)to(h) se(i)a(h) Dios,(h.)');
 });
 
-test('flexa corta en español: sin entonación si no queda ninguna sílaba en la cuerda («Aleluia. †», Ap 19; Juana, 20/12/2026)', () => {
+test('flexa y metro en español: sin entonación si no queda ninguna sílaba en la cuerda («Aleluia. †», Ap 19; Juana, 20/12/2026)', () => {
   const g = cod => S.gabcSalmo(['Aleluia. † La salvación y la gloria y el poder son de nuestro Dios * Aleluia.'], cod, 'es', {}).split(' †(,)')[0];
   assert.equal(g('7a'), '(c3) A(i)le(i)lu(i)ia.(h)');
   assert.equal(g('8G'), '(c4) A(j)le(j)lu(j)ia.(h)');
   assert.equal(g('1g'), '(c4) A(h)le(h)lu(h)ia.(g)');
+  // lo mismo en el metro: la entonación necesita después al menos una sílaba en la cuerda
+  const m = (v, cod) => S.gabcSalmo([v], cod, 'es', {}).split(' *(:)')[0];
+  assert.equal(m('Como busca la cierva * corrientes de agua,', '7a'), '(c3) Co(i)mo(i) bus(k)ca(j) la(j) cier(i)va(j.)');
+  assert.equal(m('Mi escudo es Dios, * que salva a los rectos de corazón.', '4g'), '(c4) Mi(h) es(h)cu(g)do(h) es(i) Dios,(h.)');
+  // con una sílaba en la cuerda, la entonación sigue
+  assert.equal(m('Alabad, siervos del Señor, * alabad el nombre del Señor.', '7a'), '(c3) A(hg)la(hi)bad,(i) sier(k)vos(j) del(i) Se(j)ñor,(j.)');
 });
 
 test('entonación: en el primer verso de los salmos; en todos los del cántico evangélico', () => {

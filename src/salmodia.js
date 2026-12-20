@@ -365,9 +365,10 @@ function puntear(s, E, intonar, flexa, cadencia, lang){
   // En español (CRU, 19/11/2026) no hay entonación: empieza directo en la cuerda y hace la mediante («Bendito sea Dios»).
   // En latín, como Chant Tools: la entonación corta del modo y la mitad termina en la cuerda con punto
   // («Ma-gní-fi-cat»: do, re-do, do-fa, fa.), sin cadencia.
-  // En la flexa, el acento ya va en la cuerda: en español hace falta además al menos una sílaba en la cuerda después de
-  // la entonación; si no, va directo a la cuerda («Aleluia. †» del cántico de Ap 19; Juana, 20/12/2026).
-  const minimo = E.inton.length + (flexa && lang==='es' ? 1 : 0);
+  // En español hace falta además al menos una sílaba en la cuerda entre la entonación y las preparatorias o el acento,
+  // en la flexa y en el metro; si no, va directo a la cuerda («Aleluia. †» del cántico de Ap 19, «Como busca la cierva»
+  // en el 7 a; Juana, 20/12/2026).
+  const minimo = E.inton.length + (lang==='es' ? 1 : 0);
   const corta = intonar && E.inton.length && (primero<0 || primero-E.prep.length < minimo);
   if(corta && lang==='es') intonar=false;
   else if(corta){
