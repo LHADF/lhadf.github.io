@@ -969,7 +969,7 @@ function horaHTML(){
         // ADF reza solo 4 preces (en Vísperas, la última si es por los difuntos): las demás, en un desplegable
         // como el del examen de conciencia, con una nota al final de la línea que explica por qué (Juana, 14/12/2026)
         const A=sec.hora ? CP._.precesADF(sec.preces, sec.hora) : {ver:sec.preces.map((x,i)=>i), ocultas:[]}, oc=new Set(A.ocultas);
-        const pleg=()=>`<div class="pleg-pr"><span>Más preces</span><button data-act="precesmas" aria-expanded="${!!S.precesTodas}">${S.precesTodas?'Ocultar':'Mostrar'}</button>`
+        const pleg=()=>`<div class="pleg-pr"><button class="tit" data-act="precesmas" aria-expanded="${!!S.precesTodas}">${S.precesTodas?'Menos preces':'Más preces'}</button>`
           +`<button class="nota" data-act="precesnota" data-v="${A.difuntos?'d':''}" aria-label="Por qué se ocultan estas preces">${ICO_NOTA}</button></div>`;
         h+=`<p>${esc(sec.intro)}</p><div class="vr"><p class="todos"><span class="k">℟.</span> ${esc(sec.respuesta)}</p></div>`
           +`<div class="preces">${sec.preces.map((pr,i)=>(i===A.ocultas[0]?pleg():'')+(oc.has(i)&&!S.precesTodas?'':prece(pr))).join('')}</div>`;

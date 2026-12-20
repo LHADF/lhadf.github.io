@@ -462,6 +462,7 @@ p.rec{margin:0 0 .8em}
 .pleg-pr{display:flex;align-items:center;gap:2px;margin:-.3em 0 .7em;font-family:var(--titulo);font-style:italic;font-size:var(--f-dato);color:var(--muted)}
 .pleg-pr::after{content:"";flex:1;height:1px;background:var(--line);margin-left:4px}
 .pleg-pr button{font-family:var(--sans);font-style:normal;font-size:var(--f-dato);letter-spacing:.02em;color:var(--muted);border:0;background:none;min-height:44px;min-width:44px;padding:0 6px;margin:-12px 0}
+.pleg-pr .tit{font-family:inherit;font-style:italic;letter-spacing:0;padding:0 6px 0 0}
 .pleg-pr .nota{order:2;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:-12px -12px -12px 0}
 .pleg-pr .nota .ico{width:17px;height:17px}
 
