@@ -1149,6 +1149,7 @@ test('Ángelus y Regína cæli: todo el latín con traducción; la glosa de cada
         if (q.cortes) assert.equal(q.cortes.reduce((a, n) => a + n, 0), q.texto.reduce((a, [la]) => a + la.split(/\s+/).length, 0), `${k}: cortes`);
       }
       if (b.gabc) assert.equal((c.insertarTraduccion(b.gabc, ps).split('%%')[1].replace(/\([^)]*\)/g, '').match(/\[[^\]]*\]/g) || []).filter(x => x.slice(1, -1).trim()).length, ps.length, `${k}: glosa incompleta`);
+      if (b.gabc_solemne) assert.equal((c.insertarTraduccion(b.gabc_solemne, b.glosa_solemne).split('%%')[1].replace(/\([^)]*\)/g, '').match(/\[[^\]]*\]/g) || []).filter(x => x.slice(1, -1).trim()).length, b.glosa_solemne.length, `${k}: glosa solemne incompleta`);
       assert.ok(!/ae|oe/.test(ps.map(p => p[0]).join(' ').replace(/Maríæ/g, '')), `${k}: latín con «ae» u «oe» (va con æ, œ)`);
     }
   }

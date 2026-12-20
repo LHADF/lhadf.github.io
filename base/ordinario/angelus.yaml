@@ -3,7 +3,8 @@
 # («latín = español», separados por « | »), que sirven a la vez de traducción interlineal en el recitado y de glosa bajo la partitura;
 # `cortes`, palabras latinas por renglón al recitar; `todos`, lo que dice la asamblea (negrita).
 # `partitura`: el bloque se canta con esa partitura (base/gregoriano/); sin partitura, se recita también en el cantado.
-# Ángelus cantado: gregobase 11241 (Harpa Dei). Regína cæli cantado: el tono simple de Completas.
+# Ángelus cantado: gregobase 11241 (Harpa Dei). Regína cæli cantado: el de Completas, simple o solemne.
+# Se canta los domingos, fiestas y solemnidades; los demás días, recitado (Juana, 20/12/2026).
 # Versículos: los de siempre del Ángelus y del Regína cæli. Conclusión: «℣. Divínum auxílium máneat semper nobíscum.
 # ℟. Et cum frátribus nostris abséntibus. Amen.» (Juana, 20/12/2026).
 angelus:
@@ -22,7 +23,7 @@ angelus:
     - partitura: angelus-ave-maria.gabc
       capitular: false   # capitular solo en los ℣ («Ángelus», «Ecce», «Et Verbum»)
       partes: &ave
-        - cortes: [2, 4, 4, 6]
+        - cortes: [4, 2, 4, 6]
           texto: 'Ave, = Dios te salve, | María, = María, | grátia plena, = llena de gracia, | Dóminus = el Señor | tecum. = contigo. | Benedícta tu = Bendita tú | in muliéribus, = entre las mujeres, | et benedíctus = y bendito | fructus = el fruto | ventris tui, = de tu vientre, | Iesus. = Jesús.'
         - todos: true
           cortes: [4, 4, 6, 1]
@@ -76,6 +77,7 @@ regina_caeli:
   rubrica: En el tiempo pascual, en lugar del Ángelus.
   bloques:
     - partitura: regina-caeli-simple.gabc
+      solemne: regina-caeli-solemne.gabc   # solemnidades y domingos de Pascua (glosa: la de Completas)
       partes:
         - rol: V
           cortes: [4]

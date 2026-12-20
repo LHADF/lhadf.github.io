@@ -48,9 +48,13 @@ def oraciones_oficio():
 def angelus():
     """Ángelus y Regína cæli (base/ordinario/angelus.yaml): pares «latín = español» y, en los bloques cantados, la partitura."""
     A = leer(os.path.join(B, 'ordinario', 'angelus.yaml'))
+    GM = leer(os.path.join(B, 'gregoriano', 'completas.yaml'))
     for v in A.values():
         for b in v['bloques']:
             if b.get('partitura'): b['gabc'] = gabc(b.pop('partitura'))
+            if b.get('solemne'):
+                b['gabc_solemne'] = gabc(b.pop('solemne'))
+                b['glosa_solemne'] = pares(GM['marianas']['regina_caeli_solemne']['traduccion'])
             b['partes'] = [{**q, 'texto': pares(q['texto'].split(' | '))} for q in b['partes']]
     return A
 

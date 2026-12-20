@@ -764,21 +764,24 @@ function oracionOficioHTML(k){
   return h;
 }
 // Ángelus (en el tiempo pascual, Regína cæli), desde el inicio, debajo de las horas (Juana, 20/12/2026;
-// base/ordinario/angelus.yaml). Cantado o recitado, con su propio botón (al abrir, como la app); solo español: la traducción.
+// base/ordinario/angelus.yaml). Se abre como una hora (barra con «Ángelus», volver y opciones). Cantado los domingos, fiestas
+// y solemnidades; los demás días, recitado; el botón lo cambia para ese día. Regína cæli solemne en solemnidades y domingos
+// de Pascua. Solo español: la traducción, sin partitura.
 const ANGELUS=r=>r && r.dia && r.dia.tiempo==='Tiempo pascual' ? 'regina_caeli' : 'angelus';
-function angelusHTML(k){
-  const A=window.BASE.angelus[k], es=SOLO_ES(), canta=!es && (S.angCanto!=null ? S.angCanto : CANTA());
-  let h=(es?'':seg('angcanto',[['c','Cantado'],['r','Recitado']], canta?'c':'r'))+`<p class="rub">${esc(A.rubrica)}</p>`;
+const angFiesta=r=>CP.deIso(S.fecha).getDay()===0 || /Solemnidad|Fiesta/.test((r.dia&&r.dia.grado)||'');
+const angCanta=r=>S.angDia && S.angDia.f===S.fecha ? S.angDia.c : angFiesta(r);
+function angelusHTML(){
+  const r=R(), k=ANGELUS(r), A=window.BASE.angelus[k], es=SOLO_ES(), canta=!es && angCanta(r);
+  const sol=k==='regina_caeli' && (CP.deIso(S.fecha).getDay()===0 || /Solemnidad/.test(r.dia.grado||''));
+  let h=`<p class="dia-h">${esc(r.dia.titulo)} · ${esc(r.dia.tiempo)}</p>`;
+  if(!es) h+=`<div class="modo-canto${canta?'':' rec'}" role="group" aria-label="Cantado o recitado">${[[true,'Cantado'],[false,'Recitado']].map(([v,n])=>`<button data-act="angcanto" data-v="${v?'si':'no'}" aria-pressed="${canta===v}">${n}</button>`).join('')}</div>`;
+  h+=`<p class="rub">${esc(A.rubrica)}</p>`;
   A.bloques.forEach(b=>{
-    if(canta && b.gabc){ h+=partituraHTML(b.gabc, b.partes.flatMap(q=>q.texto), b.capitular!==false); return; }
+    if(canta && b.gabc){ h+= sol && b.gabc_solemne ? partituraHTML(b.gabc_solemne, b.glosa_solemne) : partituraHTML(b.gabc, b.partes.flatMap(q=>q.texto), b.capitular!==false); return; }
     h+=recitadoHTML(b.partes.map(q=>{ const ps=es ? q.texto.map(([a,t])=>[t,'']) : q.texto;
       return {rol:q.rol||'', todos:!!q.todos, pares:ps, versos:es?null:CP._.enLineas(ps, q.cortes)}; }), 'vr');
   });
-  return `<div class="angelus">${h}</div>`;
-}
-function abrirAngelus(){
-  const k=ANGELUS(R()); hoja(window.BASE.angelus[k].titulo, angelusHTML(k), true);
-  const c=$('#capa'); requestAnimationFrame(()=>{ ajustarGlosas(c); pintar(c).then(()=>ajustarGlosas(c)); });
+  return h;
 }
 // Lecturas del Oficio: referencia u obra («Del libro…», «De las Catequesis…»), título y texto en párrafos
 // «Solo latín»: el texto oficial en español debajo del latín (estrofas separadas por renglón en blanco)
@@ -882,6 +885,7 @@ document.addEventListener('change',e=>{
 
 function horaHTML(){
   _id=0; GAB.clear();
+  if(S.hora==='angelus') return angelusHTML();
   const r=R(); let h='', secAct=null; const vistas=new Set();
   const sinNombre=S.hora==='completas' || r.primeras;   // Completas y I Vísperas: sin el nombre de la celebración
   h+=`<p class="dia-h">${sinNombre?(r.primeras?'I Vísperas · ':''):esc(r.dia.titulo)+' · '}${esc(r.dia.tiempo)}${r.dia.visperas&&!sinNombre?`<br>${esc(r.dia.visperas)}`:''}${(f=>f.length>1?`<br>Calendario: ${esc((f.find(x=>x.on)||f[0]).txt)}`:'')(fichasCal())}</p>`;
@@ -1159,7 +1163,7 @@ function render(){
   aplicarTema();
   const enHora=S.vista==='hora';
   $('#atras').hidden=!enHora; $('#top').hidden=!enHora;   // en el inicio no hay barra: los tres puntos van junto a la fecha
-  $('#brand').innerHTML= enHora? `${esc(R().nombre||'Completas')}<small>${esc(D.fechaTxt)}</small>` : '<span class="vh">Liturgia de las Horas</span>';
+  $('#brand').innerHTML= enHora? `${esc(S.hora==='angelus' ? window.BASE.angelus[ANGELUS(R())].titulo : (R().nombre||'Completas'))}<small>${esc(D.fechaTxt)}</small>` : '<span class="vh">Liturgia de las Horas</span>';
   $('#main').innerHTML= enHora? `<article class="hora" lang="es">${horaHTML()}</article>` : portadaHTML();
   if(!enHora){ vigilarTitulo(); armarCarrusel(); if(typeof autoFin==='function') autoFin(); }
   armarPartes();
@@ -1170,15 +1174,15 @@ function render(){
 // Al cerrar una hoja, el foco vuelve al control que la abrió (o al que lo reemplazó al redibujar), sin desplazar la página
 let _abrio=null;
 function quien(el){ if(!el||!el.dataset) return null; const ks=['act','k','v'].filter(k=>el.dataset[k]!=null); return ks.length?ks.map(k=>`[data-${k}="${CSS.escape(el.dataset[k])}"]`).join(''):null; }
-function hoja(titulo, cuerpo, completa){   // completa: a pantalla completa, sin manija ni deslizar para cerrar (Ángelus)
+function hoja(titulo, cuerpo){
   abrirPartes(false);
   const habia=!!$('#capa'); quitarCapa(); if(!habia){ empujar('capa'); const a=document.activeElement; _abrio=a&&a!==document.body?{el:a, sel:quien(a)}:null; }
-  const c=document.createElement('div'); c.className='capa'+(completa?' completa':''); c.id='capa';
-  c.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(titulo)}">${completa?'':'<div class="asa" aria-hidden="true"></div>'}<div class="sheet-h"><h2>${esc(titulo)}</h2><button class="iconbtn" data-act="cerrar" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sheet-b">${cuerpo}</div></div>`;
+  const c=document.createElement('div'); c.className='capa'; c.id='capa';
+  c.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="asa" aria-hidden="true"></div><div class="sheet-h"><h2>${esc(titulo)}</h2><button class="iconbtn" data-act="cerrar" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sheet-b">${cuerpo}</div></div>`;
   c.addEventListener('click',e=>{ if(e.target===c) cerrar(); });
   document.body.appendChild(c);
   const f=c.querySelector('.sheet-b button'); if(f) f.focus({preventScroll:true});
-  marcarLenguas(c); if(!completa) arrastrarHoja(c);
+  marcarLenguas(c); arrastrarHoja(c);
 }
 // Deslizar hacia abajo para cerrar (como en el iPhone), en todos los sistemas y tamaños: con el dedo se agarra por la
 // manija o el título, o por el contenido si está arriba de todo; con el mouse o el lápiz, por la manija o el título.
@@ -1601,8 +1605,8 @@ document.addEventListener('click',e=>{
     case 'concl': if(S.concl===v) break; S.concl=v; cambio(); break;
     case 'invit': if(INV()===v) break; S.invit=v; cambio(); break;
     case 'prep': S._prep=!S._prep; refrescarHoja(null, b); break;
-    case 'angelus': abrirAngelus(); break;
-    case 'angcanto': S.angCanto= v==='c'; guardar(); abrirAngelus(); break;
+    case 'angelus': S.hora='angelus'; S.vista='hora'; empujar('hora'); guardar(); render(); window.scrollTo(0,0); break;
+    case 'angcanto': S.angDia={f:S.fecha, c:v==='si'}; cambio(); break;
     case 'oraciones': { const O=window.BASE.oraciones; hoja(O.titulo, `<div class="orof-b">${['preparatoria','conclusiva'].map(k=>`<h3>${esc(O[k].titulo)}</h3>${oracionOficioHTML(k)}`).join('')}</div>`); break; }
     case 'unirl': { const sigue=()=>{ S.unirLaudes=!S.unirLaudes; cargarDia(); cambio(); };
       if(!S.unirLaudes && !window.LAUDES){ toast('Cargando…'); cargarHora('laudes').then(sigue, ()=>toast('No se pudo cargar Laudes. Revisá la conexión.', 6000)); } else sigue(); break; }
