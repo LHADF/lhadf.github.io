@@ -4,7 +4,8 @@
 # `cortes`, palabras latinas por renglón al recitar; `todos`, lo que dice la asamblea (negrita).
 # `partitura`: el bloque se canta con esa partitura (base/gregoriano/); sin partitura, se recita también en el cantado.
 # Ángelus cantado: gregobase 11241 (Harpa Dei). Regína cæli cantado: el tono simple de Completas.
-# Versículos y conclusión («Divínum auxílium»): los de siempre del Ángelus y del Regína cæli.
+# Versículos: los de siempre del Ángelus y del Regína cæli. Conclusión: «℣. Divínum auxílium máneat semper nobíscum.
+# ℟. Et cum frátribus nostris abséntibus. Amen.» (Juana, 20/12/2026).
 angelus:
   titulo: Ángelus
   rubrica: Se reza por la mañana, al mediodía y al atardecer.
@@ -19,8 +20,9 @@ angelus:
           cortes: [5]
           texto: 'Et = Y | concépit = concibió | de Spíritu Sancto. = del Espíritu Santo.'
     - partitura: angelus-ave-maria.gabc
+      capitular: false   # capitular solo en los ℣ («Ángelus», «Ecce», «Et Verbum»)
       partes: &ave
-        - cortes: [6, 4, 6]
+        - cortes: [2, 4, 4, 6]
           texto: 'Ave, = Dios te salve, | María, = María, | grátia plena, = llena de gracia, | Dóminus = el Señor | tecum. = contigo. | Benedícta tu = Bendita tú | in muliéribus, = entre las mujeres, | et benedíctus = y bendito | fructus = el fruto | ventris tui, = de tu vientre, | Iesus. = Jesús.'
         - todos: true
           cortes: [4, 4, 6, 1]
@@ -67,8 +69,8 @@ angelus:
           texto: 'Divínum auxílium = El auxilio divino | máneat = permanezca | semper = siempre | nobíscum. = con nosotros.'
         - rol: R
           todos: true
-          cortes: [1]
-          texto: 'Amen. = Amén.'
+          cortes: [5, 1]
+          texto: 'Et cum frátribus nostris = Y con nuestros hermanos | abséntibus. = ausentes. | Amen. = Amén.'
 regina_caeli:
   titulo: Regína cæli
   rubrica: En el tiempo pascual, en lugar del Ángelus.

@@ -171,6 +171,11 @@ svg.ico-cal{width:21px;height:21px;stroke-width:1.4}
 .previas button{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-family:var(--sans);font-size:var(--f-dato);color:var(--ink2);cursor:pointer;text-align:center}
 .previas button:hover{border-color:var(--line2)}
 .previas.despues{margin-top:14px}
+.capa.completa{align-items:stretch;background:var(--paper);animation:none}
+.capa.completa .sheet{max-width:none;max-height:none;height:100%;border-radius:0;animation:velo .18s ease-out}
+.capa.completa .sheet-h{padding-top:max(14px,env(safe-area-inset-top,0px));touch-action:auto}
+.capa.completa .sheet-h h2{max-width:640px;margin:0 auto 0 max(0px,calc((100% - 640px)/2))}
+.capa.completa .sheet-b{flex:1;width:100%;max-width:672px;margin:0 auto}
 .angelus{font-family:var(--serif);font-size:calc(var(--lec)*1rem);line-height:1.5}
 .angelus .seg{margin:0 0 12px;font-family:var(--sans)}
 .angelus .vr{margin:0 0 .9em}

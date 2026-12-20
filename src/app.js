@@ -768,16 +768,16 @@ function oracionOficioHTML(k){
 const ANGELUS=r=>r && r.dia && r.dia.tiempo==='Tiempo pascual' ? 'regina_caeli' : 'angelus';
 function angelusHTML(k){
   const A=window.BASE.angelus[k], es=SOLO_ES(), canta=!es && (S.angCanto!=null ? S.angCanto : CANTA());
-  let h=(es?'':seg('angcanto',[['c','Cantado'],['r','Recitado']], canta?'c':'r'))+`<p class="rub">${esc(A.rubrica)}</p>`, drop=true;
+  let h=(es?'':seg('angcanto',[['c','Cantado'],['r','Recitado']], canta?'c':'r'))+`<p class="rub">${esc(A.rubrica)}</p>`;
   A.bloques.forEach(b=>{
-    if(canta && b.gabc){ h+=partituraHTML(b.gabc, b.partes.flatMap(q=>q.texto), drop); drop=false; return; }
+    if(canta && b.gabc){ h+=partituraHTML(b.gabc, b.partes.flatMap(q=>q.texto), b.capitular!==false); return; }
     h+=recitadoHTML(b.partes.map(q=>{ const ps=es ? q.texto.map(([a,t])=>[t,'']) : q.texto;
       return {rol:q.rol||'', todos:!!q.todos, pares:ps, versos:es?null:CP._.enLineas(ps, q.cortes)}; }), 'vr');
   });
   return `<div class="angelus">${h}</div>`;
 }
 function abrirAngelus(){
-  const k=ANGELUS(R()); hoja(window.BASE.angelus[k].titulo, angelusHTML(k));
+  const k=ANGELUS(R()); hoja(window.BASE.angelus[k].titulo, angelusHTML(k), true);
   const c=$('#capa'); requestAnimationFrame(()=>{ ajustarGlosas(c); pintar(c).then(()=>ajustarGlosas(c)); });
 }
 // Lecturas del Oficio: referencia u obra («Del libro…», «De las Catequesis…»), título y texto en párrafos
@@ -1170,15 +1170,15 @@ function render(){
 // Al cerrar una hoja, el foco vuelve al control que la abrió (o al que lo reemplazó al redibujar), sin desplazar la página
 let _abrio=null;
 function quien(el){ if(!el||!el.dataset) return null; const ks=['act','k','v'].filter(k=>el.dataset[k]!=null); return ks.length?ks.map(k=>`[data-${k}="${CSS.escape(el.dataset[k])}"]`).join(''):null; }
-function hoja(titulo, cuerpo){
+function hoja(titulo, cuerpo, completa){   // completa: a pantalla completa, sin manija ni deslizar para cerrar (Ángelus)
   abrirPartes(false);
   const habia=!!$('#capa'); quitarCapa(); if(!habia){ empujar('capa'); const a=document.activeElement; _abrio=a&&a!==document.body?{el:a, sel:quien(a)}:null; }
-  const c=document.createElement('div'); c.className='capa'; c.id='capa';
-  c.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(titulo)}"><div class="asa" aria-hidden="true"></div><div class="sheet-h"><h2>${esc(titulo)}</h2><button class="iconbtn" data-act="cerrar" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sheet-b">${cuerpo}</div></div>`;
+  const c=document.createElement('div'); c.className='capa'+(completa?' completa':''); c.id='capa';
+  c.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(titulo)}">${completa?'':'<div class="asa" aria-hidden="true"></div>'}<div class="sheet-h"><h2>${esc(titulo)}</h2><button class="iconbtn" data-act="cerrar" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sheet-b">${cuerpo}</div></div>`;
   c.addEventListener('click',e=>{ if(e.target===c) cerrar(); });
   document.body.appendChild(c);
   const f=c.querySelector('.sheet-b button'); if(f) f.focus({preventScroll:true});
-  marcarLenguas(c); arrastrarHoja(c);
+  marcarLenguas(c); if(!completa) arrastrarHoja(c);
 }
 // Deslizar hacia abajo para cerrar (como en el iPhone), en todos los sistemas y tamaños: con el dedo se agarra por la
 // manija o el título, o por el contenido si está arriba de todo; con el mouse o el lápiz, por la manija o el título.
