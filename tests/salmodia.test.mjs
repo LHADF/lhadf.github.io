@@ -202,6 +202,13 @@ test('mitad corta en español: sin entonación, directo a la cuerda y la mediant
   assert.equal(g('2D'), '(f3) Ben(e)di(f)to(h) se(i)a(h) Dios,(h.)');
 });
 
+test('flexa corta en español: sin entonación si no queda ninguna sílaba en la cuerda («Aleluia. †», Ap 19; Juana, 20/12/2026)', () => {
+  const g = cod => S.gabcSalmo(['Aleluia. † La salvación y la gloria y el poder son de nuestro Dios * Aleluia.'], cod, 'es', {}).split(' †(,)')[0];
+  assert.equal(g('7a'), '(c3) A(i)le(i)lu(i)ia.(h)');
+  assert.equal(g('8G'), '(c4) A(j)le(j)lu(j)ia.(h)');
+  assert.equal(g('1g'), '(c4) A(h)le(h)lu(h)ia.(g)');
+});
+
 test('entonación: en el primer verso de los salmos; en todos los del cántico evangélico', () => {
   const g1 = S.gabcSalmo(['Señor, tú eres mi Dios, * por ti madrugo.', 'Mi alma está sedienta de ti, * mi carne tiene ansia de ti.'], '8G', 'es', { todos: true });
   const versos = g1.split('(::)');
