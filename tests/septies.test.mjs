@@ -1132,3 +1132,24 @@ test('Preces: ADF reza solo 4; en Vísperas, las 3 primeras y la de difuntos (Ju
   assert.deepEqual(sin, []);
   assert.equal(LA.armar('2027-01-11', 'ARG').secciones.find(x => x.k === 'preces').hora, 'laudes');
 });
+
+// 20/12/2026: Ángelus y Regína cæli (base/ordinario/angelus.yaml), desde el inicio
+test('Ángelus y Regína cæli: todo el latín con traducción; la glosa de cada partitura cae completa', () => {
+  const c = { window: {} };
+  vm.runInNewContext(readFileSync(new URL('../src/datos/base.js', import.meta.url), 'utf8'), c);
+  vm.runInNewContext(readFileSync(new URL('../src/cantoral.js', import.meta.url), 'utf8') + '\nthis.insertarTraduccion=insertarTraduccion;', c);
+  const A = c.window.BASE.angelus;
+  assert.deepEqual(Object.keys(A), ['angelus', 'regina_caeli']);
+  for (const [k, v] of Object.entries(A)) {
+    assert.ok(v.bloques.some(b => b.gabc), `${k}: sin partitura`);
+    for (const b of v.bloques) {
+      const ps = b.partes.flatMap(q => q.texto);
+      for (const q of b.partes) {
+        assert.ok(q.texto.every(([la, es]) => la && es), `${k}: falta traducción`);
+        if (q.cortes) assert.equal(q.cortes.reduce((a, n) => a + n, 0), q.texto.reduce((a, [la]) => a + la.split(/\s+/).length, 0), `${k}: cortes`);
+      }
+      if (b.gabc) assert.equal((c.insertarTraduccion(b.gabc, ps).split('%%')[1].replace(/\([^)]*\)/g, '').match(/\[[^\]]*\]/g) || []).filter(x => x.slice(1, -1).trim()).length, ps.length, `${k}: glosa incompleta`);
+      assert.ok(!/ae|oe/.test(ps.map(p => p[0]).join(' ').replace(/Maríæ/g, '')), `${k}: latín con «ae» u «oe» (va con æ, œ)`);
+    }
+  }
+});

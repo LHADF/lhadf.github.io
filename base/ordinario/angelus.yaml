@@ -1,0 +1,108 @@
+# Ángelus y, en el tiempo pascual, Regína cæli (Juana, 20/12/2026). Se abren desde el inicio, debajo de las horas.
+# Cada bloque es un grupo de partes (℣, ℟ o sin signo). Cada parte: el latín con su traducción literal en pares
+# («latín = español», separados por « | »), que sirven a la vez de traducción interlineal en el recitado y de glosa bajo la partitura;
+# `cortes`, palabras latinas por renglón al recitar; `todos`, lo que dice la asamblea (negrita).
+# `partitura`: el bloque se canta con esa partitura (base/gregoriano/); sin partitura, se recita también en el cantado.
+# Ángelus cantado: gregobase 11241 (Harpa Dei). Regína cæli cantado: el tono simple de Completas.
+# Versículos y conclusión («Divínum auxílium»): los de siempre del Ángelus y del Regína cæli.
+angelus:
+  titulo: Ángelus
+  rubrica: Se reza por la mañana, al mediodía y al atardecer.
+  bloques:
+    - partitura: angelus-1.gabc
+      partes:
+        - rol: V
+          cortes: [4]
+          texto: 'Ángelus = El ángel | Dómini = del Señor | nuntiávit = anunció | Maríæ. = a María.'
+        - rol: R
+          todos: true
+          cortes: [5]
+          texto: 'Et = Y | concépit = concibió | de Spíritu Sancto. = del Espíritu Santo.'
+    - partitura: angelus-ave-maria.gabc
+      partes: &ave
+        - cortes: [6, 4, 6]
+          texto: 'Ave, = Dios te salve, | María, = María, | grátia plena, = llena de gracia, | Dóminus = el Señor | tecum. = contigo. | Benedícta tu = Bendita tú | in muliéribus, = entre las mujeres, | et benedíctus = y bendito | fructus = el fruto | ventris tui, = de tu vientre, | Iesus. = Jesús.'
+        - todos: true
+          cortes: [4, 4, 6, 1]
+          texto: 'Sancta María, = Santa María, | Mater Dei, = Madre de Dios, | ora = ruega | pro nobis = por nosotros | peccatóribus, = pecadores, | nunc = ahora | et in hora = y en la hora | mortis = de la muerte | nostræ. = nuestra. | Amen. = Amén.'
+    - partitura: angelus-2.gabc
+      partes:
+        - rol: V
+          cortes: [3]
+          texto: 'Ecce = He aquí | ancílla = la esclava | Dómini. = del Señor.'
+        - rol: R
+          todos: true
+          cortes: [5]
+          texto: 'Fiat = Hágase | mihi = en mí | secúndum = según | verbum tuum. = tu palabra.'
+        - texto: 'Ave, María… = Dios te salve, María…'
+    - partitura: angelus-3.gabc
+      partes:
+        - rol: V
+          cortes: [5]
+          texto: 'Et = Y | Verbum = el Verbo | caro = carne | factum est. = se hizo.'
+        - rol: R
+          todos: true
+          cortes: [4]
+          texto: 'Et = Y | habitávit = habitó | in nobis. = entre nosotros.'
+        - texto: 'Ave, María… = Dios te salve, María…'
+    - partes:
+        - rol: V
+          cortes: [6]
+          texto: 'Ora = Ruega | pro nobis, = por nosotros, | sancta = santa | Dei Génetrix. = Madre de Dios.'
+        - rol: R
+          todos: true
+          cortes: [5]
+          texto: 'Ut = Para que | digni = dignos | efficiámur = seamos hechos | promissiónibus = de las promesas | Christi. = de Cristo.'
+    - partes:
+        - texto: 'Orémus. = Oremos.'
+        - cortes: [4, 3, 4, 5, 5, 4, 5]
+          texto: 'Grátiam tuam, = Tu gracia, | quǽsumus, = te pedimos, | Dómine, = Señor, | méntibus nostris = en nuestras almas | infúnde; = infunde; | ut qui, = para que los que, | ángelo nuntiánte, = por el anuncio del ángel, | Christi = de Cristo | Fílii tui = tu Hijo | Incarnatiónem = la encarnación | cognóvimus, = hemos conocido, | per passiónem eius = por su pasión | et crucem, = y su cruz, | ad resurrectiónis = de la resurrección | glóriam = a la gloria | perducámur. = seamos llevados. | Per eúmdem = Por el mismo | Christum = Cristo | Dóminum nostrum. = nuestro Señor.'
+        - rol: R
+          todos: true
+          cortes: [1]
+          texto: 'Amen. = Amén.'
+    - partes: &divinum
+        - rol: V
+          cortes: [5]
+          texto: 'Divínum auxílium = El auxilio divino | máneat = permanezca | semper = siempre | nobíscum. = con nosotros.'
+        - rol: R
+          todos: true
+          cortes: [1]
+          texto: 'Amen. = Amén.'
+regina_caeli:
+  titulo: Regína cæli
+  rubrica: En el tiempo pascual, en lugar del Ángelus.
+  bloques:
+    - partitura: regina-caeli-simple.gabc
+      partes:
+        - rol: V
+          cortes: [4]
+          texto: 'Regína = Reina | cæli, = del cielo, | lætáre, = alégrate, | allelúia. = aleluia.'
+        - rol: R
+          todos: true
+          cortes: [5]
+          texto: 'Quia = Porque | quem = al que | meruísti = mereciste | portáre, = llevar, | allelúia. = aleluia.'
+        - rol: V
+          cortes: [4]
+          texto: 'Resurréxit, = resucitó, | sicut = como | dixit, = dijo, | allelúia. = aleluia.'
+        - rol: R
+          todos: true
+          cortes: [5]
+          texto: 'Ora = Ruega | pro nobis = por nosotros | Deum, = a Dios, | allelúia. = aleluia.'
+    - partes:
+        - rol: V
+          cortes: [6]
+          texto: 'Gaude = Gózate | et lætáre, = y alégrate, | Virgo María, = Virgen María, | allelúia. = aleluia.'
+        - rol: R
+          todos: true
+          cortes: [5]
+          texto: 'Quia = Porque | surréxit = resucitó | Dóminus = el Señor | vere, = verdaderamente, | allelúia. = aleluia.'
+    - partes:
+        - texto: 'Orémus. = Oremos.'
+        - cortes: [6, 4, 4, 2, 6, 4, 5]
+          texto: 'Deus, = Oh Dios, | qui = que | per resurrectiónem = por la resurrección | Fílii tui, = de tu Hijo, | Dómini nostri = nuestro Señor | Iesu Christi, = Jesucristo, | mundum = al mundo | lætificáre = alegrar | dignátus es: = te dignaste: | præsta, = concede, | quǽsumus; = te pedimos; | ut, = que, | per eius Genetrícem = por su Madre | Vírginem Maríam, = la Virgen María, | perpétuæ = perpetua | capiámus = alcancemos | gáudia = los gozos | vitæ. = de la vida. | Per eúndem = Por el mismo | Christum = Cristo | Dóminum nostrum. = nuestro Señor.'
+        - rol: R
+          todos: true
+          cortes: [1]
+          texto: 'Amen. = Amén.'
+    - partes: *divinum

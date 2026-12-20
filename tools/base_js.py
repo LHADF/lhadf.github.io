@@ -45,6 +45,16 @@ def oraciones_oficio():
     return O
 
 
+def angelus():
+    """Ángelus y Regína cæli (base/ordinario/angelus.yaml): pares «latín = español» y, en los bloques cantados, la partitura."""
+    A = leer(os.path.join(B, 'ordinario', 'angelus.yaml'))
+    for v in A.values():
+        for b in v['bloques']:
+            if b.get('partitura'): b['gabc'] = gabc(b.pop('partitura'))
+            b['partes'] = [{**q, 'texto': pares(q['texto'].split(' | '))} for q in b['partes']]
+    return A
+
+
 def espanol():
     """Textos de la opción «Solo español» (base/ordinario/espanol.yaml), con lo que ya estaba en español en la base."""
     E = leer(os.path.join(B, 'ordinario', 'espanol.yaml'))
@@ -190,6 +200,7 @@ def main():
         'marianas': leer(os.path.join(B, 'ordinario', 'antifonas-marianas.yaml')),
         'latinos_cuando': leer(os.path.join(B, 'himnos', 'latinos_cuando.yaml')),
         'oraciones': oraciones_oficio(),
+        'angelus': angelus(),
         'espanol': espanol(),
         'latin_meses': latin(),   # «Solo latín»: meses con la hora latina de Universalis (src/carga/latin-AAAA-MM.js)
         'latin_difuntos': '2027-11-02',   # «Solo latín», Oficio de difuntos: las horas latinas de ese día (Breviarium; 1/12/2026)

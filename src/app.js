@@ -763,6 +763,23 @@ function oracionOficioHTML(k){
   if(O.respuesta) h+=ln(O.respuesta,'<span class="k">℟.</span> ')+ln(O.versiculo,'<span class="k">℣.</span> ')+ln(O.respuesta_versiculo,'<span class="k">℟.</span> ')+ln(O.despues);
   return h;
 }
+// Ángelus (en el tiempo pascual, Regína cæli), desde el inicio, debajo de las horas (Juana, 20/12/2026;
+// base/ordinario/angelus.yaml). Cantado o recitado, con su propio botón (al abrir, como la app); solo español: la traducción.
+const ANGELUS=r=>r && r.dia && r.dia.tiempo==='Tiempo pascual' ? 'regina_caeli' : 'angelus';
+function angelusHTML(k){
+  const A=window.BASE.angelus[k], es=SOLO_ES(), canta=!es && (S.angCanto!=null ? S.angCanto : CANTA());
+  let h=(es?'':seg('angcanto',[['c','Cantado'],['r','Recitado']], canta?'c':'r'))+`<p class="rub">${esc(A.rubrica)}</p>`, drop=true;
+  A.bloques.forEach(b=>{
+    if(canta && b.gabc){ h+=partituraHTML(b.gabc, b.partes.flatMap(q=>q.texto), drop); drop=false; return; }
+    h+=recitadoHTML(b.partes.map(q=>{ const ps=es ? q.texto.map(([a,t])=>[t,'']) : q.texto;
+      return {rol:q.rol||'', todos:!!q.todos, pares:ps, versos:es?null:CP._.enLineas(ps, q.cortes)}; }), 'vr');
+  });
+  return `<div class="angelus">${h}</div>`;
+}
+function abrirAngelus(){
+  const k=ANGELUS(R()); hoja(window.BASE.angelus[k].titulo, angelusHTML(k));
+  const c=$('#capa'); requestAnimationFrame(()=>{ ajustarGlosas(c); pintar(c).then(()=>ajustarGlosas(c)); });
+}
 // Lecturas del Oficio: referencia u obra («Del libro…», «De las Catequesis…»), título y texto en párrafos
 // «Solo latín»: el texto oficial en español debajo del latín (estrofas separadas por renglón en blanco)
 function tradEs(est){ return `<div class="trad-es">${est.map(e=>`<p>${esc(e).replace(/\n/g,'<br>')}</p>`).join('')}</div>`; }
@@ -1123,6 +1140,7 @@ function portadaHTML(){
       const ok=true, ya=ahora.includes(id);
       if(id==='visperas') n=nombreVisperas();
       return `<li class="${[ok?'disp':'',ya?'ahora':''].join(' ').trim()}"><button ${ok?`data-act="abrir" data-v="${id}"`:'disabled'} ${ya?'aria-current="time"':''}><span class="n">${esc(n)}</span><span class="h">${ok?esc(id==='completas'&&r.dia.visperas?'tras las I Vísperas':''):'<span class="pronto">en preparación</span>'}</span><span class="chev">${ok?CHEV(1):''}</span></button></li>`; }).join('')}</ul>
+    <div class="previas despues"><button data-act="angelus">${esc(window.BASE.angelus[ANGELUS(r)].titulo)}</button></div>
     <section class="otros" aria-labelledby="otros-t"><h2 id="otros-t">Otros oficios</h2>
       <ul class="horas">${[['difuntos','Oficio de difuntos'],['comunes','Comunes de los santos']].map(([a,n])=>`<li class="disp"><button data-act="${a}"><span class="n">${n}</span><span class="h"></span><span class="chev">${CHEV(1)}</span></button></li>`).join('')}</ul></section>
     <p class="nota-proto">Versión de prueba: todas las horas, con el calendario ADF. Los textos y el santoral están en revisión; puede haber errores.</p>
@@ -1583,6 +1601,8 @@ document.addEventListener('click',e=>{
     case 'concl': if(S.concl===v) break; S.concl=v; cambio(); break;
     case 'invit': if(INV()===v) break; S.invit=v; cambio(); break;
     case 'prep': S._prep=!S._prep; refrescarHoja(null, b); break;
+    case 'angelus': abrirAngelus(); break;
+    case 'angcanto': S.angCanto= v==='c'; guardar(); abrirAngelus(); break;
     case 'oraciones': { const O=window.BASE.oraciones; hoja(O.titulo, `<div class="orof-b">${['preparatoria','conclusiva'].map(k=>`<h3>${esc(O[k].titulo)}</h3>${oracionOficioHTML(k)}`).join('')}</div>`); break; }
     case 'unirl': { const sigue=()=>{ S.unirLaudes=!S.unirLaudes; cargarDia(); cambio(); };
       if(!S.unirLaudes && !window.LAUDES){ toast('Cargando…'); cargarHora('laudes').then(sigue, ()=>toast('No se pudo cargar Laudes. Revisá la conexión.', 6000)); } else sigue(); break; }

@@ -170,6 +170,11 @@ svg.ico-cal{width:21px;height:21px;stroke-width:1.4}
 .previas{display:flex;justify-content:center}
 .previas button{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-family:var(--sans);font-size:var(--f-dato);color:var(--ink2);cursor:pointer;text-align:center}
 .previas button:hover{border-color:var(--line2)}
+.previas.despues{margin-top:14px}
+.angelus{font-family:var(--serif);font-size:calc(var(--lec)*1rem);line-height:1.5}
+.angelus .seg{margin:0 0 12px;font-family:var(--sans)}
+.angelus .vr{margin:0 0 .9em}
+.angelus .partitura{margin:.4em 0 .8em}
 /* Comunes de los santos: desplegables de la hoja; «Otras opciones» (también en las «O bien» que rotan) y su lista */
 .elige-comun{display:grid;gap:10px;margin:12px 0 18px}
 .elige-comun label{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:10px}
