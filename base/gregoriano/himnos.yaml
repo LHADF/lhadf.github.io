@@ -4,7 +4,7 @@
 # Exsúltet orbis gáudiis, con las frases lo más cortas posible (ver docs/contexto.md). Se tomó, en lo posible,
 # la de la «Liturgia de las Horas Dominical» de ADF (y, para el Veni Creator y el Creator alme, la de sus hojas de ADF);
 # En clara vox, Te sæculórum Príncipem y Iesu Redémptor ómnium: traducción propia.
-# Exsúltet orbis gáudiis: traducción de Juana (21/12/2026).
+# Exsúltet orbis gáudiis: traducción de Juana (21/12/2026). A solis ortus cárdine: sobre la del cantoral Laudibus (Juana, 21/12/2026).
 # estrofas: una lista por estrofa; en cada estrofa, una lista por verso (así se parte la versión recitada); en cada verso, los pares.
 # La prueba verifica que las palabras latinas de los pares sean exactamente las de la partitura.
 
@@ -14,13 +14,15 @@ cuando:
   ordinario:
     semanas_1_3: {visperas1: deus-creator-omnium, laudes: aeterne-rerum-conditor, visperas2: lucis-creator-optime}
     semanas_2_4: {visperas1: rerum-deus-fons-omnium, laudes: ecce-iam-noctis, visperas2: o-lux-beata-trinitas}
+  # Octava de Navidad (del 26 al 31 de diciembre), en Laudes, salvo en las solemnidades (Juana, 21/12/2026)
+  octava_navidad: {laudes: a-solis-ortus-cardine}
   # Domingos de Adviento (I y II Vísperas)
   adviento: {visperas: creator-alme-siderum, laudes: en-clara-vox}
   # Celebraciones, por su nombre en el Ordo (I y II Vísperas). primero: cuando el oficio se canta, el gregoriano es la primera opción
   celebraciones:
     Nuestro Señor Jesucristo, Rey del Universo: {visperas: te-saeculorum-principem}
     Domingo de Pentecostés: {visperas: veni-creator-spiritus}
-    Natividad del Señor: {visperas: iesu-redemptor-omnium}
+    Natividad del Señor: {laudes: a-solis-ortus-cardine, visperas: iesu-redemptor-omnium}
     Anunciación del Señor: {visperas2: ave-maris-stella}   # como en la Liturgia de las Horas latina (II Vísperas)
     San Juan, apóstol y evangelista: {laudes: exsultet-orbis-gaudiis, visperas: exsultet-orbis-gaudiis, primero: true}   # Juana, 21/12/2026 (solemnidad en ADF: I y II Vísperas)
   # Fiestas y solemnidades de la Virgen María (grado Fiesta o Solemnidad y nombre que empieza como dice «nombres»):
@@ -852,6 +854,96 @@ himnos:
       - - Concédat = conceda
         - esse = ser
         - cómpotes. = partícipes.
+    - - - Iesu, = Jesús,
+        - tibi = a ti
+        - sit glória, = la gloria,
+      - - Qui natus es = que naciste
+        - de Vírgine, = de la Virgen,
+      - - Cum Patre = con el Padre
+        - et almo = y el Santo
+        - Spíritu, = Espíritu,
+      - - In sempitérna sǽcula. = por los siglos eternos.
+    amen: Amen. = Amén.
+
+  a-solis-ortus-cardine:
+    titulo: A solis ortus cárdine
+    partitura: a-solis-ortus-cardine.gabc
+    fuente: The Liber Usualis, 1961, p. 400 (transcripción de Andrew Hinkley, GregoBase); traducción sobre la del cantoral Laudibus
+    estrofas:
+    - - - A solis ortus cárdine = Desde la salida del sol
+      - - Ad usque = hasta
+        - terræ límitem, = el confín de la tierra,
+      - - Christum = a Cristo
+        - canámus = cantemos
+        - Príncipem, = Príncipe,
+      - - Natum = nacido
+        - María Vírgine. = de la Virgen María.
+    - - - Beátus = El bienaventurado
+        - auctor = Autor
+        - sǽculi = del mundo
+      - - Servíle corpus = de un cuerpo servil
+        - 'índuit: = se revistió,'
+      - - Ut = para que,
+        - carne = con la carne
+        - carnem líberans, = liberando la carne,
+      - - Ne = no
+        - pérderet = perdiese
+        - quos = a los que
+        - cóndidit. = creó.
+    - - - Castæ Paréntis víscera = En el seno de la casta Madre
+      - - Cæléstis intrat = entra la celestial
+        - 'grátia: = gracia:'
+      - - Venter = el vientre
+        - puéllæ = de la doncella
+        - báiulat = lleva
+      - - Secréta, = secretos ocultos
+        - quæ = que
+        - non nóverat. = no había imaginado.
+    - - - Domus = La morada
+        - pudíci péctoris = del pecho pudoroso
+      - - Templum repénte fit = se hace de repente templo
+        - 'Dei: = de Dios:'
+      - - Intácta, = intacta,
+        - nésciens = sin conocer
+        - virum, = varón,
+      - - Concépit = concibió
+        - alvo = en su seno
+        - Fílium. = al Hijo.
+    - - - Enítitur = Da a luz
+        - puérpera = la encinta
+      - - Quem = a Aquel que
+        - Gábriel = Gabriel
+        - prædíxerat, = había anunciado,
+      - - Quem = al que,
+        - ventre = en el vientre
+        - matris = de su madre
+        - géstiens = saltando,
+      - - Baptísta = el Bautista
+        - clausum = encerrado
+        - sénserat. = había sentido.
+    - - - Fœno = En el heno
+        - iacére = yacer
+        - pértulit, = soportó,
+      - - Præsépe = el pesebre
+        - 'non abhórruit: = no aborreció,'
+      - - Et lacte módico = y con poca leche
+        - pastus est, = fue alimentado
+      - - Per quem = aquel por quien
+        - nec = ni
+        - ales = el ave
+        - ésurit. = pasa hambre.
+    - - - Gaudet = Se alegra
+        - chorus = el coro
+        - cæléstium, = de los cielos,
+      - - Et Ángeli = y los ángeles
+        - canunt = cantan
+        - 'Deo: = a Dios:'
+      - - Palámque = y claramente
+        - fit = se muestra
+        - pastóribus = a los pastores
+      - - Pastor, = el Pastor,
+        - Creátor = el Creador
+        - ómnium. = de todo.
     - - - Iesu, = Jesús,
         - tibi = a ti
         - sit glória, = la gloria,

@@ -624,6 +624,15 @@ test('himnos gregorianos de Laudes y Vísperas: opción después del himno en es
   assert.equal(hg(LA, '2027-12-27'), 'Exsúltet orbis gáudiis');         // San Juan, apóstol y evangelista
   assert.equal(hg(VI, '2027-12-27'), 'Exsúltet orbis gáudiis');
   assert.equal(hg(VI, '2027-12-26'), 'Exsúltet orbis gáudiis');         // solemnidad en ADF: I Vísperas
+  assert.equal(hg(LA, '2027-12-25'), 'A solis ortus cárdine');          // Navidad, y la octava salvo solemnidades
+  assert.equal(hg(LA, '2027-12-28'), 'A solis ortus cárdine');
+  assert.equal(hg(LA, '2027-12-29'), 'A solis ortus cárdine');
+  assert.equal(hg(LA, '2027-12-27'), 'Exsúltet orbis gáudiis');
+  assert.equal(hg(VI, '2027-12-29'), '');
+  assert.equal(hg(LA, '2028-01-01'), 'O gloriósa Vírginum');
+  // mismo texto latino que el gregoriano: va uno solo (Rerum Deus); con otro texto (A solis ortus, versión de la Liturgia de las Horas), los dos
+  assert.ok(!VI.armar('2027-01-16','ARG').secciones.find(s => s.k === 'himno').opciones.some(o => /recitado/.test(o.n)));
+  assert.ok(LA.armar('2027-12-29','ARG').secciones.find(s => s.k === 'himno').opciones.some(o => /recitado/.test(o.n)));
   { const h = LA.armar('2027-12-27', 'ARG').secciones.find(s => s.k === 'himno');   // cantado, el gregoriano primero; la elección vale ese día
     assert.equal(h.defCantado, 'greg'); assert.ok(h.efimera); }
   assert.equal(LA.armar('2026-11-15', 'ARG').secciones.find(s => s.k === 'himno').defCantado, undefined);
@@ -633,7 +642,7 @@ test('himnos gregorianos: latín con i y tildes; la traducción por frases cubre
   const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-zæœ]/g, '');
   const pal = g => g.split('%%')[1].replace(/\([^)]*\)/g, '').replace(/<[^>]+>|\[[^\]]*\]|[{}]/g, '').split(/\s+/).map(norm).filter(Boolean).join(' ');
   const H = { ...LD.gregoriano.himnos.himnos, ...ctx.window.VISPERAS.gregoriano.himnos.himnos };
-  assert.equal(Object.keys(H).length, 14);
+  assert.equal(Object.keys(H).length, 15);
   for (const [k, h] of Object.entries(H)) {
     const pares = h.estrofas.flat(2).concat([h.amen]);
     assert.equal(pares.flatMap(p => p[0].split(/\s+/)).map(norm).join(' '), pal(h.gabc), k);

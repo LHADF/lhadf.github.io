@@ -175,7 +175,9 @@ function himnoGregoriano(hora, ref, primeras, GH){
   const t = C.celebraciones[ref.n]
     || (mariana ? C.marianas : null)
     || (dom && ref.t==='Ordinario' && ref.sal ? C.ordinario[ref.sal%2 ? 'semanas_1_3' : 'semanas_2_4'] : null)
-    || (dom && ref.t==='Adviento' ? C.adviento : null);
+    || (dom && ref.t==='Adviento' ? C.adviento : null)
+    // Octava de Navidad (26-31/12), salvo las solemnidades: A solis ortus cárdine en Laudes (Juana, 21/12/2026)
+    || (C.octava_navidad && ref.t==='Navidad' && ref.oct && ref.g!=='Solemnidad' ? C.octava_navidad : null);
   if(!t) return null;
   const k = hora==='laudes' ? t.laudes : (t[primeras?'visperas1':'visperas2'] || t.visperas);
   const H = k && GH.himnos[k]; if(!H) return null;
@@ -243,7 +245,11 @@ function armar(hora, fecha, region){
   // Himno de un común: los otros del común, como opciones (la elección vale mientras se mira ese día)
   const OH=(P._himnos||[]).map((n,i)=>({id:hora+'~'+(i+1), n, lang:'es', est:(L.himnos[n]||[]).map(e=>e.split('\n')), amen:''}));
   // Himno latino recitado (base/himnos/latinos.yaml): del común, si el himno en español es del común; si no, del tiempo
-  const HL=X.himnosLatinos(hora, hoy, {hs:L.latinos, comun:P._comunLat, primeras, greg:HG&&HG.n});
+  const HL0=X.himnosLatinos(hora, hoy, {hs:L.latinos, comun:P._comunLat, primeras, greg:HG&&HG.n});
+  // Mismo texto latino que el gregoriano: va uno solo, el gregoriano (que también se recita; Juana, 21/12/2026)
+  const palabras=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/[^a-z]+/g,' ').trim();
+  const latG=HG && palabras(HG.rec.map(r=>r.pares.map(p=>Array.isArray(p)?p[0]:String(p).split(' = ')[0]).join(' ')).join(' '));
+  const HL=HL0.filter(h=>!latG || palabras(h.est.flat().join(' ')+' '+(h.amen||''))!==latG);
   // primero: cuando el oficio se canta, el gregoriano abre como primera opción (san Juan; Juana, 21/12/2026); la elección vale ese día
   S.push({k:'himno', es:true, efimera:OH.length>0||!!(HG&&HG.primero), ...(HG&&HG.primero?{defCantado:'greg'}:{}), opciones:[{id:hora, n:P.himno, lang:'es', est:H.map(e=>e.split('\n')), amen:''}].concat(OH, HG?[HG]:[], HL)});
 
