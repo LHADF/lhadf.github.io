@@ -630,9 +630,9 @@ test('himnos gregorianos de Laudes y Vísperas: opción después del himno en es
   assert.equal(hg(LA, '2027-12-27'), 'Exsúltet orbis gáudiis');
   assert.equal(hg(VI, '2027-12-29'), '');
   assert.equal(hg(LA, '2028-01-01'), 'O gloriósa Vírginum');
-  // mismo texto latino que el gregoriano: va uno solo (Rerum Deus); con otro texto (A solis ortus, versión de la Liturgia de las Horas), los dos
+  // el mismo himno que el gregoriano (aunque el texto latino difiera): va solo el de la partitura
   assert.ok(!VI.armar('2027-01-16','ARG').secciones.find(s => s.k === 'himno').opciones.some(o => /recitado/.test(o.n)));
-  assert.ok(LA.armar('2027-12-29','ARG').secciones.find(s => s.k === 'himno').opciones.some(o => /recitado/.test(o.n)));
+  assert.ok(!LA.armar('2027-12-29','ARG').secciones.find(s => s.k === 'himno').opciones.some(o => /recitado/.test(o.n)));
   { const h = LA.armar('2027-12-27', 'ARG').secciones.find(s => s.k === 'himno');   // cantado, el gregoriano primero; la elección vale ese día
     assert.equal(h.defCantado, 'greg'); assert.ok(h.efimera); }
   assert.equal(LA.armar('2026-11-15', 'ARG').secciones.find(s => s.k === 'himno').defCantado, undefined);
@@ -772,7 +772,7 @@ test('himnos latinos: opción recitada después del español y del gregoriano, d
   assert.equal(n(VI, '2027-04-06'), 'Ad cenam Agni próvidi / O rex ætérne, Dómine');    // ferias de Pascua: «si se prefiere»
   assert.equal(n(VI, '2027-04-01'), 'Ad cenam Agni próvidi');                           // Octava
   assert.equal(n(LA, '2027-05-08'), 'Optátus votis ómnium');                            // después de la Ascensión
-  assert.equal(n(VI, '2027-05-15'), 'Veni, creátor Spíritus (recitado)');               // I Vísperas de Pentecostés, con el gregoriano
+  assert.equal(n(VI, '2027-05-15'), '');                                                // I Vísperas de Pentecostés: el mismo himno que el gregoriano, va solo ese
   // segunda etapa: Tiempo Ordinario (semana del salterio y día), solemnidades del Señor y propios de santos
   assert.equal(n(LA, '2026-11-20'), 'Ætérna cæli glória');                              // viernes, semana I/III
   assert.equal(n(W.Oficio, '2027-06-27'), 'Dies ætásque céteris (de día) / Primo diérum ómnium (de noche)');
@@ -785,7 +785,7 @@ test('himnos latinos: opción recitada después del español y del gregoriano, d
   assert.equal(n(LA, '2026-11-10'), 'Doctor ætérnus cóleris piúsque');                 // San León Magno: del común de doctores
   // Completas: del tiempo (Cuaresma, según la semana)
   const nc = f => CP.armar(f, '').secciones.find(s => s.k === 'himno').opciones.filter(o => o.lat).map(o => o.n).join(' / ');
-  assert.equal(nc('2027-02-15'), 'Te lucis ante términum (recitado)');
+  assert.equal(nc('2027-02-15'), '');                                   // el mismo que el gregoriano del día: va solo ese
   assert.equal(nc('2027-02-22'), 'Christe, qui, splendor et dies');
   // comunes: pastores (papa), mártir (una santa), difuntos (una difunta o varios)
   const p = lat(VI, '2027-10-11')[0];

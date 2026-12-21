@@ -1056,8 +1056,9 @@ function himnosLatinos(hora, ref, o){
     const v=(c && h.variantes && h.variantes[c]) || {};
     const est=h.estrofas.map((e,i)=>v[i]||e);
     const tit = v[0] ? v[0][0][0].replace(/[,;:.]+$/,'') : h.titulo;   // si cambia la primera estrofa («Beáta martyr»), su primer verso
+    if(o.greg && norm(o.greg)===norm(tit)) continue;   // el mismo himno que el gregoriano del día: va solo el de la partitura, que también se recita (Juana, 21/12/2026)
     const rot = hora==='oficio' && Object.keys(C.rotulos||{}).find(r=>(C.rotulos[r]||[]).includes(k));
-    out.push({id:'lat'+(out.length?out.length+1:''), n:tit+(rot?' ('+rot+')':'')+(SUF[c]||'')+(o.greg && norm(o.greg)===norm(tit) ? ' (recitado)' : ''), lang:'la', lat:true,
+    out.push({id:'lat'+(out.length?out.length+1:''), n:tit+(rot?' ('+rot+')':'')+(SUF[c]||''), lang:'la', lat:true,
               est:est.map(e=>e.map(p=>p[0])), lit:est.map(e=>e.map(p=>p[1])), amen:h.amen?'Amen.':'', rub:k==='qui-lacrimatus-lazarum'?RUB_LAZARO:''});
   }
   return out;

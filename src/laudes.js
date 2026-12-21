@@ -245,11 +245,8 @@ function armar(hora, fecha, region){
   // Himno de un común: los otros del común, como opciones (la elección vale mientras se mira ese día)
   const OH=(P._himnos||[]).map((n,i)=>({id:hora+'~'+(i+1), n, lang:'es', est:(L.himnos[n]||[]).map(e=>e.split('\n')), amen:''}));
   // Himno latino recitado (base/himnos/latinos.yaml): del común, si el himno en español es del común; si no, del tiempo
-  const HL0=X.himnosLatinos(hora, hoy, {hs:L.latinos, comun:P._comunLat, primeras, greg:HG&&HG.n});
-  // Mismo texto latino que el gregoriano: va uno solo, el gregoriano (que también se recita; Juana, 21/12/2026)
-  const palabras=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/[^a-z]+/g,' ').trim();
-  const latG=HG && palabras(HG.rec.map(r=>r.pares.map(p=>Array.isArray(p)?p[0]:String(p).split(' = ')[0]).join(' ')).join(' '));
-  const HL=HL0.filter(h=>!latG || palabras(h.est.flat().join(' ')+' '+(h.amen||''))!==latG);
+  // El mismo himno que el gregoriano del día (mismo título) no va como latino recitado: queda el de la partitura (Juana, 21/12/2026)
+  const HL=X.himnosLatinos(hora, hoy, {hs:L.latinos, comun:P._comunLat, primeras, greg:HG&&HG.n});
   // primero: cuando el oficio se canta, el gregoriano abre como primera opción (san Juan; Juana, 21/12/2026); la elección vale ese día
   S.push({k:'himno', es:true, efimera:OH.length>0||!!(HG&&HG.primero), ...(HG&&HG.primero?{defCantado:'greg'}:{}), opciones:[{id:hora, n:P.himno, lang:'es', est:H.map(e=>e.split('\n')), amen:''}].concat(OH, HG?[HG]:[], HL)});
 
