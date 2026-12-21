@@ -180,7 +180,7 @@ function himnoGregoriano(hora, ref, primeras, GH){
   const k = hora==='laudes' ? t.laudes : (t[primeras?'visperas1':'visperas2'] || t.visperas);
   const H = k && GH.himnos[k]; if(!H) return null;
   const ult=H.estrofas.length-1;
-  return {id:'greg', n:H.titulo, lang:'la', gabc:H.gabc, glosa:H.estrofas.flat(2).concat([H.amen]), ...(H.rubrica?{rubGreg:H.rubrica}:{}),
+  return {id:'greg', n:H.titulo, lang:'la', gabc:H.gabc, ...(t.primero?{primero:true}:{}), glosa:H.estrofas.flat(2).concat([H.amen]), ...(H.rubrica?{rubGreg:H.rubrica}:{}),
           rec:H.estrofas.map((e,i)=>{ const vs=i===ult?e.concat([[H.amen]]):e; return {rol:'', todos:false, pares:vs.flat(), versos:vs}; })};
 }
 
@@ -244,7 +244,8 @@ function armar(hora, fecha, region){
   const OH=(P._himnos||[]).map((n,i)=>({id:hora+'~'+(i+1), n, lang:'es', est:(L.himnos[n]||[]).map(e=>e.split('\n')), amen:''}));
   // Himno latino recitado (base/himnos/latinos.yaml): del común, si el himno en español es del común; si no, del tiempo
   const HL=X.himnosLatinos(hora, hoy, {hs:L.latinos, comun:P._comunLat, primeras, greg:HG&&HG.n});
-  S.push({k:'himno', es:true, efimera:OH.length>0, opciones:[{id:hora, n:P.himno, lang:'es', est:H.map(e=>e.split('\n')), amen:''}].concat(OH, HG?[HG]:[], HL)});
+  // primero: cuando el oficio se canta, el gregoriano abre como primera opción (san Juan; Juana, 21/12/2026); la elección vale ese día
+  S.push({k:'himno', es:true, efimera:OH.length>0||!!(HG&&HG.primero), ...(HG&&HG.primero?{defCantado:'greg'}:{}), opciones:[{id:hora, n:P.himno, lang:'es', est:H.map(e=>e.split('\n')), amen:''}].concat(OH, HG?[HG]:[], HL)});
 
   sec('salmodia','Salmodia');
   (P.salmodia||[]).forEach((g,gi)=>{

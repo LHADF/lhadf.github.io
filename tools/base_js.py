@@ -389,8 +389,8 @@ def himnos_gregorianos(hora):
     C = H['cuando']
     M = {k: v for k, v in C['marianas'].items() if k != 'nombres'}
     tablas = [*C['ordinario'].values(), C['adviento'], *C['celebraciones'].values(), M]
-    usados = {v for t in tablas for k, v in t.items() if (k == 'laudes') == (hora == 'laudes')}
-    for v in {v for t in tablas for v in t.values()}: assert v in H['himnos'], f'himnos.yaml: falta el himno «{v}»'
+    usados = {v for t in tablas for k, v in t.items() if isinstance(v, str) and (k == 'laudes') == (hora == 'laudes')}
+    for v in {v for t in tablas for v in t.values() if isinstance(v, str)}: assert v in H['himnos'], f'himnos.yaml: falta el himno «{v}»'
     himnos = {k: {'titulo': h['titulo'], 'gabc': gabc(h['partitura']), 'estrofas': [[pares(v) for v in e] for e in h['estrofas']],
                   'amen': pares([h['amen']])[0], **({'rubrica': h['rubrica']} if h.get('rubrica') else {})} for k, h in H['himnos'].items() if k in usados}
     return {'cuando': C, 'himnos': himnos}

@@ -623,7 +623,10 @@ test('himnos gregorianos de Laudes y Vísperas: opción después del himno en es
   assert.equal(hg(LA, '2027-02-02'), '');                               // Presentación del Señor: no
   assert.equal(hg(LA, '2027-12-27'), 'Exsúltet orbis gáudiis');         // San Juan, apóstol y evangelista
   assert.equal(hg(VI, '2027-12-27'), 'Exsúltet orbis gáudiis');
-  assert.equal(hg(VI, '2027-12-26'), '');                               // fiesta: sin I Vísperas
+  assert.equal(hg(VI, '2027-12-26'), 'Exsúltet orbis gáudiis');         // solemnidad en ADF: I Vísperas
+  { const h = LA.armar('2027-12-27', 'ARG').secciones.find(s => s.k === 'himno');   // cantado, el gregoriano primero; la elección vale ese día
+    assert.equal(h.defCantado, 'greg'); assert.ok(h.efimera); }
+  assert.equal(LA.armar('2026-11-15', 'ARG').secciones.find(s => s.k === 'himno').defCantado, undefined);
 });
 
 test('himnos gregorianos: latín con i y tildes; la traducción por frases cubre la partitura', () => {

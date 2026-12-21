@@ -15,13 +15,13 @@ cuando:
     semanas_2_4: {visperas1: rerum-deus-fons-omnium, laudes: ecce-iam-noctis, visperas2: o-lux-beata-trinitas}
   # Domingos de Adviento (I y II Vísperas)
   adviento: {visperas: creator-alme-siderum, laudes: en-clara-vox}
-  # Celebraciones, por su nombre en el Ordo (I y II Vísperas)
+  # Celebraciones, por su nombre en el Ordo (I y II Vísperas). primero: cuando el oficio se canta, el gregoriano es la primera opción
   celebraciones:
     Nuestro Señor Jesucristo, Rey del Universo: {visperas: te-saeculorum-principem}
     Domingo de Pentecostés: {visperas: veni-creator-spiritus}
     Natividad del Señor: {visperas: iesu-redemptor-omnium}
     Anunciación del Señor: {visperas2: ave-maris-stella}   # como en la Liturgia de las Horas latina (II Vísperas)
-    San Juan, apóstol y evangelista: {laudes: exsultet-orbis-gaudiis, visperas2: exsultet-orbis-gaudiis}   # Juana, 21/12/2026 (fiesta: sin I Vísperas)
+    San Juan, apóstol y evangelista: {laudes: exsultet-orbis-gaudiis, visperas: exsultet-orbis-gaudiis, primero: true}   # Juana, 21/12/2026 (solemnidad en ADF: I y II Vísperas)
   # Fiestas y solemnidades de la Virgen María (grado Fiesta o Solemnidad y nombre que empieza como dice «nombres»):
   # O gloriósa Vírginum en Laudes, Ave maris stella en Vísperas (también las I). Van como opción aunque haya himno propio.
   marianas:

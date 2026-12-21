@@ -706,14 +706,15 @@ function deslizarElegidos(raiz){
 function elegida(sec, clave, def){ const id=S[clave][sec.opciones[0].id]; return sec.opciones.find(o=>o.id===id)||def; }
 function himnoHTML(sec){
   const ops=sec.opciones;
-  const def= sec.def ? (ops.find(o=>o.id===sec.def)||ops[0]) : sec.es ? ops[0] : (ops.find(o=>o.lang===(S.lengua==='es'?VES():'la')) || ops[0]);
+  const dc=sec.defCantado && CANTA() && ops.find(o=>o.id===sec.defCantado);   // cantado: el gregoriano primero (san Juan)
+  const def= dc || (sec.def ? (ops.find(o=>o.id===sec.def)||ops[0]) : sec.es ? ops[0] : (ops.find(o=>o.lang===(S.lengua==='es'?VES():'la')) || ops[0]));
   // efímera (domingos y solemnidades): la elección vale solo mientras se mira ese día
   // El latín (recitado, «lat…») y el gregoriano («greg») se recuerdan para todos los días que los tienen, también en los
   // que la elección es efímera; si el día no tiene el segundo latino elegido, el primero.
   const mem=S.himno[ops[0].id], recordada=/^(lat|greg)/.test(mem||'') && (ops.find(x=>x.id===mem) || (/^lat/.test(mem) && ops.find(x=>x.id==='lat')));
   const o= sec.efimera ? (ops.find(x=>x.id===(S._marDia||{})['h:'+ops[0].id])||recordada||def) : (recordada||elegida(sec,'himno',def));
   let h='';
-  if(ops.length>1 && !sec.sinBotones) h+=botonesHTML('himno', ops[0].id, ops, o, sec.efimera, 'Himno');
+  if(ops.length>1 && !sec.sinBotones) h+=botonesHTML('himno', ops[0].id, dc ? [dc, ...ops.filter(x=>x!==dc)] : ops, o, sec.efimera, 'Himno');
   // Himno latino recitado: cada verso con su traducción literal debajo (si la traducción está activa)
   if(o.lat){
     const gl=t=>S.trad?`<span class="gl">${esc(t)}</span>`:'', num=o.est.length>1 && o.num!==false;
