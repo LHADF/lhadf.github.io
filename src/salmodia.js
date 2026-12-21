@@ -483,21 +483,35 @@ function gabcMitad(h, marcas){
   });
   return out.trim();
 }
-function gabcVerso(pv, marcas){
+// renglones: cada mitad (flexa, metro, cadencia) en su propio tetragrama (Juana, 21/12/2026, en prueba). El corte es «(Z)»:
+// sin justificar (el pentagrama sigue vacío hasta el final, como en los himnos) y con el custos de la nota que sigue.
+function gabcVerso(pv, marcas, renglones){
   if(!pv) return '';
+  const Z=renglones?' (Z)':'';
   let s='';
-  if(pv.flex) s+=gabcMitad(pv.flex,marcas)+' †(,) ';
-  if(pv.med) s+=gabcMitad(pv.med,marcas)+' *(:) ';
+  if(pv.flex) s+=gabcMitad(pv.flex,marcas)+' †(,)'+Z+' ';
+  if(pv.med) s+=gabcMitad(pv.med,marcas)+' *(:)'+Z+' ';
   return s+gabcMitad(pv.ter,marcas)+' (::)';
+}
+// La primera nota que se canta en un verso pautado (para el custos)
+function primeraNota(pv){
+  const h=pv && (pv.flex||pv.med||pv.ter), r=h && h.res && h.res.find(Boolean);
+  const m=r && /[a-m]/i.exec(String(r.nota)); return m ? m[0].toLowerCase() : '';
 }
 // versos: los que van en la partitura. op: {entonarTodos: entonación en cada verso (cánticos evangélicos),
 // marcas: negrita y cursiva en la letra, desde: índice del primer verso, entonarEn: el verso con la entonación (0; 1 si el
-// primero es solo la segunda mitad, por una antífona con †)}
+// primero es solo la segunda mitad, por una antífona con †), renglones: cada mitad en su tetragrama, siguiente: el verso que
+// sigue a la partitura (pautado), para el custos del final}
+// Custos (Juana, 21/12/2026): indica la nota real que viene después. Dentro de la partitura lo pone Exsurge en cada corte; al
+// final, el de la primera nota del verso siguiente: en los salmos, la cuerda (los demás versos van sin entonación); en los
+// cánticos evangélicos, el comienzo de la entonación (se entona en cada verso).
 function gabcSalmo(versos, cod, lang, op){
   op=op||{};
   const T=tono(cod); if(!T) return '';
+  const ent=i=>!!op.entonarTodos || (op.desde||0)+i===(op.entonarEn||0);
   let g='('+T.clef+') ';
-  versos.forEach((v,i)=>{ const pv=pautarVerso(v,cod,lang, op.entonarTodos || (op.desde||0)+i===(op.entonarEn||0)); g+=(i?' ':'')+gabcVerso(pv, !!op.marcas); });
+  versos.forEach((v,i)=>{ const pv=pautarVerso(v,cod,lang, ent(i)); g+=(i?(op.renglones?' (Z) ':' '):'')+gabcVerso(pv, !!op.marcas, !!op.renglones); });
+  if(op.renglones && op.siguiente){ const n=primeraNota(pautarVerso(op.siguiente,cod,lang, ent(versos.length))); if(n) g+=' ('+n+'+)'; }
   return g;
 }
 

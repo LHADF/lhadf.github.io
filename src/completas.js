@@ -497,9 +497,17 @@ function gruposDe(ls){
   if(n<3) return [n];
   if(n===6 && TRES_PRIMEROS.some(r=>r.test(ls[0]))) return [3,3];
   if(n%2===0) return Array(n/2).fill(2);
-  const pares=Array((n-3)/2).fill(2);
-  if(n>=5 && FUERTE.test(ls[2]) && !FUERTE.test(ls[n-4])) return [3, ...pares];
-  return [...pares, 3];
+  // Estrofa impar: el grupo de tres va donde no corte una oración (Juana, 21/12/2026). Se prueban todos los lugares, del
+  // último hacia el primero, y se queda el que deja menos puntos fuertes dentro de un grupo; un punto al final de la flexa
+  // (que separaría la flexa del metro y la cadencia) pesa doble. A igual peso, el grupo de tres al final, como antes.
+  // «…ignoran. / Ante ellos…» (Is 42), «…reyes de Canaán. / Y dio su tierra…» (Sal 134), «…contra los buenos? / Cuando…» (Sal 10).
+  const m=(n-3)/2; let mejor=null, min=Infinity;
+  for(let k=m; k>=0; k--){
+    const g=[...Array(k).fill(2), 3, ...Array(m-k).fill(2)]; let p=0, i=0;
+    for(const t of g){ for(let j=i; j<i+t-1; j++) if(FUERTE.test(ls[j])) p+= t===3 && j===i ? 2 : 1; i+=t; }
+    if(p<min){ min=p; mejor=g; }
+  }
+  return mejor;
 }
 function verso(g){
   if(g.length===1) return g[0];

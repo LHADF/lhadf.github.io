@@ -352,3 +352,24 @@ test('mediante de un acento: la aguda final en lo mínimo (Juana, 13/12/2026)', 
   assert.equal(acentoMetro('y no hay bienestar'), 'bie');
   assert.equal(acentoMetro('Te doy gracias, Señor'), 'ñor');     // aguda de dos tras postónica: sigue en la aguda
 });
+
+test('estrofa impar: el grupo de tres no corta una oración (Juana, 21/12/2026)', () => {
+  const v = id => X.versosDe(SALMOS[id].texto).versos;
+  assert.ok(v('cantico-is-42-10-16').includes('conduciré a los ciegos † por el camino que no conocen, * los guiaré por senderos que ignoran.'));
+  assert.ok(v('cantico-is-42-10-16').includes('Ante ellos convertiré la tiniebla en luz, * lo escabroso en llano.»'));
+  const s134 = Object.keys(SALMOS).find(k => /^salmo-134-1-12$/.test(k));
+  if (s134) assert.ok(v(s134).includes('a Sijón, rey de los amorreos; † a Hog, rey de Basán, * y a todos los reyes de Canaán.'));
+  // por defecto, el grupo de tres sigue al final
+  assert.equal(JSON.stringify(X.versosDe(['uno,\ndos,\ntres,\ncuatro,\ncinco.']).versos), JSON.stringify(['uno, * dos,', 'tres, † cuatro, * cinco.']));
+});
+
+test('partitura del primer verso: cada mitad en su tetragrama y custos de la nota que sigue (Juana, 21/12/2026)', () => {
+  const g = S.gabcSalmo(['Señor, tú has sido nuestro refugio * de generación en generación.'], '8G', 'es',
+    { renglones: true, siguiente: 'Antes que naciesen los montes † o fuera engendrado el orbe de la tierra, * desde siempre y por siempre tú eres Dios.' });
+  assert.ok(/\*\(:\) \(Z\) de\(j\)/.test(g));
+  assert.ok(/\(::\) \(j\+\)$/.test(g));                                   // salmo: el verso siguiente, en la cuerda
+  const f = S.gabcSalmo(['Antes que naciesen los montes † o fuera engendrado el orbe de la tierra, * desde siempre y por siempre tú eres Dios.'], '8G', 'es', { renglones: true });
+  assert.ok(/†\(,\) \(Z\) .*\*\(:\) \(Z\) /.test(f) && !/\+\)/.test(f));   // flexa en su tetragrama; sin verso siguiente, sin custos
+  const c = S.gabcSalmo(['Magníficat * ánima mea Dóminum,'], '8G', 'la', { entonarTodos: true, renglones: true, siguiente: 'et exsultávit spíritus meus * in Deo salvatóre meo,' });
+  assert.ok(/\(::\) \(g\+\)$/.test(c));                                   // cántico evangélico: el comienzo de la entonación
+});
