@@ -3,6 +3,7 @@
 # Traducción interlineal por frases breves, en el orden del latín: un par «latín = español» por frase. Se tomó, en lo posible,
 # la de la «Liturgia de las Horas Dominical» de ADF (y, para el Veni Creator y el Creator alme, la de sus hojas de ADF);
 # En clara vox, Te sæculórum Príncipem y Iesu Redémptor ómnium: traducción propia.
+# Exsúltet orbis gáudiis: traducción de Juana (21/12/2026).
 # estrofas: una lista por estrofa; en cada estrofa, una lista por verso (así se parte la versión recitada); en cada verso, los pares.
 # La prueba verifica que las palabras latinas de los pares sean exactamente las de la partitura.
 
@@ -20,6 +21,7 @@ cuando:
     Domingo de Pentecostés: {visperas: veni-creator-spiritus}
     Natividad del Señor: {visperas: iesu-redemptor-omnium}
     Anunciación del Señor: {visperas2: ave-maris-stella}   # como en la Liturgia de las Horas latina (II Vísperas)
+    San Juan, apóstol y evangelista: {laudes: exsultet-orbis-gaudiis, visperas2: exsultet-orbis-gaudiis}   # Juana, 21/12/2026 (fiesta: sin I Vísperas)
   # Fiestas y solemnidades de la Virgen María (grado Fiesta o Solemnidad y nombre que empieza como dice «nombres»):
   # O gloriósa Vírginum en Laudes, Ave maris stella en Vísperas (también las I). Van como opción aunque haya himno propio.
   marianas:
@@ -677,4 +679,45 @@ himnos:
       - - Spirítui Sancto, = al Espíritu Santo;
       - - Tribus = a los tres
         - honor unus. = un solo honor.
+    amen: Amen. = Amén.
+
+  exsultet-orbis-gaudiis:
+    titulo: Exsúltet orbis gáudiis
+    partitura: exsultet-orbis-gaudiis.gabc
+    fuente: The Liber Usualis, 1961, p. 420 (transcripción de Andrew Hinkley, GregoBase); traducción de Juana
+    estrofas:
+    - - - Exsúltet orbis gáudiis, = Exulte el orbe de gozo,
+      - - Cælum resúltet = cante el cielo
+        - 'láudibus: = en alabanzas:'
+      - - Apostolórum glóriam = de los apóstoles la gloria
+      - - Tellus = la tierra
+        - et astra cóncinunt. = y los astros cantan.
+    - - - Vos sæculórum iúdices, = Vosotros, jueces de los siglos,
+      - - Et vera mundi = y del mundo
+        - 'lúmina: = verdaderas luminarias:'
+      - - Votis precámur córdium, = con votos de corazón os rogamos.
+      - - Audíte voces súpplicum. = Oíd la voz suplicante.
+    - - - Qui templa = Vosotros que las moradas
+        - cæli cláuditis, = del cielo cerráis,
+      - - Serásque verbo sólvitis, = y sus cerrojos con la palabra soltáis,
+      - - Nos a reátu = a nosotros de la culpa,
+        - nóxios = culpables,
+      - - Solvi iubéte, = mandad que librados seamos,
+        - quǽsumus. = os rogamos.
+    - - - Præcépta quorum prótinus = Vosotros, a cuyo mandato al punto
+      - - Languor salúsque séntiunt, = obedecen dolencia y salud,
+      - - Sanáte mentes lánguidas, = sanad las almas enfermas,
+      - - Augéte nos virtútibus. = colmadnos de virtudes.
+    - - - Ut cum redíbit = Para que al volver
+        - árbiter = como juez
+      - - In fine Christus sǽculi, = Cristo, al fin del mundo,
+      - - Nos sempitérni gáudii = a nosotros del gozo sempiterno
+      - - Concédat esse cómpotes. = ser partícipes conceda.
+    - - - Iesu, = Jesús,
+        - tibi sit glória, = a ti la gloria,
+      - - Qui natus es = que naciste
+        - de Vírgine, = de la Virgen,
+      - - Cum Patre = con el Padre
+        - et almo Spíritu, = y el Santo Espíritu,
+      - - In sempitérna sǽcula. = por los siglos eternos.
     amen: Amen. = Amén.

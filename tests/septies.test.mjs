@@ -621,13 +621,16 @@ test('himnos gregorianos de Laudes y Vísperas: opción después del himno en es
   assert.equal(hg(VI, '2026-03-25'), 'Ave maris stella');               // Anunciación: II Vísperas
   assert.equal(hg(LA, '2026-03-25'), '');
   assert.equal(hg(LA, '2027-02-02'), '');                               // Presentación del Señor: no
+  assert.equal(hg(LA, '2027-12-27'), 'Exsúltet orbis gáudiis');         // San Juan, apóstol y evangelista
+  assert.equal(hg(VI, '2027-12-27'), 'Exsúltet orbis gáudiis');
+  assert.equal(hg(VI, '2027-12-26'), '');                               // fiesta: sin I Vísperas
 });
 
 test('himnos gregorianos: latín con i y tildes; la traducción por frases cubre la partitura', () => {
   const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-zæœ]/g, '');
   const pal = g => g.split('%%')[1].replace(/\([^)]*\)/g, '').replace(/<[^>]+>|\[[^\]]*\]|[{}]/g, '').split(/\s+/).map(norm).filter(Boolean).join(' ');
   const H = { ...LD.gregoriano.himnos.himnos, ...ctx.window.VISPERAS.gregoriano.himnos.himnos };
-  assert.equal(Object.keys(H).length, 13);
+  assert.equal(Object.keys(H).length, 14);
   for (const [k, h] of Object.entries(H)) {
     const pares = h.estrofas.flat(2).concat([h.amen]);
     assert.equal(pares.flatMap(p => p[0].split(/\s+/)).map(norm).join(' '), pal(h.gabc), k);
