@@ -72,6 +72,34 @@ angelus:
           todos: true
           cortes: [5, 1]
           texto: 'Et cum frátribus nostris = Y con nuestros hermanos | abséntibus. = ausentes. | Amen. = Amén.'
+  # Versión en español: solo cuando el idioma es español (no es la traducción interlineal). Cada parte: renglones.
+  # Oración: la de Juana (21/12/2026); lo demás, el texto español de siempre.
+  espanol:
+    - partes:
+        - {rol: V, texto: [El ángel del Señor anunció a María.]}
+        - {rol: R, todos: true, texto: [Y concibió por obra y gracia del Espíritu Santo.]}
+    - partes:
+        - texto: ['Dios te salve, María, llena eres de gracia,', el Señor es contigo., 'Bendita tú eres entre todas las mujeres,', 'y bendito es el fruto de tu vientre, Jesús.']
+        - todos: true
+          texto: ['Santa María, Madre de Dios,', 'ruega por nosotros, pecadores,', ahora y en la hora de nuestra muerte., Amén.]
+    - partes:
+        - {rol: V, texto: [He aquí la esclava del Señor.]}
+        - {rol: R, todos: true, texto: [Hágase en mí según tu palabra.]}
+        - texto: ['Dios te salve, María…']
+    - partes:
+        - {rol: V, texto: [Y el Verbo se hizo carne.]}
+        - {rol: R, todos: true, texto: [Y habitó entre nosotros.]}
+        - texto: ['Dios te salve, María…']
+    - partes:
+        - {rol: V, texto: ['Ruega por nosotros, santa Madre de Dios.']}
+        - {rol: R, todos: true, texto: [Para que seamos dignos de alcanzar las promesas de Cristo.]}
+    - partes:
+        - texto: [Oremos.]
+        - texto: ['Infunde, Señor, tu gracia en nuestras almas', 'para que, los que por el anuncio del ángel', 'hemos conocido la encarnación de tu Hijo Jesucristo,', por su Pasión y su Cruz, seamos llevados a la gloria de la Resurrección., Por el mismo Cristo nuestro Señor.]
+        - {rol: R, todos: true, texto: [Amén.]}
+    - partes: &divinum_es
+        - {rol: V, texto: [El auxilio divino permanezca siempre con nosotros.]}
+        - {rol: R, todos: true, texto: [Y con nuestros hermanos ausentes. Amén.]}
 regina_caeli:
   titulo: Regína cæli
   rubrica: En el tiempo pascual, en lugar del Ángelus.
@@ -110,3 +138,17 @@ regina_caeli:
           cortes: [1]
           texto: 'Amen. = Amén.'
     - partes: *divinum
+  espanol:
+    - partes:
+        - {rol: V, texto: ['Reina del cielo, alégrate; aleluia.']}
+        - {rol: R, todos: true, texto: ['Porque el que mereciste llevar en tu seno; aleluia.']}
+        - {rol: V, texto: ['Ha resucitado, según predijo; aleluia.']}
+        - {rol: R, todos: true, texto: ['Ruega por nosotros a Dios; aleluia.']}
+    - partes:
+        - {rol: V, texto: ['Gózate y alégrate, Virgen María; aleluia.']}
+        - {rol: R, todos: true, texto: ['Porque verdaderamente ha resucitado el Señor; aleluia.']}
+    - partes:
+        - texto: [Oremos.]
+        - texto: ['Oh Dios, que por la resurrección de tu Hijo,', 'nuestro Señor Jesucristo,', 'te has dignado alegrar al mundo,', 'concédenos que, por su Madre, la Virgen María,', alcancemos los gozos de la vida eterna., Por el mismo Cristo nuestro Señor.]
+        - {rol: R, todos: true, texto: [Amén.]}
+    - partes: *divinum_es

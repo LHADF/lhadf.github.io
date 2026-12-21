@@ -766,7 +766,7 @@ function oracionOficioHTML(k){
 // Ángelus (en el tiempo pascual, Regína cæli), desde el inicio, debajo de las horas (Juana, 20/12/2026;
 // base/ordinario/angelus.yaml). Se abre como una hora (barra con «Ángelus», volver y opciones). Cantado los domingos, fiestas
 // y solemnidades; los demás días, recitado; el botón lo cambia para ese día. Regína cæli solemne en solemnidades y domingos
-// de Pascua. Solo español: la traducción, sin partitura.
+// de Pascua. Solo español: la versión española (`espanol` en el YAML), sin partitura.
 const ANGELUS=r=>r && r.dia && r.dia.tiempo==='Tiempo pascual' ? 'regina_caeli' : 'angelus';
 const angFiesta=r=>CP.deIso(S.fecha).getDay()===0 || /Solemnidad|Fiesta/.test((r.dia&&r.dia.grado)||'');
 const angCanta=r=>S.angDia && S.angDia.f===S.fecha ? S.angDia.c : angFiesta(r);
@@ -776,10 +776,15 @@ function angelusHTML(){
   let h=`<p class="dia-h">${esc(r.dia.titulo)} · ${esc(r.dia.tiempo)}</p>`;
   if(!es) h+=`<div class="modo-canto${canta?'':' rec'}" role="group" aria-label="Cantado o recitado">${[[true,'Cantado'],[false,'Recitado']].map(([v,n])=>`<button data-act="angcanto" data-v="${v?'si':'no'}" aria-pressed="${canta===v}">${n}</button>`).join('')}</div>`;
   h+=`<p class="rub">${esc(A.rubrica)}</p>`;
+  if(es){   // solo español: la versión española (renglones), no la traducción interlineal (21/12/2026)
+    const t=S.trad; S.trad=false;
+    try{ A.espanol.forEach(b=>{ h+=recitadoHTML(b.partes.map(q=>({rol:q.rol||'', todos:!!q.todos, pares:q.texto.map(x=>[x,'']), versos:q.texto.length>1?q.texto.map(x=>[[x,'']]):null})), 'vr'); }); }
+    finally{ S.trad=t; }
+    return h;
+  }
   A.bloques.forEach(b=>{
     if(canta && b.gabc){ h+= sol && b.gabc_solemne ? partituraHTML(b.gabc_solemne, b.glosa_solemne) : partituraHTML(b.gabc, b.partes.flatMap(q=>q.texto), b.capitular!==false); return; }
-    h+=recitadoHTML(b.partes.map(q=>{ const ps=es ? q.texto.map(([a,t])=>[t,'']) : q.texto;
-      return {rol:q.rol||'', todos:!!q.todos, pares:ps, versos:es?null:CP._.enLineas(ps, q.cortes)}; }), 'vr');
+    h+=recitadoHTML(b.partes.map(q=>({rol:q.rol||'', todos:!!q.todos, pares:q.texto, versos:(v=>v&&v.length>1?v:null)(CP._.enLineas(q.texto, q.cortes))})), 'vr');   // un renglón: junto al ℣/℟
   });
   return h;
 }
