@@ -319,7 +319,7 @@ function marcas(s){ // ℣ ℟ * † ✠ en rojo
 /* ---------- Partituras (Exsurge, igual que el Cantoral) ---------- */
 let _id=0; const GAB=new Map();
 // sal: partitura de la salmodia (los acentos del modo van en 700, docs/diseno.md)
-function partituraHTML(gabc, glosa, drop=true, sal=false, lengua='la'){ const id='g'+(++_id); GAB.set(id,{gabc,glosa,drop}); return `<div class="partitura${sal?' sal-p':''}" lang="${lengua}" data-g="${id}"><p class="cargando">Preparando la partitura…</p></div>`; }
+function partituraHTML(gabc, glosa, drop=true, sal=false, lengua='la', himno=false){ const id='g'+(++_id); GAB.set(id,{gabc,glosa,drop,himno}); return `<div class="partitura${sal?' sal-p':''}" lang="${lengua}" data-g="${id}"><p class="cargando">Preparando la partitura…</p></div>`; }
 const cacheSvg=new Map();
 function svgDe(id, ancho, tam){ // tam: tamaño de la letra y de la traducción, en unidades de la partitura
   const it=GAB.get(id); if(!it) return Promise.reject();
@@ -729,7 +729,7 @@ function himnoHTML(sec){
   }
   // rubGreg: rúbrica del himno gregoriano (si la base la trae); cantado, arriba de la primera nota
   if(!CANTA() && o.rec) return h+(o.rubGreg?`<p class="rub">${esc(o.rubGreg)}</p>`:'')+recitadoHTML(o.rec,'estrofas');
-  if(S.canto && o.gabc) return h+partituraHTML(o.rubGreg ? o.gabc.replace(/(%%[\s\S]*?\)\s*)(\S)/, (m,a,b)=>a+'<alt>¶'+o.rubGreg+'</alt>'+b) : o.gabc, S.trad?o.glosa:null);
+  if(S.canto && o.gabc) return h+partituraHTML(o.rubGreg ? o.gabc.replace(/(%%[\s\S]*?\)\s*)(\S)/, (m,a,b)=>a+'<alt>¶'+o.rubGreg+'</alt>'+b) : o.gabc, S.trad?o.glosa:null, true, false, 'la', true);   // himno: al escucharlo, frase por frase (src/nota.js)
   // Traducción anclada: cada par se ubica en la línea donde aparece su primera palabra latina, en orden
   const glosaLineas=(est,pares)=>{
     const pos=[]; est.forEach((e,ie)=>e.forEach((l,il)=>l.split(/\s+/).forEach(w=>{ const n=normPal(w); if(n) pos.push({n,ie,il}); })));
