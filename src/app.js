@@ -774,6 +774,8 @@ const angCanta=r=>S.angDia && S.angDia.f===S.fecha ? S.angDia.c : angFiesta(r);
 function angelusHTML(){
   const r=R(), k=ANGELUS(r), A=window.BASE.angelus[k], es=SOLO_ES(), canta=!es && angCanta(r);
   const sol=k==='regina_caeli' && (CP.deIso(S.fecha).getDay()===0 || /Solemnidad/.test(r.dia.grado||''));
+  // donde toca el solemne se puede elegir el simple (razones pastorales; Juana, 22/12/2026), para ese día
+  const usaSol=sol && !(S.angSol && S.angSol.f===S.fecha && S.angSol.v==='simple');
   let h=`<p class="dia-h">${esc(r.dia.titulo)} · ${esc(r.dia.tiempo)}</p>`;
   if(!es) h+=`<div class="modo-canto${canta?'':' rec'}" role="group" aria-label="Cantado o recitado">${[[true,'Cantado'],[false,'Recitado']].map(([v,n])=>`<button data-act="angcanto" data-v="${v?'si':'no'}" aria-pressed="${canta===v}">${n}</button>`).join('')}</div>`;
   h+=`<p class="rub">${esc(A.rubrica)}</p>`;
@@ -784,7 +786,8 @@ function angelusHTML(){
     return h;
   }
   A.bloques.forEach(b=>{
-    if(canta && b.gabc){ h+= sol && b.gabc_solemne ? partituraHTML(b.gabc_solemne, b.glosa_solemne) : partituraHTML(b.gabc, b.partes.flatMap(q=>q.texto), b.capitular!==false); return; }
+    if(canta && b.gabc){ if(sol && b.gabc_solemne) h+=`<div class="opciones" role="group" aria-label="Tono del Regína cæli">${[['solemne','Solemne'],['simple','Simple']].map(([v,n])=>`<button data-act="angsol" data-v="${v}" aria-pressed="${(v==='solemne')===usaSol}">${n}</button>`).join('')}</div>`;
+      h+= usaSol && b.gabc_solemne ? partituraHTML(b.gabc_solemne, b.glosa_solemne) : partituraHTML(b.gabc, b.partes.flatMap(q=>q.texto), b.capitular!==false); return; }
     h+=recitadoHTML(b.partes.map(q=>({rol:q.rol||'', todos:!!q.todos, pares:q.texto, versos:(v=>v&&v.length>1?v:null)(CP._.enLineas(q.texto, q.cortes))})), 'vr');   // un renglón: junto al ℣/℟
   });
   return h;
@@ -1613,6 +1616,7 @@ document.addEventListener('click',e=>{
     case 'prep': S._prep=!S._prep; refrescarHoja(null, b); break;
     case 'angelus': S.hora='angelus'; S.vista='hora'; empujar('hora'); guardar(); render(); window.scrollTo(0,0); break;
     case 'angcanto': S.angDia={f:S.fecha, c:v==='si'}; cambio(); break;
+    case 'angsol': S.angSol={f:S.fecha, v}; cambio(); break;
     case 'oraciones': { const O=window.BASE.oraciones; hoja(O.titulo, `<div class="orof-b">${['preparatoria','conclusiva'].map(k=>`<h3>${esc(O[k].titulo)}</h3>${oracionOficioHTML(k)}`).join('')}</div>`); break; }
     case 'unirl': { const sigue=()=>{ S.unirLaudes=!S.unirLaudes; cargarDia(); cambio(); };
       if(!S.unirLaudes && !window.LAUDES){ toast('Cargando…'); cargarHora('laudes').then(sigue, ()=>toast('No se pudo cargar Laudes. Revisá la conexión.', 6000)); } else sigue(); break; }
