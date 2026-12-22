@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cervus · prueba</title>
+<title>Cervus · prueba 2</title>
 <meta name="robots" content="noindex">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Cervus · Liturgia de las Horas según el calendario ADF, con canto gregoriano">
@@ -3149,7 +3149,7 @@ window.Latin={hay, cargado, tieneDia, armar, mesDe};
 <script>/* ---------- La nota de la clave (en prueba, rama prueba-nota-clave; 22/12/2026) ----------
    Mantener apretada la clave de un tetragrama hace sonar la primera nota de ese renglón, para tomar la nota antes de cantar, y
    abre al lado un cartel chico con cinco controles en cruz: en el centro, escuchar o parar (toca desde ese renglón hasta el
-   final de la pieza); arriba y abajo, la altura, de a medio tono; a la izquierda y a la derecha, más lento y más rápido.
+   final de la pieza; en los himnos, hasta la primera pausa, y con otro toque sigue; las notas repetidas de la cuerda se abrevian); arriba y abajo, la altura, de a medio tono; a la izquierda y a la derecha, más lento y más rápido.
    El cartel queda abierto al soltar y se cierra al tocar afuera. Con la clave apretada, deslizar hacia arriba o hacia abajo
    también cambia la altura. La altura (S.notaAlt) y la velocidad (S.notaVel) valen para todas las piezas y se recuerdan.
 
@@ -3182,10 +3182,24 @@ const NotaClave=(()=>{
   }
   // velocidad: cada paso, un 12 %; el 0, 150 notas por minuto
   const TOPEV=6, vel=x=>Math.max(-TOPEV,Math.min(TOPEV,Math.round(+x||0))), factor=v=>Math.pow(1.12,vel(v)), pulso=v=>.4/factor(v);
+  // De la secuencia a los pasos que suenan: {h: altura o null (pausa), d: pulsos, luz: [[renglón, nota]…], liga}. Con «abrevia»,
+  // más de tres notas iguales seguidas (la cuerda del salmo) duran tres pulsos en total: se oye enseguida lo que cambia
+  const CUERDA=3;
+  function pasos(sec, abrevia){
+    const out=[];
+    for(let i=0;i<sec.length;){
+      const h=sec[i][0]; let j=i+1; if(h!=null) while(j<sec.length && sec[j][0]===h) j++;
+      const T=sec.slice(i,j), luz=T.map(x=>[x[2],x[3]]);
+      if(abrevia && h!=null && T.length>CUERDA) for(let k=0;k<CUERDA;k++) out.push({h, d:k===CUERDA-1?Math.max(1,T[T.length-1][1]):1, luz, liga:0});
+      else T.forEach((x,k)=>out.push({h, d:x[1], luz:h==null?[]:[luz[k]], liga:x[4]||0}));
+      i=j;
+    }
+    return out;
+  }
   const alt=x=>Math.max(-TOPE,Math.min(TOPE,Math.round(+x||0)));
   const real=(nota,cda,a)=>nota-cda+LA+alt(a);           // altura que suena
   const hz=n=>440*Math.pow(2,(n-69)/12);
-  return {vel, factor, pulso, TOPEV, cuerda, real, hz, alt, TOPE, LA, tetra:n=>TETRA[clase(n)], nombre:n=>REAL[clase(n)]};
+  return {pasos, vel, factor, pulso, TOPEV, cuerda, real, hz, alt, TOPE, LA, tetra:n=>TETRA[clase(n)], nombre:n=>REAL[clase(n)]};
 })();
 if(typeof module!=='undefined' && module.exports) module.exports=NotaClave;
 
@@ -3290,14 +3304,25 @@ function sonarBreve(n, ms=900){ clearTimeout(_breve); sonar(n); _breve=setTimeou
 /* Reproducción: un solo sonido que cambia de nota. Cada nota se agenda un instante antes, con el reloj del audio. */
 const TOCA={on:false, sec:null, i:0, t:0, timer:0, svg:null, cda:0, luz:[]};
 function apagarLuz(){ TOCA.luz.forEach(x=>x.classList.remove('suena')); TOCA.luz=[]; }
+// Pasos que se tocan desde un renglón (o desde un índice). En lo que no es himno, las notas repetidas de la cuerda se abrevian
+function pasosDe(p){
+  const sec=JSON.parse(p.svg.dataset.sec||'[]'), i=sec.findIndex(x=>x[2]>=p.renglon && x[0]!=null);
+  return i<0 ? [] : NotaClave.pasos(sec.slice(i), !p.himno);
+}
+function encender(luz){
+  apagarLuz(); const L=TOCA.svg ? TOCA.svg.querySelectorAll('g.chantLine') : [];
+  luz.forEach(([r,k])=>{ if(L[r]) TOCA.luz.push(...L[r].querySelectorAll(`use[source-index="${k}"]:not(.clave)`)); });
+  TOCA.luz.forEach(u=>u.classList.add('suena'));
+}
 function tocar(){
   const p=PANEL; if(!p.svg) return;
-  const sec=JSON.parse(p.svg.dataset.sec||'[]'), i=sec.findIndex(x=>x[2]>=p.renglon && x[0]!=null); if(i<0) return;
+  const sec=p.pasos||(p.pasos=pasosDe(p)); if(!sec.length) return;
+  const i=p.sigue||0;   // en un himno, la frase que sigue; en lo demás, el comienzo
   clearTimeout(_breve); callar();
   const c=sonidoCtx(); if(!c) return;
   Object.assign(TOCA,{on:true, sec, i, svg:p.svg, cda:p.cuerda});
   const empezar=()=>{ if(!TOCA.on || TOCA.sec!==sec) return; TOCA.t=c.currentTime+.06; tocarPaso(); };
-  sonar(NotaClave.real(sec[i][0],p.cuerda,S.notaAlt));
+  sonar(NotaClave.real(sec[i].h,p.cuerda,S.notaAlt));
   if(c.state==='running') empezar(); else c.resume().then(empezar,()=>parar());
   panelDibujar();
 }
@@ -3305,29 +3330,34 @@ function tocarPaso(){
   if(!TOCA.on) return;
   if(!TOCA.svg.isConnected){ cerrarPanel(); return; }
   const x=TOCA.sec[TOCA.i], c=NT.ctx, t=Math.max(TOCA.t,c.currentTime), g=NT.gan;
-  if(!x || !g){ parar(); return; }
-  const dur=x[1]*NotaClave.pulso(S.notaVel);
-  if(x[0]==null) g.gain.setTargetAtTime(0,t,.04);
+  if(!x || !g){ esperarFrase(0); return; }
+  if(x.h==null && PANEL.himno){ esperarFrase(TOCA.i+1); return; }   // himno: se detiene en cada pausa, aunque sea chica
+  if(x.h==null) g.gain.setTargetAtTime(0,t,.04);
   else {
-    if(!x[4]){   // se vuelve a articular: apenas, si la nota cambia; más, si se repite en otra sílaba
-      const ant=TOCA.sec[TOCA.i-1], igual=ant && ant[0]===x[0];
+    if(!x.liga){   // se vuelve a articular: apenas, si la nota cambia; más, si se repite en otra sílaba
+      const ant=TOCA.sec[TOCA.i-1], igual=ant && ant.h===x.h;
       if(igual) g.gain.setTargetAtTime(.07,Math.max(c.currentTime,t-.035),.012);
-      NT.osc.frequency.setTargetAtTime(NotaClave.hz(NotaClave.real(x[0],TOCA.cda,S.notaAlt)),t,.008);
+      NT.osc.frequency.setTargetAtTime(NotaClave.hz(NotaClave.real(x.h,TOCA.cda,S.notaAlt)),t,.008);
       g.gain.setTargetAtTime(.3,t,.02);
     }
-    const l=TOCA.svg.querySelectorAll('g.chantLine')[x[2]];
-    apagarLuz(); if(l){ TOCA.luz=[...l.querySelectorAll(`use[source-index="${x[3]}"]:not(.clave)`)]; TOCA.luz.forEach(u=>u.classList.add('suena')); }
+    encender(x.luz);
   }
-  TOCA.t=t+dur; TOCA.i++;
+  TOCA.t=t+x.d*NotaClave.pulso(S.notaVel); TOCA.i++;
   TOCA.timer=setTimeout(tocarPaso, Math.max(0,(TOCA.t-c.currentTime)*1000-45));
+}
+// Al terminar una frase del himno (o la pieza): calla y deja lista la que sigue, con su primera nota en rojo y en el cartel
+function esperarFrase(i){
+  parar(); const x=PANEL.pasos && PANEL.pasos[i]; if(!x || !PANEL.el) return;
+  PANEL.sigue=i; PANEL.nota=x.h; if(i) encender(x.luz); panelDibujar();
 }
 function parar(){ if(!TOCA.on) return; TOCA.on=false; clearTimeout(TOCA.timer); apagarLuz(); callar(); panelDibujar(); }
 
 /* Cartel con los controles en cruz. Va en la página (no fijo): se desplaza con la partitura. */
 const PANEL={el:null, svg:null, renglon:0, nota:0, cuerda:0, dice:0};
 const ICO_NT={
-  sube:'<path d="M6.5 14.5 12 9l5.5 5.5"/>', baja:'<path d="M6.5 9.5 12 15l5.5-5.5"/>',
-  lento:'<path d="M12 7l-5 5 5 5M18 7l-5 5 5 5"/>', rapido:'<path d="M12 7l5 5-5 5M6 7l5 5-5 5"/>',
+  // altura: sostenido y bemol; velocidad: las flechas del desplazamiento automático, acostadas (una, lento; tres, rápido)
+  sube:'<path d="M9.5 5v15M14.5 4v15M6.5 10.2l11-2.4M6.5 16.2l11-2.4"/>', baja:'<path d="M9 3.5v16c3.2-1.7 6.2-4 6.2-6.6 0-3-3.6-3.3-6.2-.9"/>',
+  lento:'<path d="M14.5 7l-5 5 5 5"/>', rapido:'<path d="M4.5 7l5 5-5 5M9.5 7l5 5-5 5M14.5 7l5 5-5 5"/>',
   tocar:'<path class="r" d="M8.5 5.8v12.4L18.5 12z"/>', parar:'<rect class="r" x="7" y="7" width="10" height="10" rx="1.5"/>'};
 const icoNT=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO_NT[k]}</svg>`;
 function abrirPanel(clave, g, svg){
@@ -3336,7 +3366,8 @@ function abrirPanel(clave, g, svg){
   v.innerHTML=`<p class="nota-t" role="status"></p><div class="nota-c">`
     +[['sube','Más agudo'],['lento','Más lento'],['tocar','Escuchar'],['rapido','Más rápido'],['baja','Más grave']].map(([k,t])=>`<button class="nota-b nota-${k}" data-nota-b="${k}" aria-label="${t}">${icoNT(k)}</button>`).join('')+`</div>`;
   document.body.appendChild(v);
-  Object.assign(PANEL,{el:v, svg, renglon:[...svg.querySelectorAll('g.chantLine')].indexOf(g), nota:+g.dataset.nota, cuerda:+svg.dataset.cuerda});
+  Object.assign(PANEL,{el:v, svg, renglon:[...svg.querySelectorAll('g.chantLine')].indexOf(g), nota:+g.dataset.nota, cuerda:+svg.dataset.cuerda,
+    himno:!!(GAB.get(svg.parentNode.dataset.g)||{}).himno, pasos:null, sigue:0});
   panelDibujar();
   // a la derecha de la clave, para que el dedo no lo tape, y arriba del renglón; si no hay lugar, debajo
   const b=clave.getBoundingClientRect(), r=g.getBoundingClientRect(), barra=$('#top'), tope=(barra?Math.max(0,barra.getBoundingClientRect().bottom):0)+6, h=v.offsetHeight;
@@ -3354,11 +3385,11 @@ function panelDibujar(dice){
   const a=NotaClave.alt(S.notaAlt), w=NotaClave.vel(S.notaVel), lim=(k,x)=>v.querySelector(`[data-nota-b="${k}"]`).setAttribute('aria-disabled',x);
   lim('sube',a>=NotaClave.TOPE); lim('baja',a<=-NotaClave.TOPE); lim('rapido',w>=NotaClave.TOPEV); lim('lento',w<=-NotaClave.TOPEV);
 }
-function cerrarPanel(){ parar(); clearTimeout(PANEL.dice); if(PANEL.el) PANEL.el.remove(); PANEL.el=PANEL.svg=null; }
+function cerrarPanel(){ parar(); apagarLuz(); clearTimeout(PANEL.dice); if(PANEL.el) PANEL.el.remove(); PANEL.el=PANEL.svg=null; }
 function ponerAltura(v){
   v=NotaClave.alt(v); if(v===NotaClave.alt(S.notaAlt)) return false;
   S.notaAlt=v;
-  if(TOCA.on){ const x=TOCA.sec[TOCA.i-1]; if(x && x[0]!=null && NT.osc) NT.osc.frequency.setTargetAtTime(NotaClave.hz(NotaClave.real(x[0],TOCA.cda,v)),NT.ctx.currentTime,.015); }
+  if(TOCA.on){ const x=TOCA.sec[TOCA.i-1]; if(x && x.h!=null && NT.osc) NT.osc.frequency.setTargetAtTime(NotaClave.hz(NotaClave.real(x.h,TOCA.cda,v)),NT.ctx.currentTime,.015); }
   panelDibujar(); return true;
 }
 document.addEventListener('click',e=>{
@@ -3375,8 +3406,8 @@ let _notaFin=0;
 document.addEventListener('click',e=>{ if(PANEL.el && !NT.act && performance.now()-_notaFin>350 && !e.target.closest('.nota-v,.clave-z')) cerrarPanel(); },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && PANEL.el){ cerrarPanel(); e.stopImmediatePropagation(); } },true);
 
-/* Gesto. Con el dedo hay que apoyar un instante (140 ms), para que desplazar la página desde ahí no suene; con el mouse, enseguida. */
-const NOTA_ESPERA=140, NOTA_PASO=16;   // px por medio tono
+/* Gesto. Hay que sostener un poco (350 ms, también con el mouse), para que no suene por un toque sin querer. */
+const NOTA_ESPERA=350, NOTA_PASO=16;   // px por medio tono
 function notaEmpieza(q){
   const g=q.zona.closest('g.chantLine'), svg=q.zona.ownerSVGElement, clave=g.querySelector('.clave');
   abrirPanel(clave, g, svg);
@@ -3400,8 +3431,8 @@ document.addEventListener('pointerdown',e=>{
   if(S.notaClave===false || !e.isPrimary || (e.pointerType==='mouse' && e.button!==0)) return;
   const z=e.target.closest && e.target.closest('.clave-z'); if(!z) return;
   const q={zona:z, id:e.pointerId, x:e.clientX, y:e.clientY}; NT.g=q;
-  if(e.pointerType==='touch') NT.espera=setTimeout(()=>{ if(NT.g===q) notaEmpieza(q); },NOTA_ESPERA);
-  else { e.preventDefault(); notaEmpieza(q); }
+  if(e.pointerType==='mouse') e.preventDefault();
+  NT.espera=setTimeout(()=>{ if(NT.g===q) notaEmpieza(q); },NOTA_ESPERA);
 },true);
 document.addEventListener('pointermove',e=>{
   const q=NT.g; if(!q || e.pointerId!==q.id) return;
@@ -3746,7 +3777,7 @@ function marcas(s){ // ℣ ℟ * † ✠ en rojo
 /* ---------- Partituras (Exsurge, igual que el Cantoral) ---------- */
 let _id=0; const GAB=new Map();
 // sal: partitura de la salmodia (los acentos del modo van en 700, docs/diseno.md)
-function partituraHTML(gabc, glosa, drop=true, sal=false, lengua='la'){ const id='g'+(++_id); GAB.set(id,{gabc,glosa,drop}); return `<div class="partitura${sal?' sal-p':''}" lang="${lengua}" data-g="${id}"><p class="cargando">Preparando la partitura…</p></div>`; }
+function partituraHTML(gabc, glosa, drop=true, sal=false, lengua='la', himno=false){ const id='g'+(++_id); GAB.set(id,{gabc,glosa,drop,himno}); return `<div class="partitura${sal?' sal-p':''}" lang="${lengua}" data-g="${id}"><p class="cargando">Preparando la partitura…</p></div>`; }
 const cacheSvg=new Map();
 function svgDe(id, ancho, tam){ // tam: tamaño de la letra y de la traducción, en unidades de la partitura
   const it=GAB.get(id); if(!it) return Promise.reject();
@@ -4156,7 +4187,7 @@ function himnoHTML(sec){
   }
   // rubGreg: rúbrica del himno gregoriano (si la base la trae); cantado, arriba de la primera nota
   if(!CANTA() && o.rec) return h+(o.rubGreg?`<p class="rub">${esc(o.rubGreg)}</p>`:'')+recitadoHTML(o.rec,'estrofas');
-  if(S.canto && o.gabc) return h+partituraHTML(o.rubGreg ? o.gabc.replace(/(%%[\s\S]*?\)\s*)(\S)/, (m,a,b)=>a+'<alt>¶'+o.rubGreg+'</alt>'+b) : o.gabc, S.trad?o.glosa:null);
+  if(S.canto && o.gabc) return h+partituraHTML(o.rubGreg ? o.gabc.replace(/(%%[\s\S]*?\)\s*)(\S)/, (m,a,b)=>a+'<alt>¶'+o.rubGreg+'</alt>'+b) : o.gabc, S.trad?o.glosa:null, true, false, 'la', true);   // himno: al escucharlo, frase por frase (src/nota.js)
   // Traducción anclada: cada par se ubica en la línea donde aparece su primera palabra latina, en orden
   const glosaLineas=(est,pares)=>{
     const pos=[]; est.forEach((e,ie)=>e.forEach((l,il)=>l.split(/\s+/).forEach(w=>{ const n=normPal(w); if(n) pos.push({n,ie,il}); })));
