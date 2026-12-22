@@ -350,6 +350,7 @@ function svgDe(id, ancho, tam){ // tam: tamaño de la letra y de la traducción,
 }
 function pintar(raiz){
   const els=[...(raiz||document).querySelectorAll('.partitura[data-g]')];
+  cerrarPanel();   // el cartel de la clave (src/nota.js) quedaría suelto
   const zoom=LEC()*SIS()/1.15;
   return els.reduce((p,el)=>p.then(()=>{
     const ancho=Math.max(260, Math.round((el.clientWidth||600)/zoom/10)*10); el.dataset.w=ancho;
@@ -1798,6 +1799,7 @@ document.addEventListener('pointerup',autoSuelto,true); document.addEventListene
 let _tq=null, _tqAnt=null;
 document.addEventListener('pointerdown',e=>{
   _tq=null;
+  if(PANEL.el) return;   // con el cartel de la clave abierto, el toque lo cierra (src/nota.js)
   if(S.vista!=='hora' || S.autoToque===false || !e.isPrimary || (e.pointerType==='mouse' && e.button!==0)) return;
   if(!e.target.closest('#main article.hora') || e.target.closest('button,a,select,input,label,summary,.clave-z,[data-act],[role="switch"],[contenteditable]')) return;
   _tq={x:e.clientX, y:e.clientY, t:performance.now(), sy:window.scrollY};

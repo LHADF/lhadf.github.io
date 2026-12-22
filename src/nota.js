@@ -1,6 +1,9 @@
 /* ---------- La nota de la clave (en prueba, rama prueba-nota-clave; 22/12/2026) ----------
-   Mantener apretada la clave de un tetragrama hace sonar la primera nota de ese renglón, para tomar la nota antes de cantar.
-   Con la clave apretada, deslizar hacia arriba o hacia abajo sube o baja la altura de a medio tono, y se recuerda (S.notaAlt).
+   Mantener apretada la clave de un tetragrama hace sonar la primera nota de ese renglón, para tomar la nota antes de cantar, y
+   abre al lado un cartel chico con cinco controles en cruz: en el centro, escuchar o parar (toca desde ese renglón hasta el
+   final de la pieza); arriba y abajo, la altura, de a medio tono; a la izquierda y a la derecha, más lento y más rápido.
+   El cartel queda abierto al soltar y se cierra al tocar afuera. Con la clave apretada, deslizar hacia arriba o hacia abajo
+   también cambia la altura. La altura (S.notaAlt) y la velocidad (S.notaVel) valen para todas las piezas y se recuerdan.
 
    Altura. El tetragrama no fija la altura real: se fija la de la cuerda (la dominante del modo), por defecto en La
    (220 Hz), así todas las piezas quedan en una altura cómoda y las del mismo modo no saltan. La cuerda se sabe:
@@ -29,10 +32,12 @@ const NotaClave=(()=>{
     }
     let mejor=notas[0]; new Map(notas.map(n=>[n,c.get(n)])).forEach((v,n)=>{ if(v>c.get(mejor)) mejor=n; }); return mejor;
   }
+  // velocidad: cada paso, un 12 %; el 0, 150 notas por minuto
+  const TOPEV=6, vel=x=>Math.max(-TOPEV,Math.min(TOPEV,Math.round(+x||0))), factor=v=>Math.pow(1.12,vel(v)), pulso=v=>.4/factor(v);
   const alt=x=>Math.max(-TOPE,Math.min(TOPE,Math.round(+x||0)));
   const real=(nota,cda,a)=>nota-cda+LA+alt(a);           // altura que suena
   const hz=n=>440*Math.pow(2,(n-69)/12);
-  return {cuerda, real, hz, alt, TOPE, LA, tetra:n=>TETRA[clase(n)], nombre:n=>REAL[clase(n)]};
+  return {vel, factor, pulso, TOPEV, cuerda, real, hz, alt, TOPE, LA, tetra:n=>TETRA[clase(n)], nombre:n=>REAL[clase(n)]};
 })();
 if(typeof module!=='undefined' && module.exports) module.exports=NotaClave;
 
@@ -45,6 +50,7 @@ function anotarNotas(svg, score, gabc){
     if(L){ cda=score.startingClef.staffPositionToPitch('abcdefghijklm'.indexOf(L)-2).toInt(); }   // c = 0; las líneas, 1, 3, 5 y 7
     else cda=NotaClave.cuerda(notas, gabcModo(gabc));
     svg.setAttribute('data-cuerda', cda);
+    svg.setAttribute('data-sec', JSON.stringify(secuencia(score)));
     const gs=[...svg.querySelectorAll('g.chantLine')];
     score.lines.forEach((l,i)=>{
       const n=score.notations.slice(l.notationsStartIndex, l.notationsStartIndex+l.numNotationsOnLine).find(x=>x.notes&&x.notes.length);
@@ -52,6 +58,28 @@ function anotarNotas(svg, score, gabc){
       gs[i].setAttribute('data-nota', n.notes[0].pitch.toInt()); gs[i].setAttribute('data-ni', n.notes[0].sourceIndex);
     });
   }catch(e){ console.warn("nota de la clave:",e); }   // sin la nota, la partitura queda como siempre
+}
+// La pieza como sonidos: [altura, pulsos, renglón, índice de la nota en el SVG, 1 si sigue ligada a la anterior]; los silencios
+// de las pausas, [null, pulsos, renglón]. Cada nota vale un pulso; con punto, dos; con episema o antes de un quilisma, algo más.
+function secuencia(score){
+  const X=exsurge, sec=[], es=(n,k)=>X[k] && n instanceof X[k];
+  score.lines.forEach((l,r)=>{
+    for(const n of score.notations.slice(l.notationsStartIndex, l.notationsStartIndex+l.numNotationsOnLine)){
+      if(n.notes && n.notes.length){
+        n.notes.forEach((o,i)=>{
+          const h=o.pitch.toInt(), ant=sec[sec.length-1];
+          if(o.shape===X.NoteShape.Quilisma && ant && ant[0]!=null) ant[1]=Math.max(ant[1],1.6);
+          const liga=ant && ant[0]===h && (i>0 || !(n.hasLyrics && n.hasLyrics())) ? 1 : 0;   // misma nota en la misma sílaba
+          sec.push([h, o.morae&&o.morae.length ? 2 : o.episemata&&o.episemata.length ? 1.4 : 1, r, o.sourceIndex, liga]);
+        });
+      } else if(n.isDivider && sec.length){
+        const p=es(n,'Virgula')?.3 : es(n,'QuarterBar')?.5 : es(n,'HalfBar')||es(n,'DominicanBar')?1 : es(n,'FullBar')?1.6 : 2.2;
+        if(sec[sec.length-1][0]==null) sec[sec.length-1][1]=Math.max(p,sec[sec.length-1][1]); else sec.push([null,p,r]);
+      }
+    }
+  });
+  while(sec.length && sec[sec.length-1][0]==null) sec.pop();
+  return sec;
 }
 // Zona invisible sobre cada clave, de 44 px como mínimo (la clave mide unos 10)
 function zonasClave(svg){
@@ -110,33 +138,114 @@ function callar(){
 let _breve=0;
 function sonarBreve(n, ms=900){ clearTimeout(_breve); sonar(n); _breve=setTimeout(callar,ms); }
 
+
+/* Reproducción: un solo sonido que cambia de nota. Cada nota se agenda un instante antes, con el reloj del audio. */
+const TOCA={on:false, sec:null, i:0, t:0, timer:0, svg:null, cda:0, luz:[]};
+function apagarLuz(){ TOCA.luz.forEach(x=>x.classList.remove('suena')); TOCA.luz=[]; }
+function tocar(){
+  const p=PANEL; if(!p.svg) return;
+  const sec=JSON.parse(p.svg.dataset.sec||'[]'), i=sec.findIndex(x=>x[2]>=p.renglon && x[0]!=null); if(i<0) return;
+  clearTimeout(_breve); callar();
+  const c=sonidoCtx(); if(!c) return;
+  Object.assign(TOCA,{on:true, sec, i, svg:p.svg, cda:p.cuerda});
+  const empezar=()=>{ if(!TOCA.on || TOCA.sec!==sec) return; TOCA.t=c.currentTime+.06; tocarPaso(); };
+  sonar(NotaClave.real(sec[i][0],p.cuerda,S.notaAlt));
+  if(c.state==='running') empezar(); else c.resume().then(empezar,()=>parar());
+  panelDibujar();
+}
+function tocarPaso(){
+  if(!TOCA.on) return;
+  if(!TOCA.svg.isConnected){ cerrarPanel(); return; }
+  const x=TOCA.sec[TOCA.i], c=NT.ctx, t=Math.max(TOCA.t,c.currentTime), g=NT.gan;
+  if(!x || !g){ parar(); return; }
+  const dur=x[1]*NotaClave.pulso(S.notaVel);
+  if(x[0]==null) g.gain.setTargetAtTime(0,t,.04);
+  else {
+    if(!x[4]){   // se vuelve a articular: apenas, si la nota cambia; más, si se repite en otra sílaba
+      const ant=TOCA.sec[TOCA.i-1], igual=ant && ant[0]===x[0];
+      if(igual) g.gain.setTargetAtTime(.07,Math.max(c.currentTime,t-.035),.012);
+      NT.osc.frequency.setTargetAtTime(NotaClave.hz(NotaClave.real(x[0],TOCA.cda,S.notaAlt)),t,.008);
+      g.gain.setTargetAtTime(.3,t,.02);
+    }
+    const l=TOCA.svg.querySelectorAll('g.chantLine')[x[2]];
+    apagarLuz(); if(l){ TOCA.luz=[...l.querySelectorAll(`use[source-index="${x[3]}"]:not(.clave)`)]; TOCA.luz.forEach(u=>u.classList.add('suena')); }
+  }
+  TOCA.t=t+dur; TOCA.i++;
+  TOCA.timer=setTimeout(tocarPaso, Math.max(0,(TOCA.t-c.currentTime)*1000-45));
+}
+function parar(){ if(!TOCA.on) return; TOCA.on=false; clearTimeout(TOCA.timer); apagarLuz(); callar(); panelDibujar(); }
+
+/* Cartel con los controles en cruz. Va en la página (no fijo): se desplaza con la partitura. */
+const PANEL={el:null, svg:null, renglon:0, nota:0, cuerda:0, dice:0};
+const ICO_NT={
+  sube:'<path d="M6.5 14.5 12 9l5.5 5.5"/>', baja:'<path d="M6.5 9.5 12 15l5.5-5.5"/>',
+  lento:'<path d="M12 7l-5 5 5 5M18 7l-5 5 5 5"/>', rapido:'<path d="M12 7l5 5-5 5M6 7l5 5-5 5"/>',
+  tocar:'<path class="r" d="M8.5 5.8v12.4L18.5 12z"/>', parar:'<rect class="r" x="7" y="7" width="10" height="10" rx="1.5"/>'};
+const icoNT=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO_NT[k]}</svg>`;
+function abrirPanel(clave, g, svg){
+  cerrarPanel();
+  const v=document.createElement('div'); v.id='nota-v'; v.className='nota-v'; v.setAttribute('role','group'); v.setAttribute('aria-label','Escuchar la melodía');
+  v.innerHTML=`<p class="nota-t" role="status"></p><div class="nota-c">`
+    +[['sube','Más agudo'],['lento','Más lento'],['tocar','Escuchar'],['rapido','Más rápido'],['baja','Más grave']].map(([k,t])=>`<button class="nota-b nota-${k}" data-nota-b="${k}" aria-label="${t}">${icoNT(k)}</button>`).join('')+`</div>`;
+  document.body.appendChild(v);
+  Object.assign(PANEL,{el:v, svg, renglon:[...svg.querySelectorAll('g.chantLine')].indexOf(g), nota:+g.dataset.nota, cuerda:+svg.dataset.cuerda});
+  panelDibujar();
+  // a la derecha de la clave, para que el dedo no lo tape, y arriba del renglón; si no hay lugar, debajo
+  const b=clave.getBoundingClientRect(), r=g.getBoundingClientRect(), barra=$('#top'), tope=(barra?Math.max(0,barra.getBoundingClientRect().bottom):0)+6, h=v.offsetHeight;
+  const y=b.top-h-14>=tope ? b.top-h-14 : r.bottom+8;
+  v.style.left=Math.min(b.right+24, document.documentElement.clientWidth-v.offsetWidth-10)+scrollX+'px'; v.style.top=y+scrollY+'px';
+}
+function panelDibujar(dice){
+  const v=PANEL.el; if(!v) return;
+  const q=v.querySelector('.nota-t'), r=NotaClave.real(PANEL.nota,PANEL.cuerda,S.notaAlt);
+  const nota=`<b>${NotaClave.tetra(PANEL.nota)}</b> suena ${NotaClave.nombre(r)}`;
+  clearTimeout(PANEL.dice);
+  if(dice){ q.textContent=dice; PANEL.dice=setTimeout(()=>{ q.innerHTML=nota; },1500); } else q.innerHTML=nota;
+  const b=v.querySelector('[data-nota-b="tocar"]');
+  if(b.dataset.on!==String(TOCA.on)){ b.dataset.on=TOCA.on; b.innerHTML=icoNT(TOCA.on?'parar':'tocar'); b.setAttribute('aria-label',TOCA.on?'Parar':'Escuchar'); }
+  const a=NotaClave.alt(S.notaAlt), w=NotaClave.vel(S.notaVel), lim=(k,x)=>v.querySelector(`[data-nota-b="${k}"]`).setAttribute('aria-disabled',x);
+  lim('sube',a>=NotaClave.TOPE); lim('baja',a<=-NotaClave.TOPE); lim('rapido',w>=NotaClave.TOPEV); lim('lento',w<=-NotaClave.TOPEV);
+}
+function cerrarPanel(){ parar(); clearTimeout(PANEL.dice); if(PANEL.el) PANEL.el.remove(); PANEL.el=PANEL.svg=null; }
+function ponerAltura(v){
+  v=NotaClave.alt(v); if(v===NotaClave.alt(S.notaAlt)) return false;
+  S.notaAlt=v;
+  if(TOCA.on){ const x=TOCA.sec[TOCA.i-1]; if(x && x[0]!=null && NT.osc) NT.osc.frequency.setTargetAtTime(NotaClave.hz(NotaClave.real(x[0],TOCA.cda,v)),NT.ctx.currentTime,.015); }
+  panelDibujar(); return true;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-nota-b]'); if(!b || !PANEL.el) return;
+  const k=b.dataset.notaB;
+  if(k==='tocar'){ if(TOCA.on) parar(); else tocar(); return; }
+  if(k==='sube'||k==='baja'){
+    ponerAltura(NotaClave.alt(S.notaAlt)+(k==='sube'?1:-1)); guardar();
+    if(!TOCA.on) sonarBreve(NotaClave.real(PANEL.nota,PANEL.cuerda,S.notaAlt));
+  } else { S.notaVel=NotaClave.vel(NotaClave.vel(S.notaVel)+(k==='rapido'?1:-1)); guardar(); panelDibujar(`Velocidad ${Math.round(NotaClave.factor(S.notaVel)*100)} %`); }
+});
+// Tocar afuera cierra el cartel y calla (desplazar la página, no). El toque que lo abrió no cuenta
+let _notaFin=0;
+document.addEventListener('click',e=>{ if(PANEL.el && !NT.act && performance.now()-_notaFin>350 && !e.target.closest('.nota-v,.clave-z')) cerrarPanel(); },true);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && PANEL.el){ cerrarPanel(); e.stopImmediatePropagation(); } },true);
+
 /* Gesto. Con el dedo hay que apoyar un instante (140 ms), para que desplazar la página desde ahí no suene; con el mouse, enseguida. */
 const NOTA_ESPERA=140, NOTA_PASO=16;   // px por medio tono
-function notaCartel(){
-  const a=NT.act; let v=$('#nota-v');
-  if(!a){ if(v) v.remove(); return; }
-  if(!v){ v=document.createElement('div'); v.id='nota-v'; v.className='nota-v'; v.setAttribute('role','status'); document.body.appendChild(v); }
-  const r=NotaClave.real(a.nota,a.cuerda,S.notaAlt);
-  v.innerHTML=`<b>${NotaClave.tetra(a.nota)}</b><span>suena ${NotaClave.nombre(r)}</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 9.5 12 5l4.5 4.5M7.5 14.5 12 19l4.5-4.5"/></svg>`;
-  if(!v.dataset.p){ const b=a.clave.getBoundingClientRect(), h=v.offsetHeight, top=b.top-h-14;   // a la derecha y arriba de la clave: el dedo no lo tapa
-    v.style.left=Math.min(b.right+22, innerWidth-v.offsetWidth-12)+'px'; v.style.top=Math.max(12,top)+'px'; v.dataset.p='1'; }
-}
 function notaEmpieza(q){
-  const g=q.zona.closest('g.chantLine'), svg=q.zona.ownerSVGElement;
-  NT.act={...q, nota:+g.dataset.nota, cuerda:+svg.dataset.cuerda, alt0:NotaClave.alt(S.notaAlt), clave:g.querySelector('.clave'),
-    marca:[g.querySelector('.clave'), ...g.querySelectorAll(`use[source-index="${g.dataset.ni}"]:not(.clave)`)]};
+  const g=q.zona.closest('g.chantLine'), svg=q.zona.ownerSVGElement, clave=g.querySelector('.clave');
+  abrirPanel(clave, g, svg);
+  NT.act={...q, nota:+g.dataset.nota, cuerda:+svg.dataset.cuerda, alt0:NotaClave.alt(S.notaAlt),
+    marca:[clave, ...g.querySelectorAll(`use[source-index="${g.dataset.ni}"]:not(.clave)`)]};
   NT.act.marca.forEach(x=>x.classList.add('suena'));
-  clearTimeout(_breve);
-  sonar(NotaClave.real(NT.act.nota,NT.act.cuerda,S.notaAlt)); notaCartel();
+  clearTimeout(_breve); callar();
+  sonar(NotaClave.real(NT.act.nota,NT.act.cuerda,S.notaAlt));
 }
 function notaTermina(suelta){
   clearTimeout(NT.espera); NT.g=null;
-  const a=NT.act; if(!a) return; NT.act=null;
-  a.marca.forEach(x=>x.classList.remove('suena')); notaCartel();
+  const a=NT.act; if(!a) return; NT.act=null; _notaFin=performance.now();
+  a.marca.forEach(x=>x.classList.remove('suena'));
   if(NotaClave.alt(S.notaAlt)!==a.alt0) guardar();
   // si el sistema no lo dejó sonar antes de soltar (iPhone, primer toque), suena ahora, breve
-  if(suelta && NT.ctx && NT.ctx.state!=='running'){ callar(); sonarBreve(NotaClave.real(a.nota,a.cuerda,S.notaAlt)); }
-  else callar();
+  const muda=suelta && NT.ctx && NT.ctx.state!=='running'; callar();
+  if(muda) sonarBreve(NotaClave.real(a.nota,a.cuerda,S.notaAlt));
 }
 document.addEventListener('pointerdown',e=>{
   if(NT.g || NT.act){ if(!e.isPrimary) notaTermina(); return; }   // un segundo dedo: es un pellizco
@@ -149,28 +258,21 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('pointermove',e=>{
   const q=NT.g; if(!q || e.pointerId!==q.id) return;
   if(!NT.act){ if(Math.hypot(e.clientX-q.x,e.clientY-q.y)>8) notaTermina(); return; }
-  const v=NotaClave.alt(NT.act.alt0+Math.trunc((q.y-e.clientY)/NOTA_PASO)); if(v===NotaClave.alt(S.notaAlt)) return;
-  S.notaAlt=v; sonar(NotaClave.real(NT.act.nota,NT.act.cuerda,v)); notaCartel();
+  if(ponerAltura(NT.act.alt0+Math.trunc((q.y-e.clientY)/NOTA_PASO))) sonar(NotaClave.real(NT.act.nota,NT.act.cuerda,S.notaAlt));
 },true);
 document.addEventListener('pointerup',e=>{ if(NT.g && e.pointerId===NT.g.id) notaTermina(true); },true);
 document.addEventListener('pointercancel',e=>{ if(NT.g && e.pointerId===NT.g.id) notaTermina(); },true);
 // mientras suena, el dedo cambia la altura y no desplaza la página
 document.getElementById('main').addEventListener('touchmove',e=>{ if(NT.act && e.cancelable) e.preventDefault(); },{passive:false});
-addEventListener('blur',()=>notaTermina()); document.addEventListener('visibilitychange',()=>{ if(document.hidden){ notaTermina(); callar(); } });
-addEventListener('popstate',()=>notaTermina());
+const notaCorte=()=>{ notaTermina(); parar(); clearTimeout(_breve); callar(); };
+addEventListener('blur',()=>notaTermina()); document.addEventListener('visibilitychange',()=>{ if(document.hidden) notaCorte(); });
+addEventListener('popstate',()=>{ notaTermina(); cerrarPanel(); });
 
-// Opciones, grupo «Canto»: el interruptor y, encendido, la altura (lo mismo que deslizar sobre la clave)
-function opcionNota(){
-  const on=S.notaClave!==false, a=NotaClave.alt(S.notaAlt);
-  return sw('notaclave',on,'Nota en la clave','Mantener apretada la clave del tetragrama da la primera nota; deslizar hacia arriba o abajo cambia la altura')
-    +(on?`<div class="tam nota-alt"><button data-act="notabaja" aria-label="Más grave" ${a<=-NotaClave.TOPE?'disabled':''}>♭</button><span>Cuerda en ${NotaClave.nombre(NotaClave.LA+a)}</span><button data-act="notasube" aria-label="Más agudo" ${a>=NotaClave.TOPE?'disabled':''}>♯</button></div>`:'');
-}
+// Opciones, grupo «Canto»: el interruptor. La altura y la velocidad se cambian en el cartel
+function opcionNota(){ return sw('notaclave',S.notaClave!==false,'Escuchar la melodía','Mantener apretada la clave del tetragrama da la primera nota y abre los controles'); }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act^="nota"]'); if(!b || !/^nota(clave|baja|sube)$/.test(b.dataset.act)) return;
-  const act=b.dataset.act;
-  if(act==='notaclave'){ S.notaClave=S.notaClave===false; if(S.vista==='hora') pintar($('#main')); }
-  else { S.notaAlt=NotaClave.alt((+S.notaAlt||0)+(act==='notasube'?1:-1)); sonarBreve(NotaClave.LA+S.notaAlt); }
-  guardar();
+  const b=e.target.closest('[data-act="notaclave"]'); if(!b) return;
+  S.notaClave=S.notaClave===false; guardar(); cerrarPanel(); if(S.vista==='hora') pintar($('#main'));
   const sb=$('#capa .sheet-b'), st=sb?sb.scrollTop:0; hojaOpciones(); const nb=$('#capa .sheet-b'); if(nb) nb.scrollTop=st;
-  const f=$(`#capa [data-act="${act}"]`); if(f && !f.disabled) f.focus({preventScroll:true});
+  const f=$('#capa [data-act="notaclave"]'); if(f) f.focus({preventScroll:true});
 });
