@@ -177,6 +177,7 @@
 
 ## Pendiente
 
+- **Nota de la clave** (22/12/2026, en prueba en la rama `prueba-nota-clave`, sin publicar): mantener apretada la clave da la primera nota del renglón; deslizar cambia la altura. Falta que Juana la pruebe en el teléfono y decida si pasa a main (`docs/diseno.md`, «Nota de la clave»).
 - **Comunes de los santos.** Para confirmar con CRU: el desplegable de grado (memoria, fiesta, solemnidad); el común de apóstoles no trae oración (cada apóstol tiene la suya), y por ahora va la del día; la tercera oración del común de caridad en Laudes está truncada en la base («nuestro Señor Jesucristo.») y no se ofrece; en el versículo de Tercia del común de un mártir queda «lo [la]» sin resolver.
 - Sin oración propia (ni en el libro ni en el Misal de curas.com.ar), con la del común: Santos Mauro y Plácido, Ana Catalina Emmerick, Nuestra Señora del Buen Consejo, Chiquitunga, Juana de Arco, Nazaria Ignacia March Mesa, Luis Martín y María Celia Guérin, Helena, María del Tránsito de Jesús Sacramentado, José de Arimatea y Nicodemo, Junípero Serra, John Henry Newman, Aparecida, Eduardo de Inglaterra, Medalla Milagrosa y Virgen de Loreto.
 - Santísimo Nombre de Jesús: el himno *Jesu dulcis memoria* (Ad Fontes 44), con su traducción literal; mientras, va el himno del día. En las preces de Vísperas, la tercera intención («Tú, que eres el Señor de la mies, — te alabamos…») parece una copia incompleta de las de Laudes: confirmar con CRU.

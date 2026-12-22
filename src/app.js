@@ -342,6 +342,7 @@ function svgDe(id, ancho, tam){ // tam: tamaño de la letra y de la traducción,
         // Las reglas de estilo de Exsurge valen para toda la página: se limitan a esta partitura (y a su tamaño de letra)
         const marca=tam?tam.letra.toFixed(2)+'-'+tam.trad.toFixed(2):'base'; svg.setAttribute('data-t',marca);
         svg.querySelectorAll('style').forEach(st=>{ st.textContent=st.textContent.replace(/svg\.Exsurge(?=[ .{:])/g,`svg.Exsurge[data-t="${marca}"]`); });
+        anotarNotas(svg, score, g);   // la nota que da cada clave (src/nota.js)
         const html=svg.outerHTML.replace(/\u27E6/g,'[').replace(/\u27E7/g,']'); cacheSvg.set(clave,html); ok(html);
       }));
     }catch(e){ mal(e); }
@@ -356,7 +357,7 @@ function pintar(raiz){
     // mida lo mismo que el texto en español (y la traducción, lo mismo que la glosa: .84 em)
     const cuerpo=parseFloat(getComputedStyle(el).fontSize)||16, escala=(el.clientWidth||ancho)/ancho;
     const tam={letra:cuerpo/escala, trad:cuerpo*.84/escala};
-    return svgDe(el.dataset.g, ancho, tam).then(html=>{ if(!el.isConnected) return; el.innerHTML=html; const svg=el.querySelector('svg'); uniformarRenglones(svg); if(S.trad) ajustarTraducciones(svg); svg.querySelectorAll('.translation').forEach(t=>t.setAttribute('lang','es')); })
+    return svgDe(el.dataset.g, ancho, tam).then(html=>{ if(!el.isConnected) return; el.innerHTML=html; const svg=el.querySelector('svg'); uniformarRenglones(svg); if(S.trad) ajustarTraducciones(svg); zonasClave(svg); svg.querySelectorAll('.translation').forEach(t=>t.setAttribute('lang','es')); })
       .catch(()=>{ if(el.isConnected) el.innerHTML='<p class="cargando">No se pudo dibujar la partitura.</p>'; });
   }), Promise.resolve());
 }
@@ -493,7 +494,7 @@ function salmoHTML(sal){
       const vs=sal.aleluyas.flatMap(e=>[`Aleluia. † ${e[0]} * Aleluia.`, `${e[1]} * Aleluia, aleluia.`]);
       const lin=(v,i)=>{ const ls=SAL.renglonesVerso(SAL.pautarVerso(v,cod,'es',i===0));
         return ls.map((l,k)=>`<p class="v">${k===ls.length-1?'<span class="k">℟.</span> ':''}${sinSigue(l)}</p>`).join(''); };
-      if(modo==='primer'||modo==='todos') h+=partituraHTML(`name:salmo;\n%%\n${SAL.gabcSalmo(modo==='todos'?vs:vs.slice(0,1),cod,'es',{marcas:true, renglones:true, siguiente:modo==='todos'?null:vs[1]})}`, null, false, true, 'es');
+      if(modo==='primer'||modo==='todos') h+=partituraHTML(`name:salmo;\ntono:${cod};\n%%\n${SAL.gabcSalmo(modo==='todos'?vs:vs.slice(0,1),cod,'es',{marcas:true, renglones:true, siguiente:modo==='todos'?null:vs[1]})}`, null, false, true, 'es');
       const desde=(modo==='primer'||modo==='todos')?(modo==='todos'?vs.length:1):0;
       h+=`<div class="versos al19">${sal.aleluyas.map((e,k)=>{ const par=[2*k,2*k+1].filter(i=>i>=desde); return par.length?`<div class="est">${par.map(i=>lin(vs[i],i)).join('')}</div>`:''; }).join('')}</div>`;
     } else {
@@ -521,7 +522,7 @@ function salmoHTML(sal){
     const lista=modo==='todos'?todos.filter(v=>!ESTRIBILLO.test(v)):todos.slice(0,np);
     let g=SAL.gabcSalmo(lista,cod,L,{marcas:true, entonarEn:ent, renglones:true, siguiente:modo==='primer'&&todos[lista.length]&&!ESTRIBILLO.test(todos[lista.length])?todos[lista.length]:null});   // acento en negrita y preparatorias en cursiva, como en el pautado
     if(cruzIni) g=g.replace(/^(\([^)]*\)\s*)/,'$1†() ');   // la † al comienzo de lo que sigue de la antífona
-    h+=partituraHTML(`name:salmo;\n%%\n${g}`, null, false, true, 'es');
+    h+=partituraHTML(`name:salmo;\ntono:${cod};\n%%\n${g}`, null, false, true, 'es');
     // traducción de los versos que van en partitura, debajo de ella
     if(interTodos) h+=`<div class="versos inter gl-part">${lista.map((v,i)=>`<p class="v">${glosaVerso(v,interTodos[i]).map((x,k)=>x?`<span class="gl ${k?'h2':'h1'}">${esc(x)}</span>`:'').join('')}</p>`).join('')}</div>`;
     if(modo==='todos') return h;
@@ -978,7 +979,7 @@ function horaHTML(){
           const cod=tonoDe(sec), lista=S.salmos==='todos'?sec.versos:S.salmos==='pautado'?[]:sec.versos.slice(0,1);
           h+=`<div class="salmo-h"><div class="cab"><span class="t">${esc(sec.titulo)}</span>${selectorModo(sec)}</div></div>`;
           // con la capitular del gregoriano (en la partitura) o, si no hay partitura, en el primer verso
-          if(lista.length) h+=partituraHTML(versalitasGabc(`name:cantico;\n%%\n${SAL.gabcSalmo(lista,cod,'la',{entonarTodos:true, marcas:true, renglones:true, siguiente:sec.versos[lista.length]})}`), S.trad&&sec.inter?lista.flatMap((v,i)=>sec.inter[i]||[]):null, true, true);
+          if(lista.length) h+=partituraHTML(versalitasGabc(`name:cantico;\ntono:${cod};\n%%\n${SAL.gabcSalmo(lista,cod,'la',{entonarTodos:true, marcas:true, renglones:true, siguiente:sec.versos[lista.length]})}`), S.trad&&sec.inter?lista.flatMap((v,i)=>sec.inter[i]||[]):null, true, true);
           const resto=sec.versos.slice(lista.length);
           if(resto.length) h+=`<div class="versos${S.trad?' inter':''}">${versosMarcados(resto.map(v=>SAL.marcadoVerso(SAL.pautarVerso(v,cod,'la',true))),S.trad&&sec.inter?sec.inter.slice(lista.length):null, !lista.length)}</div>`;
           break;
@@ -1296,7 +1297,8 @@ function hojaOpciones(){
       <p class="hint">${SOLO_LA()?'En prueba. La hora latina de la Liturgia Horarum (Universalis y breviarium.info, calendario general). Por ahora, del 29 de noviembre de 2026 al 30 de noviembre de 2027.':SOLO_ES()?'Todo el oficio en español, también la invocación, el Benedictus y el Magníficat, el Padre nuestro, la conclusión y la antífona de la Virgen.':'Como en ADF: el oficio en español, con la invocación, el cántico evangélico, el Padre nuestro, la conclusión y la antífona de la Virgen en latín.'}</p></div>
     <div class="grupo"><h3>Canto</h3>
       ${seg('cantado',[['si','Cantado','cantado'],['no','Recitado','recitado']],CANTA()?'si':'no')}
-      ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas')}</div>
+      ${SOLO_ES()?'':sw('trad',S.trad,'Traducción del latín','Interlineal en el texto y glosa bajo los neumas')}
+      ${opcionNota()}</div>
     <div class="grupo"><h3>Desplazamiento automático</h3>
       ${sw('autotoque',S.autoToque!==false,'Doble toque','Dos toques en el texto de la hora lo empiezan y lo pausan','toque')}
       ${S.vista==='hora' && !AU.on ? `<p class="autoempieza"><button class="btn con-ico" data-act="autoempezar">${ICO_OP.auto}Empezar ahora</button></p>` : ''}</div>
@@ -1797,7 +1799,7 @@ let _tq=null, _tqAnt=null;
 document.addEventListener('pointerdown',e=>{
   _tq=null;
   if(S.vista!=='hora' || S.autoToque===false || !e.isPrimary || (e.pointerType==='mouse' && e.button!==0)) return;
-  if(!e.target.closest('#main article.hora') || e.target.closest('button,a,select,input,label,summary,[data-act],[role="switch"],[contenteditable]')) return;
+  if(!e.target.closest('#main article.hora') || e.target.closest('button,a,select,input,label,summary,.clave-z,[data-act],[role="switch"],[contenteditable]')) return;
   _tq={x:e.clientX, y:e.clientY, t:performance.now(), sy:window.scrollY};
 },true);
 document.addEventListener('pointerup',e=>{

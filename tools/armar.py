@@ -75,6 +75,7 @@ window.ILU="data:image/png;base64,{ilustracion}";window.ILU_DIR={"null" if "--ar
 <script>{leer('laudes.js')}</script>
 <script>{leer('horas.js')}</script>
 <script>{leer('latin.js')}</script>
+<script>{leer('nota.js')}</script>
 <script>{leer('app.js')}</script>
 '''
 

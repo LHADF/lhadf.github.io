@@ -1,0 +1,31 @@
+// Nota de la clave (src/nota.js): qué altura da cada pieza
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const src = readFileSync(new URL('../src/nota.js', import.meta.url), 'utf8');
+const ctx = { module: { exports: {} } };
+vm.runInNewContext(src.slice(0, src.indexOf('// Guarda en cada renglón')), ctx);
+const N = ctx.module.exports;
+
+test('la cuerda sale del modo cuando la pieza termina en su final', () => {
+  assert.equal(N.cuerda([50, 57, 55, 50], 1), 57);   // re → la
+  assert.equal(N.cuerda([50, 53, 50], 2), 53);       // re → fa
+  assert.equal(N.cuerda([52, 60, 52], 3), 60);       // mi → do
+  assert.equal(N.cuerda([55, 62, 55], 7), 62);       // sol → re
+});
+test('final transportada (Alma simple) y piezas que terminan fuera de la final (En clara vox)', () => {
+  assert.equal(N.cuerda([48, 52, 55, 60, 48], 5), 55);         // do → sol
+  assert.equal(N.cuerda([53, 57, 60, 50, 57, 48, 57], 1), 57); // la, pero sin nada arriba: la cuerda es la
+});
+test('si termina en otra nota o no hay modo, la más repetida', () => {
+  assert.equal(N.cuerda([55, 57, 60, 60, 60, 57], 3), 60);
+  assert.equal(N.cuerda([57, 60, 60, 60, 59], 0), 60);
+});
+test('la cuerda suena en La y se corre de a medio tono, hasta una quinta', () => {
+  assert.equal(N.real(60, 60, 0), 57); assert.equal(N.hz(57), 220);
+  assert.equal(N.nombre(N.real(55, 60, 0)), 'Mi');
+  assert.equal(N.nombre(N.real(60, 60, 1)), 'Si♭');
+  assert.equal(N.alt(99), 7); assert.equal(N.alt(undefined), 0);
+});

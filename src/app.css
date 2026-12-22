@@ -551,3 +551,14 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 @media (prefers-contrast:more){.auto{border-color:var(--borde-ctrl)}.auto.quieta>*{opacity:.7}}
 /* En la hora, el doble toque no amplía la página (el pellizco sí): queda para el desplazamiento automático */
 .hora{touch-action:manipulation}
+/* Nota de la clave (src/nota.js; en prueba): zona invisible sobre la clave; mientras suena, la clave y la nota en rojo, y un cartel chico */
+.clave-z{fill:transparent;stroke:none;cursor:pointer;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.partitura use.suena{color:var(--rubric);fill:var(--rubric)}
+.nota-v{position:fixed;z-index:19;display:flex;align-items:center;gap:9px;padding:7px 9px 7px 15px;border-radius:999px;pointer-events:none;white-space:nowrap;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:0 4px 18px var(--sombra);font-family:var(--sans);font-size:15px;color:var(--muted)}
+.nota-v b{font-weight:600;font-size:18px;color:var(--rubric)}
+.nota-v .ico{width:18px;height:18px;stroke-width:1.7}
+.nota-alt{margin-top:10px}
+:root[data-theme="dark"] .nota-v{background:color-mix(in srgb,#161616 94%,transparent);border-color:#2a2a2a}
+@media (prefers-contrast:more){.nota-v{border-color:var(--borde-ctrl)}}
