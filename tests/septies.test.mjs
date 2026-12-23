@@ -528,6 +528,15 @@ test('salmos en español: asterisco y flexa (de a dos; sobra uno: los tres últi
   assert.ok(vs.includes('Por este Hijo, por su sangre, † hemos recibido la redención, * el perdón de los pecados.'));
   assert.ok(vs.includes('El tesoro de su gracia, sabiduría y prudencia † ha sido un derroche para con nosotros, * dándonos a conocer el misterio de su voluntad.'));
   assert.equal(X.versosDe(ctx.window.LAUDES.salmos['salmo-150'].texto).versos.at(-1), 'Todo ser que alienta, * alabe al Señor.');
+  // Salmo 145: tres renglones con «:» en el primero, pero flexa, metro y cadencia (Juana, 23/12/2026)
+  assert.equal(X.versosDe(ctx.window.LAUDES.salmos['salmo-145'].texto).versos[0], 'Alaba, alma mía, al Señor: † alabaré al Señor mientras viva, * tañeré para mi Dios mientras exista.');
+});
+
+test('miércoles antes del 24 de diciembre: segunda antífona completa («su Justo») en Laudes y Vísperas; Salmo 138 II, «escogido»', () => {
+  const ant = 'Por amor de Sión no callaré, hasta que amanezca, como una aurora, su Justo.';
+  for (const W of [ctx.window.LAUDES, ctx.window.VISPERAS]) assert.ok(JSON.stringify(W.tiempo).includes(ant));
+  assert.equal(ant.slice(0, ctx.window.Completas._.asteriscoAnt(ant)).trim(), 'Por amor');
+  assert.ok(JSON.stringify(ctx.window.VISPERAS.salmos['salmo-138-ii'].texto).includes('porque me has escogido portentosamente,'));
 });
 
 test('comunes y propio del libro: oración propia, segunda lectura y oficio entero cuando lo hay', () => {

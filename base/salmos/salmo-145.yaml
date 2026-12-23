@@ -1,9 +1,10 @@
 # Salmo 145. Texto de la Liturgia de las Horas en español; estrofas separadas por renglón en blanco.
+# Primera estrofa: flexa (†) y metro (*) marcados a mano (Juana, 23/12/2026; ver versosDe en src/completas.js).
 subtitulo: FELICIDAD DE LOS QUE ESPERAN EN DIOS
 texto:
 - |-
-  Alaba, alma mía, al Señor:
-  alabaré al Señor mientras viva,
+  Alaba, alma mía, al Señor: †
+  alabaré al Señor mientras viva, *
   tañeré para mi Dios mientras exista.
 - |-
   No confiéis en los príncipes,
