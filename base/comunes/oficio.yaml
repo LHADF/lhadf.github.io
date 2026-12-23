@@ -1124,7 +1124,7 @@ pastores:
   nombre: Común de pastores
   himno: Puerta de Dios en el redil humano
   salmodia:
-  - ant: Quien quiera ser el primero que sea el ultimo de todos y el servidor de todos.
+  - ant: Quien quiera ser el primero que sea el último de todos y el servidor de todos.
     salmo: salmo-20-2-8-14
   - ant: Cuando aparezca el supremo Pastor, recibiréis la corona de gloria que no se marchita.
     salmo: salmo-91-i
@@ -1191,7 +1191,7 @@ pastores:
       - Y los poderes del infierno no la derrotarán.»
   pascua:
     salmodia:
-    - ant: Quien quiera ser el primero que sea el ultimo de todos y el servidor de todos. Aleluia.
+    - ant: Quien quiera ser el primero que sea el último de todos y el servidor de todos. Aleluia.
       salmo: salmo-20-2-8-14
     - ant: Cuando aparezca el supremo Pastor, recibiréis la corona de gloria que no se marchita. Aleluia.
       salmo: salmo-91-i
@@ -2632,7 +2632,7 @@ difuntos:
   salmodia:
   - ant: De tierra me formaste y me revestiste de carne; Señor, Redentor mío, resucítame en el último día.
     salmo: salmo-39-2-14-17-18-i
-  - ant: Señor, dígnate librarme, date prisa en socorrerme
+  - ant: Señor, dígnate librarme, date prisa en socorrerme.
     salmo: salmo-39-2-14-17-18-ii
   - ant: 'Mi alma tiene sed del Dios vivo: ¿cuándo entraré a ver el rostro del Señor?'
     salmo: salmo-41

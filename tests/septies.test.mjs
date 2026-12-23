@@ -963,6 +963,19 @@ test('base: sin «¡» en lugar de «i» (errata de la extracción del libro)', 
   assert.deepEqual(malos, []);
 });
 
+test('base: antífonas con signo final y sin las erratas de sync corregidas el 23/12/2026', () => {
+  const malos = [], ver = (o, p) => {
+    if (typeof o === 'string') { const t = o.replace(/ †$/, ''); if (t && !/[.!?»]$/.test(t)) malos.push(p + ': ' + t.slice(-40)); }
+    else if (o && typeof o === 'object') for (const [k, x] of Object.entries(o)) if (typeof x === 'object' || /^(ant|inv_ant)/.test(k)) ver(x, p + '/' + k);
+  };
+  const W = ctx.window;
+  for (const [n, d] of [['laudes', W.LAUDES], ['visperas', W.VISPERAS], ['oficio', W.OFICIO]]) for (const c of ['salterio', 'tiempo', 'santoral', 'comunes'])
+    (function rec(o, p) { if (!o || typeof o !== 'object') return; for (const [k, x] of Object.entries(o)) { if (/^(ant$|ant_|inv_ant)/.test(k) && typeof x === 'string') ver(x, p + '/' + k); else rec(x, p + '/' + k); } })(d[c], n + '/' + c);
+  assert.deepEqual(malos, []);
+  const sal = Object.values(W.OFICIO.salmos).concat(Object.values(W.LAUDES.salmos), Object.values(W.VISPERAS.salmos)).map(s => s.texto.join('\n')).join('\n');
+  assert.ok(!/^El (?:hirió|afianzó|alzó|agotó|transforma|no cometió|no olvida|será refugio|la fundó)|\bdió\b|contínuamente|¡que admirable|^IV$/m.test(sal));
+});
+
 test('Completas después de las I Vísperas del I domingo de Adviento: Alma Redemptóris', () => {
   const m = f => CP.armar(f, 'ARG').secciones.find(s => s.k === 'mariana').opciones[0].id;
   assert.equal(m('2026-11-28'), 'alma-sol');

@@ -174,6 +174,7 @@
 - «Salmodia en español - LH ADF.docx»: los puntos de la salmodia a confirmar, ejemplos de cada regla y una hora real en cada modo. Desactualizado: anterior a las reglas del 18 al 22/11.
 - Artifacts privados «Cervus · prueba de la salmodia en español», «Cervus · prueba del peso de los acentos» (selector 600/700/800) y «Cervus · prueba de los Comunes de los santos»: copias de prueba, ya superadas por lo publicado.
 - Página «Septies · Imágenes de la tarjeta»: las 485 imágenes del álbum, vistas en el arco, con la clasificación (incluidos los domingos por ciclo). La selección final ya está en `base/ilustraciones.yaml`.
+- «Salmos y antífonas - app sync y libro - LH ADF.docx» (23/12/2026): diferencias entre la app, sync y el libro. Las erratas claras (apartado 1: 25 en salmos, 45 en antífonas y los puntos finales que faltaban) ya están corregidas en la base (Juana, 23/12/2026); las dudas (apartado 2) y las otras versiones del libro (apartados 4 y 5) esperan decisión: mientras, manda sync.
 
 ## Pendiente
 

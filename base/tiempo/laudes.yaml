@@ -378,7 +378,7 @@ Miércoles de la II semana de Adviento:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - Sobre ti, Jerusalén, amanecerá el Señor.
-  ant_benedictus: Se sentará en el trono de David para siempre y su reino no tendrá fin. Aleluia
+  ant_benedictus: Se sentará en el trono de David para siempre y su reino no tendrá fin. Aleluia.
   preces:
     intro: 'Oremos, hermanos, a nuestro Señor Jesucristo, que en su misericordia nos visita, y digámosle con insistencia:'
     preces:
@@ -581,7 +581,7 @@ Lunes de la III semana de Adviento:
   inv_ant: Al Rey que viene, al Señor que se acerca, venid, adorémosle.
   himno: Una clara voz resuena
   salmodia:
-  - ant: Dichosos los que viven en tu casa, Señor
+  - ant: Dichosos los que viven en tu casa, Señor.
     salmo: salmo-83
   - ant: Venid, subamos al monte del Señor.
     salmo: cantico-is-2-2-5
@@ -762,7 +762,7 @@ IV Domingo de Adviento:
     salmo: salmo-117
   - ant: 'Vendrá el Señor, salid a su encuentro diciendo: «Grande es tu origen, y tu reino no tendrá fin: Dios fuerte, dominador, príncipe de la paz.» Aleluia.'
     salmo: cantico-dn-3-52-57
-  - ant: Tu palabra omnipotente, Señor, vendrá desde su trono real. Aleluia.
+  - ant: Tu palabra omnipotente, Señor, vendrá desde tu trono real. Aleluia.
     salmo: salmo-150
   lectura:
     ref: Rm 13, 11b-12
@@ -1162,7 +1162,7 @@ II Domingo después de Navidad:
   lectura:
     ref: Hb 1, 1-2
     texto: A través de muchas etapas y de muchas maneras habló Dios en otro tiempo a nuestros antepasados por ministerio de los profetas; en estos tiempos, que son los últimos, nos ha hablado por medio de su Hijo, a quien ha constituido heredero de todas las cosas y por quien creó los mundos.
-  ant_benedictus: 'La Virgen siempre fiel dio a luz al Verbo de Dios hecho carne, pero permaneció virgen aún después del parto; alabémosla, pues, diciendo todos: Bendita tú entre las mujeres.'
+  ant_benedictus: 'La Virgen siempre fiel dio a luz al Verbo de Dios hecho carne, pero permaneció virgen aun después del parto; alabémosla, pues, diciendo todos: Bendita tú entre las mujeres.'
 2 de enero, del Tiempo de Navidad:
   inv_ant: A Cristo, que por nosotros ha nacido, venid, adorémosle.
   himno: Ver a Dios en la criatura
@@ -1516,7 +1516,7 @@ IV Domingo del Tiempo Ordinario:
 IV Domingo del Tiempo Ordinario (A):
   ant_benedictus: Dichosos los limpios de corazón, porque ellos verán a Dios.
 IV Domingo del Tiempo Ordinario (B):
-  ant_benedictus: Jesús de Nazareth, el Santo de Dios, ha visitado a su pueblo y lo ha redimido.
+  ant_benedictus: Jesús de Nazaret, el Santo de Dios, ha visitado a su pueblo y lo ha redimido.
 IV Domingo del Tiempo Ordinario (C):
   ant_benedictus: 'Jesús, hablando en Nazaret, donde se había criado, dijo: «Tened por cierto que ningún profeta es bien recibido en su patria.»'
 V Domingo del Tiempo Ordinario:
@@ -1950,7 +1950,7 @@ II Domingo de Cuaresma:
     salmo: salmo-117
   - ant: Cantemos el himno que cantaban los tres jóvenes en el horno de fuego, bendiciendo al Señor.
     salmo: cantico-dn-3-52-57
-  - ant: Alabad al Señor por sus obras mangníficas.
+  - ant: Alabad al Señor por sus obras magníficas.
     salmo: salmo-150
   preces:
     intro: 'Glorifiquemos a Dios, cuya bondad es infinita, y elevemos a él nuestra oración por medio de Jesucristo, que está siempre vivo para interceder en favor nuestro; digámosle:'
@@ -2225,13 +2225,13 @@ III Domingo de Cuaresma:
     texto: 'Este día está consagrado al Señor vuestro Dios; no hagáis duelo ni lloréis. No estéis tristes: la alegría del Señor es vuestra fortaleza.'
 III Domingo de Cuaresma (A):
   inv_ant: A Cristo, el Señor, que por nosotros fue tentado y por nosotros murió, venid, adorémosle.
-  ant_benedictus: 'Dios es espíritu: adoradlo en espíritu y en verdad'
+  ant_benedictus: 'Dios es espíritu: adoradlo en espíritu y en verdad.'
 III Domingo de Cuaresma (B):
   inv_ant: 'Ojalá escuchéis hoy la voz del Señor: «No endurezcáis vuestro corazón.»'
-  ant_benedictus: «Destruid este templo —dice el Señor— y yo lo levantaré en tres días»; esto lo decía refiriéndose al templo de su propio cuerpo
+  ant_benedictus: «Destruid este templo —dice el Señor— y yo lo levantaré en tres días»; esto lo decía refiriéndose al templo de su propio cuerpo.
 III Domingo de Cuaresma (C):
   inv_ant: A Cristo, el Señor, que por nosotros fue tentado y por nosotros murió, venid, adorémosle.
-  ant_benedictus: El Señor, el Dios de vuestros padres, me ha enviado a vosotros
+  ant_benedictus: El Señor, el Dios de vuestros padres, me ha enviado a vosotros.
 VIII Domingo del Tiempo Ordinario (A):
   ant_benedictus: No podéis servir a Dios y al dinero; Dios es el único Señor.
   oracion: Dirige, Señor, la marcha del mundo, según tu voluntad, por los caminos de la paz, y que tu Iglesia se regocije con la alegría de tu servicio. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
@@ -2464,7 +2464,7 @@ IV Domingo de Cuaresma «Lætare»:
     salmo: salmo-117
   - ant: Capaz eres, Señor, de liberarnos de la mano del poderoso; líbranos, Señor, Dios nuestro.
     salmo: cantico-dn-3-52-57
-  - ant: Alabad al Señor por sus obras mangníficas.
+  - ant: Alabad al Señor por sus obras magníficas.
     salmo: salmo-150
   preces:
     intro: 'Glorifiquemos a Dios, cuya bondad es infinita, y elevemos a él nuestra oración por medio de Jesucristo, que está siempre vivo para interceder en favor nuestro; digámosle:'
@@ -2483,13 +2483,13 @@ IV Domingo de Cuaresma «Lætare»:
     texto: 'Este día está consagrado al Señor vuestro Dios; no hagáis duelo ni lloréis. No estéis tristes: la alegría del Señor es vuestra fortaleza.'
 IV Domingo de Cuaresma «Lætare» (A):
   inv_ant: 'Ojalá escuchéis hoy la voz del Señor: «No endurezcáis vuestro corazón.»'
-  ant_benedictus: Nadie, a no ser Cristo, el Hijo de Dios, ha dado la vista a un ciego de nacimiento
+  ant_benedictus: Nadie, a no ser Cristo, el Hijo de Dios, ha dado la vista a un ciego de nacimiento.
 IV Domingo de Cuaresma «Lætare» (B):
   inv_ant: A Cristo, el Señor, que por nosotros fue tentado y por nosotros murió, venid, adorémosle.
-  ant_benedictus: Con inmenso amor, Dios, aun cuando estábamos muertos por nuestros pecados, nos ha vivificado con Cristo
+  ant_benedictus: Con inmenso amor, Dios, aun cuando estábamos muertos por nuestros pecados, nos ha vivificado con Cristo.
 IV Domingo de Cuaresma «Lætare» (C):
   inv_ant: 'Ojalá escuchéis hoy la voz del Señor: «No endurezcáis vuestro corazón.»'
-  ant_benedictus: Padre, he pecado contra ti; ya no merezco ser hijo tuyo
+  ant_benedictus: Padre, he pecado contra ti; ya no merezco ser hijo tuyo.
 Lunes de la IV semana de Cuaresma:
   inv_ant: 'Ojalá escuchéis hoy la voz del Señor: «No endurezcáis vuestro corazón.»'
   himno: ¡Cuántas veces, Señor, me habéis llamado
@@ -2735,9 +2735,9 @@ V Domingo de Cuaresma:
     ref: Lv 23, 4-7
     texto: Éstas son las festividades del Señor, las asambleas litúrgicas que convocaréis a su debido tiempo. El día catorce del primer mes, al atardecer, es la Pascua del Señor. El día quince del mismo mes es la fiesta de los panes ázimos dedicada al Señor. Comeréis panes ázimos durante siete días. El primer día os reuniréis en asamblea litúrgica y no haréis trabajo alguno.
 V Domingo de Cuaresma (A):
-  ant_benedictus: Nuestro amigo Lázaro está dormido; pero voy a ir a despertarlo
+  ant_benedictus: Nuestro amigo Lázaro está dormido; pero voy a ir a despertarlo.
 V Domingo de Cuaresma (B):
-  ant_benedictus: 'Haré con vosotros una alianza nueva: yo seré vuestro Dios, y vosotros seréis mi pueblo'
+  ant_benedictus: 'Haré con vosotros una alianza nueva: yo seré vuestro Dios, y vosotros seréis mi pueblo.'
 V Domingo de Cuaresma (C):
   ant_benedictus: «No penséis en lo antiguo —dice el Señor—; mirad que realizo algo nuevo.»
 Lunes de la V semana de Cuaresma:
@@ -3655,7 +3655,7 @@ Sábado de la II semana de Pascua:
   salmodia:
   - ant: Tus acciones, Señor, son mi alegría, y mi júbilo las obras de tus manos. Aleluia.
     salmo: salmo-91
-  - ant: El nos hace morir y él nos da la vida; él nos hirió y él nos vendará. Aleluia.
+  - ant: Él nos hace morir y él nos da la vida; él nos hirió y él nos vendará. Aleluia.
     salmo: cantico-dt-32-1-12
   - ant: Coronaste de gloria y dignidad a tu Cristo. Aleluia.
     salmo: salmo-8
@@ -3731,11 +3731,11 @@ III Domingo de Pascua:
     ref: Hch 10, 40-43
     texto: Dios resucitó a Jesús al tercer día e hizo que se apareciese no a todo el pueblo, sino a nosotros, que somos los testigos elegidos de antemano por Dios. Nosotros hemos comido y bebido con él, después que Dios lo resucitó de entre los muertos. Y él nos mandó predicar al pueblo y atestiguar que ha sido constituido por Dios juez de vivos y muertos. De él hablan todos los profetas y aseguran que cuantos tengan fe en él recibirán por su nombre el perdón de sus pecados.
 III Domingo de Pascua (A):
-  ant_benedictus: El Mesías tenía que morir, y resucitar de entre los muertos al tercer día. Aleluia
+  ant_benedictus: El Mesías tenía que morir, y resucitar de entre los muertos al tercer día. Aleluia.
 III Domingo de Pascua (B):
-  ant_benedictus: 'Se presentó Jesús en medio de sus discípulos y les dijo: «La paz sea con vosotros.» Aleluia'
+  ant_benedictus: 'Se presentó Jesús en medio de sus discípulos y les dijo: «La paz sea con vosotros.» Aleluia.'
 III Domingo de Pascua (C):
-  ant_benedictus: Ninguno de los discípulos se atrevía a preguntar a Jesús quién era, sabiendo que era el Señor. Aleluia
+  ant_benedictus: Ninguno de los discípulos se atrevía a preguntar a Jesús quién era, sabiendo que era el Señor. Aleluia.
 Lunes de la III semana de Pascua:
   inv_ant: Verdaderamente ha resucitado el Señor. Aleluia.
   himno: La bella flor que en el suelo
@@ -3967,7 +3967,7 @@ Sábado de la III semana de Pascua:
     - Gloria al Padre,y al Hijo, y al Espíritu Santo.
   - - R
     - El Señor ha resucitado del sepulcro. Aleluia. Aleluia.
-  ant_benedictus: 'Dijo Simón Pedro: «Señor, ¿a quién vamos a ir? Tu tienes palabras de vida eterna. Y nosotros hemos creído y sabemos que tú eres el Santo de Dios.» Aleluia.'
+  ant_benedictus: 'Dijo Simón Pedro: «Señor, ¿a quién vamos a ir? Tú tienes palabras de vida eterna. Y nosotros hemos creído y sabemos que tú eres el Santo de Dios.» Aleluia.'
   preces:
     intro: 'Oremos a Cristo, pan de vida, que en el último día resucitará a los que se alimentan con su palabra y con su cuerpo, y digámosle:'
     preces:
@@ -4310,18 +4310,18 @@ V Domingo de Pascua:
     ref: Hch 10, 40-43
     texto: Dios resucitó a Jesús al tercer día e hizo que se apareciese no a todo el pueblo, sino a nosotros, que somos los testigos elegidos de antemano por Dios. Nosotros hemos comido y bebido con él, después que Dios lo resucitó de entre los muertos. Y él nos mandó predicar al pueblo y atestiguar que ha sido constituido por Dios juez de vivos y muertos. De él hablan todos los profetas y aseguran que cuantos tengan fe en él recibirán por su nombre el perdón de sus pecados.
 V Domingo de Pascua (A):
-  ant_benedictus: 'Jesús dijo: «El que me ve, ve también al Padre.» Aleluia'
+  ant_benedictus: 'Jesús dijo: «El que me ve, ve también al Padre.» Aleluia.'
 V Domingo de Pascua (B):
-  ant_benedictus: El que permanece en mí, como yo en él, da mucho fruto. Aleluia
+  ant_benedictus: El que permanece en mí, como yo en él, da mucho fruto. Aleluia.
 V Domingo de Pascua (C):
-  ant_benedictus: 'En esto conocerán todos que sois discípulos míos: en que tenéis caridad unos con otros. Aleluia'
+  ant_benedictus: 'En esto conocerán todos que sois discípulos míos: en que tenéis caridad unos con otros. Aleluia.'
 Lunes de la V semana de Pascua:
   inv_ant: Verdaderamente ha resucitado el Señor. Aleluia.
   himno: La bella flor que en el suelo
   salmodia:
   - ant: Se alegrarán los que se acogen a ti. Aleluia.
     salmo: salmo-5-2-10-12-13
-  - ant: Tuyos son, Señor, la grandeza y el poder, tu eres rey y soberano de todo. Aleluia.
+  - ant: Tuyos son, Señor, la grandeza y el poder, tú eres rey y soberano de todo. Aleluia.
     salmo: cantico-1cro-29-10-13
   - ant: El Señor se sienta como rey eterno. Aleluia.
     salmo: salmo-28
@@ -4604,9 +4604,9 @@ VI Domingo de Pascua:
 VI Domingo de Pascua (A):
   ant_benedictus: Vosotros conocéis al Espíritu Santo, porque permanece con vosotros y está con vosotros.
 VI Domingo de Pascua (B):
-  ant_benedictus: Como el Padre me amó, así también yo os he amado a vosotros; permaneced en mi amor. Aleluia
+  ant_benedictus: Como el Padre me amó, así también yo os he amado a vosotros; permaneced en mi amor. Aleluia.
 VI Domingo de Pascua (C):
-  ant_benedictus: La palabra que estáis oyendo no es mía; es del Padre, que me ha enviado. Aleluia
+  ant_benedictus: La palabra que estáis oyendo no es mía; es del Padre, que me ha enviado. Aleluia.
 Lunes de la VI semana de Pascua:
   inv_ant: Verdaderamente ha resucitado el Señor. Aleluia.
   himno: La bella flor que en el suelo
@@ -4818,7 +4818,7 @@ Sábado de la VI semana de Pascua:
   salmodia:
   - ant: Tus acciones, Señor, son mi alegría, y mi júbilo las obras de tus manos. Aleluia.
     salmo: salmo-91
-  - ant: El nos hace morir y él nos da la vida; él nos hirió y él nos vendará. Aleluia.
+  - ant: Él nos hace morir y él nos da la vida; él nos hirió y él nos vendará. Aleluia.
     salmo: cantico-dt-32-1-12
   - ant: Coronaste de gloria y dignidad a tu Cristo. Aleluia.
     salmo: salmo-8
@@ -4872,7 +4872,7 @@ VII Domingo de Pascua:
   padrenuestro_intro: 'Llenos de fe, invoquemos juntos al Padre, repitiendo la oración que Cristo nos enseñó:'
   inv_ant: Aleluia. A Cristo, el Señor, que asciende al cielo, venid, adorémosle. Aleluia.
   salmodia:
-  - ant: Hombres de Galilea, ¿que hacéis ahí mirando el cielo? Ese Jesús, que ha sido llevado al cielo, vendrá de la misma manera que lo habéis visto subir allá. Aleluia.
+  - ant: Hombres de Galilea, ¿qué hacéis ahí mirando el cielo? Ese Jesús, que ha sido llevado al cielo, vendrá de la misma manera que lo habéis visto subir allá. Aleluia.
     salmo: salmo-62-2-9
   - ant: Ensalzad al Rey de reyes, y cantad un himno a Dios. Aleluia.
     salmo: cantico-dn-3-57-88-56
@@ -5295,7 +5295,7 @@ XX Domingo del Tiempo Ordinario (C):
 XXI Domingo del Tiempo Ordinario:
   oracion: Señor Dios, que unes en un mismo sentir los corazones de los que te aman, impulsa a tu pueblo a amar lo que pides y a desear lo que prometes, para que, en medio de la inestabilidad de las cosas humanas, estén firmemente anclados nuestros corazones en el deseo de la verdadera felicidad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 XXI Domingo del Tiempo Ordinario (A):
-  ant_benedictus: '«Tú eres el Mesías, el Hijo de Dios, vivo.» «Bienaventurado eres tú, Simón: mi Padre te lo ha revelado.»'
+  ant_benedictus: '«Tú eres el Mesías, el Hijo de Dios vivo.» «Bienaventurado eres tú, Simón: mi Padre te lo ha revelado.»'
 XXI Domingo del Tiempo Ordinario (B):
   ant_benedictus: El espíritu es el que da vida; la carne no vale nada. Las palabras que acabo de deciros son espíritu y son vida.
 XXI Domingo del Tiempo Ordinario (C):
@@ -5377,7 +5377,7 @@ XXXI Domingo del Tiempo Ordinario:
 XXXI Domingo del Tiempo Ordinario (A):
   ant_benedictus: 'Uno solo es vuestro Padre: el Dios de cielo y tierra.'
 XXXI Domingo del Tiempo Ordinario (B):
-  ant_benedictus: Amar al prójimo como a sí mismos vale más que todos los holocaustos y sacrificios.
+  ant_benedictus: Amar al prójimo como a sí mismo vale más que todos los holocaustos y sacrificios.
 XXXI Domingo del Tiempo Ordinario (C):
   ant_benedictus: Zaqueo, muy contento, recibió a Jesús en su casa. A esta casa hoy ha llegado la salvación.
 XXXII Domingo del Tiempo Ordinario:
@@ -5385,7 +5385,7 @@ XXXII Domingo del Tiempo Ordinario:
 XXXII Domingo del Tiempo Ordinario (A):
   ant_benedictus: Saldremos al encuentro del Señor, y así estaremos siempre con él.
 XXXII Domingo del Tiempo Ordinario (B):
-  ant_benedictus: 'Nos tiene como gente triste, aunque estamos siempre alegres; por mendigos, aún cuando enriquecemos a muchos; o por gente que nada tiene, cuando en realidad todo lo poseemos: poseemos al Señor de cielo y tierra.'
+  ant_benedictus: 'Nos tienen como gente triste, aunque estamos siempre alegres; por mendigos, aun cuando enriquecemos a muchos; o por gente que nada tiene, cuando en realidad todo lo poseemos: poseemos al Señor de cielo y tierra.'
 XXXII Domingo del Tiempo Ordinario (C):
   ant_benedictus: El que alcance a ser digno de tener parte en el otro mundo es hijo de la resurrección e hijo de Dios.
 XXXIII Domingo del Tiempo Ordinario:

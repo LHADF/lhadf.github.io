@@ -1711,7 +1711,7 @@ II Domingo después de Navidad · I Vísperas:
   padrenuestro_intro: 'Porque Dios ha infundido en nuestros corazones un espíritu filial, nos atrevemos a decir:'
   ant_magnificat: El Don del cielo ha penetrado en las entrañas de la Virgen pura; y ella lleva en su seno un misterio que no había sospechado.
   salmodia:
-  - ant: Con su consentimiento la Virgen concibió y, permeneciendo virgen, dio a luz al Rey de reyes.
+  - ant: Con su consentimiento la Virgen concibió y, permaneciendo virgen, dio a luz al Rey de reyes.
     salmo: salmo-118-105-112
   - ant: Gozad con Jerusalén, porque el Señor hará derivar hacia ella como un río la paz.
     salmo: salmo-15
@@ -1985,7 +1985,7 @@ II Domingo del Tiempo Ordinario:
 II Domingo del Tiempo Ordinario (A):
   ant_magnificat: 'Juan, testigo de la luz, dice: «Jesús es el Hijo de Dios.»'
 II Domingo del Tiempo Ordinario (B):
-  ant_magnificat: 'Andrés dijo a Simón Pedro: «Hemos dado con el Mesías.»Y lo presentó a Jesús.'
+  ant_magnificat: 'Andrés dijo a Simón Pedro: «Hemos dado con el Mesías.» Y lo presentó a Jesús.'
 II Domingo del Tiempo Ordinario (C):
   ant_magnificat: En Caná de Galilea dio Jesús la primera señal por la que reveló su gloria.
 III Domingo del Tiempo Ordinario (A) · I Vísperas:
@@ -2232,7 +2232,7 @@ I Domingo de Cuaresma:
   padrenuestro_intro: 'Unidos fraternalmente, dirijamos al Padre nuestra oración común:'
   ant_magnificat: Vela sobre nosotros, Salvador eterno; sé tú nuestro protector, que no nos sorprenda el tentador astuto.
   salmodia:
-  - ant: Al Señor, tu Dios, adorarás y a él sólo darás culto.
+  - ant: Al Señor, tu Dios, adorarás y a él solo darás culto.
     salmo: salmo-109-1-5-7
   - ant: Ahora es el tiempo propicio, ahora es el día de salvación.
     salmo: salmo-113-a
@@ -2499,7 +2499,7 @@ II Domingo de Cuaresma:
   salmodia:
   - ant: Desde Sión extenderá el Señor el poder de tu cetro, entre esplendores sagrados.
     salmo: salmo-109-1-5-7
-  - ant: Adoramos a un sólo Dios, que hizo el cielo y la tierra.
+  - ant: Adoramos a un solo Dios, que hizo el cielo y la tierra.
     salmo: salmo-113-b
   - ant: Dios no perdonó a su propio Hijo, sino que lo entregó a la muerte por todos nosotros.
     salmo: cantico-1pe-2-21b-24
@@ -2688,11 +2688,11 @@ Viernes de la II semana de Cuaresma:
   padrenuestro_intro: 'Ya que por Jesucristo somos hijos de Dios, oremos confiados a nuestro Padre:'
   oracion: Concédenos, Dios todopoderoso, que, purificados por la penitencia cuaresmal, lleguemos totalmente convertidos a las próximas fiestas pascuales. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 III Domingo de Cuaresma (A) · I Vísperas:
-  ant_magnificat: Ya que hemos recibido la justificación por la fe, estamos en paz con Dios, por medio de nuestro Señor Jesucristo
+  ant_magnificat: Ya que hemos recibido la justificación por la fe, estamos en paz con Dios, por medio de nuestro Señor Jesucristo.
 III Domingo de Cuaresma (B) · I Vísperas:
-  ant_magnificat: 'Cantemos a Cristo crucificado: escándalo para los judíos, necedad para los gentiles; pero salvación de Dios para los llamados'
+  ant_magnificat: 'Cantemos a Cristo crucificado: escándalo para los judíos, necedad para los gentiles; pero salvación de Dios para los llamados.'
 III Domingo de Cuaresma (C) · I Vísperas:
-  ant_magnificat: Todo lo que acontecía a nuestros padres en la antigüedad se cumple para nosotros en la plenitud de los tiempos
+  ant_magnificat: Todo lo que acontecía a nuestros padres en la antigüedad se cumple para nosotros en la plenitud de los tiempos.
 III Domingo de Cuaresma · I Vísperas:
   responsorio:
   - - V
@@ -2784,9 +2784,9 @@ III Domingo de Cuaresma:
 III Domingo de Cuaresma (A):
   ant_magnificat: 'Dice el Señor: «El que beba del agua que yo le dé no tendrá ya sed jamás.»'
 III Domingo de Cuaresma (B):
-  ant_magnificat: «La casa de mi Padre es casa de oración, dice el Señor
+  ant_magnificat: «La casa de mi Padre es casa de oración», dice el Señor.
 III Domingo de Cuaresma (C):
-  ant_magnificat: El que permanece en mí da mucho fruto
+  ant_magnificat: El que permanece en mí da mucho fruto.
 VIII Domingo del Tiempo Ordinario (A):
   ant_magnificat: Dios Padre que alimenta a las aves del cielo y hace crecer los lirios del campo, ¿no hará mucho más por vosotros, sus hijos?
   oracion: Dirige, Señor, la marcha del mundo, según tu voluntad, por los caminos de la paz, y que tu Iglesia se regocije con la alegría de tu servicio. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
@@ -2846,7 +2846,7 @@ Martes de la III semana de Cuaresma:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - 'Yo dije: «Señor, ten misericordia.»'
-  ant_magnificat: Esto mismo hará con vosotros mi Padre celestial, si no perdonais cada uno a vuestro hermano de todo corazón.
+  ant_magnificat: Esto mismo hará con vosotros mi Padre celestial, si no perdonáis cada uno a vuestro hermano de todo corazón.
   preces:
     intro: 'A Cristo, el Señor, que nos mandó velar y orar a fin de no sucumbir en la tentación, digámosle confiadamente:'
     preces:
@@ -2997,7 +2997,7 @@ IV Domingo de Cuaresma «Lætare» (B) · I Vísperas:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - Escúchanos, Señor, y ten piedad, porque hemos pecado contra ti.
-  ant_magnificat: Tanto amó Dios al mundo que le entregó su Hijo único; el que cree en él no perece, sino que tiene vida eterna
+  ant_magnificat: Tanto amó Dios al mundo que le entregó su Hijo único; el que cree en él no perece, sino que tiene vida eterna.
 IV Domingo de Cuaresma «Lætare» (C) · I Vísperas:
   responsorio:
   - - V
@@ -3012,7 +3012,7 @@ IV Domingo de Cuaresma «Lætare» (C) · I Vísperas:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - Escúchanos, Señor, y ten piedad, porque hemos pecado contra ti.
-  ant_magnificat: Cristo ha reconciliado al mundo con Dios; ha hecho de nosotros una creatura nueva
+  ant_magnificat: Cristo ha reconciliado al mundo con Dios; ha hecho de nosotros una creatura nueva.
 IV Domingo de Cuaresma «Lætare» · I Vísperas:
   himno: Insigne defensor de nuestra causa
   preces:
@@ -3036,7 +3036,7 @@ IV Domingo de Cuaresma «Lætare» · I Vísperas:
     salmo: salmo-121
   - ant: Despierta, tú que duermes, surge de entre los muertos; y Cristo con su luz te alumbrará.
     salmo: salmo-129
-  - ant: Dios, por el gran amor con que nos amó, aún cuando estábamos muertos por nuestros pecados, nos vivificó con Cristo.
+  - ant: Dios, por el gran amor con que nos amó, aun cuando estábamos muertos por nuestros pecados, nos vivificó con Cristo.
     salmo: cantico-flp-2-6-11
   lectura:
     ref: 2Co 6, 1-4a
@@ -3083,9 +3083,9 @@ IV Domingo de Cuaresma «Lætare»:
     ref: 1Co 9, 24-25
     texto: Los atletas que corren en el estadio corren todos, pero uno sólo consigue el premio. Corred como él, para conseguirlo. Todo atleta se impone moderación en todas sus cosas. Ellos lo hacen para alcanzar una corona que se marchita; nosotros una que no se ha de marchitar jamás.
 IV Domingo de Cuaresma «Lætare» (A):
-  ant_magnificat: He lavado mis ojos en la fuente; ahora veo, Señor, y creo en ti
+  ant_magnificat: He lavado mis ojos en la fuente; ahora veo, Señor, y creo en ti.
 IV Domingo de Cuaresma «Lætare» (B):
-  ant_magnificat: 'El Hijo del Hombre será levantado en alto: el que cre en él tendrá vida eterna'
+  ant_magnificat: 'El Hijo del Hombre será levantado en alto: el que cree en él tendrá vida eterna.'
 IV Domingo de Cuaresma «Lætare» (C):
   ant_magnificat: 'Este hermano tuyo había muerto y ha vuelto a la vida, se había perdido y lo hemos hallado: hagamos fiesta y alegrémonos.'
 Lunes de la IV semana de Cuaresma:
@@ -3264,9 +3264,9 @@ Viernes de la IV semana de Cuaresma:
   padrenuestro_intro: 'Ya que por Jesucristo somos hijos de Dios, oremos confiados a nuestro Padre:'
   oracion: Señor Dios, que nos proporcionas abundantemente los auxilios que necesita nuestra fragilidad, haz que recibamos con alegría la redención que nos otorgas y que la manifestemos a los demás con nuestra propia vida. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 V Domingo de Cuaresma (A) · I Vísperas:
-  ant_magnificat: El Padre, que ha resucitado a Cristo de entre los muertos, nos vivificará; su Espíritu habita en nosotros
+  ant_magnificat: El Padre, que ha resucitado a Cristo de entre los muertos, nos vivificará; su Espíritu habita en nosotros.
 V Domingo de Cuaresma (B) · I Vísperas:
-  ant_magnificat: El grano de trigo que cae a tierra queda infecundo, si no muere; pero, si muere, produce mucho fruto
+  ant_magnificat: El grano de trigo que cae a tierra queda infecundo, si no muere; pero, si muere, produce mucho fruto.
 V Domingo de Cuaresma (C) · I Vísperas:
   ant_magnificat: No es la ley lo que nos justifica, sino la fe en Cristo.
 V Domingo de Cuaresma · I Vísperas:
@@ -3352,9 +3352,9 @@ V Domingo de Cuaresma:
     ref: Hch 13, 26-30a
     texto: Hermanos, a vosotros envía Dios este mensaje de salvación. Los habitantes de Jerusalén y sus jefes no reconocieron a Jesús, pero, al condenarlo a muerte, dieron cumplimiento a las palabras de los profetas que se leen cada sábado. Y, a pesar de que no encontraron en él causa alguna digna de muerte, pidieron a Pilato que lo hiciera morir. Una vez que cumplieron todo lo que de él estaba escrito, lo bajaron de la cruz y lo depositaron en un sepulcro. Pero Dios lo resucitó de entre los muertos.
 V Domingo de Cuaresma (A):
-  ant_magnificat: Yo soy la resurrección y la vida; quien a mí se una con viva fe, aunque muera, vivirá
+  ant_magnificat: Yo soy la resurrección y la vida; quien a mí se una con viva fe, aunque muera, vivirá.
 V Domingo de Cuaresma (B):
-  ant_magnificat: Cuando sea yo levantado en alto sobre la tierra, atraeré a todos hacia mí
+  ant_magnificat: Cuando sea yo levantado en alto sobre la tierra, atraeré a todos hacia mí.
 V Domingo de Cuaresma (C):
   ant_magnificat: Mujer, yo no te condeno; vete, y en adelante no peques más.
 Lunes de la V semana de Cuaresma:
@@ -4358,11 +4358,11 @@ Viernes de la II semana de Pascua:
   padrenuestro_intro: 'Terminemos nuestra oración con las palabras del Señor:'
   oracion: Dios nuestro, que quisiste que tu Hijo muriera en el patíbulo de la cruz para librarnos del poder del enemigo, te pedimos nos concedas alcanzar la gracia de la resurrección. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 III Domingo de Pascua (A) · I Vísperas:
-  ant_magnificat: Quédate con nosotros, Señor, porque ya es tarde y el día se va. Aleluia
+  ant_magnificat: Quédate con nosotros, Señor, porque ya es tarde y el día se va. Aleluia.
 III Domingo de Pascua (B) · I Vísperas:
-  ant_magnificat: En Cristo, se ha cumplido todo lo escrito en la ley de Moisés, en los profetas y en los salmos. Aleluia
+  ant_magnificat: En Cristo, se ha cumplido todo lo escrito en la ley de Moisés, en los profetas y en los salmos. Aleluia.
 III Domingo de Pascua (C) · I Vísperas:
-  ant_magnificat: 'El discípulo predilecto de Jesús dijo a Pedro: «¡Es el Señor!» Aleluia'
+  ant_magnificat: 'El discípulo predilecto de Jesús dijo a Pedro: «¡Es el Señor!» Aleluia.'
 III Domingo de Pascua · I Vísperas:
   responsorio:
   - - V
@@ -4446,11 +4446,11 @@ III Domingo de Pascua:
     ref: Hb 10, 12-14
     texto: Cristo, habiendo ofrecido un solo sacrificio en expiación de los pecados, está sentado para siempre a la diestra de Dios, y espera el tiempo que falta «hasta que sus enemigos sean puestos por escabel de sus pies». Así, con una sola oblación, ha llevado para siempre a la perfección en la gloria a los que ha santificado.
 III Domingo de Pascua (A):
-  ant_magnificat: Jesús explicó a los discípulos el misterio de la Pascua en todos los pasajes de la Escritura, desde Moisés hasta los profetas. Aleluia
+  ant_magnificat: Jesús explicó a los discípulos el misterio de la Pascua en todos los pasajes de la Escritura, desde Moisés hasta los profetas. Aleluia.
 III Domingo de Pascua (B):
-  ant_magnificat: Los discípulos reconocieron a Jesús al partir el pan. Aleluia
+  ant_magnificat: Los discípulos reconocieron a Jesús al partir el pan. Aleluia.
 III Domingo de Pascua (C):
-  ant_magnificat: Confiado en la palabra de Cristo, Pedro arrastró la red llena de peces. ¡Gloria a Dios! Aleluia
+  ant_magnificat: Confiado en la palabra de Cristo, Pedro arrastró la red llena de peces. ¡Gloria a Dios! Aleluia.
 Lunes de la III semana de Pascua:
   himno: Cantarán, llorarán razas y hombres
   salmodia:
@@ -4950,11 +4950,11 @@ Viernes de la IV semana de Pascua:
   padrenuestro_intro: 'Terminemos nuestra oración con las palabras del Señor:'
   oracion: Dios, autor de nuestra salvación y de nuestra liberación, escucha nuestras súplicas, y a quienes redimiste por la sangre de tu Hijo concédeles poder vivir para ti, y en ti gozar de la felicidad eterna. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 V Domingo de Pascua (A) · I Vísperas:
-  ant_magnificat: Yo soy el camino, la verdad y la vida. Nadie va al Padre sino por mí. Aleluia
+  ant_magnificat: Yo soy el camino, la verdad y la vida. Nadie va al Padre sino por mí. Aleluia.
 V Domingo de Pascua (B) · I Vísperas:
-  ant_magnificat: Vosotros estáis ya limpios por mi palabra, que os he hablado. Aleluia
+  ant_magnificat: Vosotros estáis ya limpios por mi palabra, que os he hablado. Aleluia.
 V Domingo de Pascua (C) · I Vísperas:
-  ant_magnificat: El Hijo del hombre ha entrado en su gloria, y por él Dios ha recibido su exaltación. Aleluia
+  ant_magnificat: El Hijo del hombre ha entrado en su gloria, y por él Dios ha recibido su exaltación. Aleluia.
 V Domingo de Pascua · I Vísperas:
   responsorio:
   - - V
@@ -5038,11 +5038,11 @@ V Domingo de Pascua:
     ref: Hb 10, 12-14
     texto: Cristo, habiendo ofrecido un solo sacrificio en expiación de los pecados, está sentado para siempre a la diestra de Dios, y espera el tiempo que falta «hasta que sus enemigos sean puestos por escabel de sus pies». Así, con una sola oblación, ha llevado para siempre a la perfección en la gloria a los que ha santificado.
 V Domingo de Pascua (A):
-  ant_magnificat: Voy a prepararos un lugar; y os llevaré conmigo, para que donde yo esté estéis también vosotros. Aleluia
+  ant_magnificat: Voy a prepararos un lugar; y os llevaré conmigo, para que donde yo esté estéis también vosotros. Aleluia.
 V Domingo de Pascua (B):
-  ant_magnificat: Si permanecéis en mí, pediréis lo que queráis, y se os dará. Aleluia
+  ant_magnificat: Si permanecéis en mí, pediréis lo que queráis, y se os dará. Aleluia.
 V Domingo de Pascua (C):
-  ant_magnificat: 'Os doy el mandato nuevo: que os améis mutuamente como yo os he amado. Aleluia'
+  ant_magnificat: 'Os doy el mandato nuevo: que os améis mutuamente como yo os he amado. Aleluia.'
 Lunes de la V semana de Pascua:
   himno: Cantarán, llorarán razas y hombres
   salmodia:
@@ -5248,11 +5248,11 @@ Viernes de la V semana de Pascua:
   padrenuestro_intro: 'Terminemos nuestra oración con las palabras del Señor:'
   oracion: Señor, concédenos realizar plenamente en nosotros mismos el misterio pascual, para que la alegría que experimentamos en estas fiestas nos dé una fuerza constante que nos lleve a la salvación. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 VI Domingo de Pascua (A) · I Vísperas:
-  ant_magnificat: Yo rogaré al Padre y él os dará otro Abogado que esté con vosotros para siempre. Aleluia
+  ant_magnificat: Yo rogaré al Padre y él os dará otro Abogado que esté con vosotros para siempre. Aleluia.
 VI Domingo de Pascua (B) · I Vísperas:
-  ant_magnificat: Guardad mis mandamientos, para que mi gozo esté en vosotros, y vuestro gozo quede colmado. Aleluia
+  ant_magnificat: Guardad mis mandamientos, para que mi gozo esté en vosotros, y vuestro gozo quede colmado. Aleluia.
 VI Domingo de Pascua (C) · I Vísperas:
-  ant_magnificat: El Espíritu Santo, que el Padre enviará en mi nombre, os traerá a la memoria todo lo que os he hablado. Aleluia
+  ant_magnificat: El Espíritu Santo, que el Padre enviará en mi nombre, os traerá a la memoria todo lo que os he hablado. Aleluia.
 VI Domingo de Pascua · I Vísperas:
   responsorio:
   - - V
@@ -5336,11 +5336,11 @@ VI Domingo de Pascua:
     ref: Hb 10, 12-14
     texto: Cristo, habiendo ofrecido un solo sacrificio en expiación de los pecados, está sentado para siempre a la diestra de Dios, y espera el tiempo que falta «hasta que sus enemigos sean puestos por escabel de sus pies». Así, con una sola oblación, ha llevado para siempre a la perfección en la gloria a los que ha santificado.
 VI Domingo de Pascua (A):
-  ant_magnificat: El que me ama guardará mi palabra; mi Padre lo amará y vendremos a fijar en él nuestra morada. Aleluia
+  ant_magnificat: El que me ama guardará mi palabra; mi Padre lo amará y vendremos a fijar en él nuestra morada. Aleluia.
 VI Domingo de Pascua (B):
-  ant_magnificat: Vosotros sois mis amigos si hacéis lo que os mando. Aleluia
+  ant_magnificat: Vosotros sois mis amigos si hacéis lo que os mando. Aleluia.
 VI Domingo de Pascua (C):
-  ant_magnificat: La paz os dejo, mi paz os doy. Aleluia
+  ant_magnificat: La paz os dejo, mi paz os doy. Aleluia.
 Lunes de la VI semana de Pascua:
   himno: Cantarán, llorarán razas y hombres
   salmodia:
@@ -6173,7 +6173,7 @@ XIX Domingo del Tiempo Ordinario (A) · I Vísperas:
 XIX Domingo del Tiempo Ordinario (B) · I Vísperas:
   ant_magnificat: Con la fuerza de aquella comida, Elías caminó cuarenta días y cuarenta noches hasta el monte de Dios.
 XIX Domingo del Tiempo Ordinario (C) · I Vísperas:
-  ant_magnificat: Estad alertas como los ciervos que están esperando a su amo.
+  ant_magnificat: Estad alerta como los siervos que están esperando a su amo.
 XIX Domingo del Tiempo Ordinario · I Vísperas:
   oracion: Dios todopoderoso y eterno, a quien confiadamente invocamos con el nombre de Padre, intensifica en nosotros el espíritu de hijos adoptivos tuyos, para que merezcamos entrar en posesión de la herencia que nos tienes prometida. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 XIX Domingo del Tiempo Ordinario:
@@ -6323,7 +6323,7 @@ XXVIII Domingo del Tiempo Ordinario · I Vísperas:
 XXVIII Domingo del Tiempo Ordinario:
   oracion: Te pedimos, Señor, que tu gracia continuamente nos preceda y acompañe, de manera que estemos dispuestos a obrar siempre el bien. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 XXVIII Domingo del Tiempo Ordinario (A):
-  ant_magnificat: A la hora de la cena el Señor llama a todos los invitados:«Venid, que ya está todo preparado.» Aleluia.
+  ant_magnificat: 'A la hora de la cena el Señor llama a todos los invitados: «Venid, que ya está todo preparado.» Aleluia.'
 XXVIII Domingo del Tiempo Ordinario (B):
   ant_magnificat: Vosotros, que lo habéis dejado todo y me habéis seguido, recibiréis el ciento por uno y poseeréis la vida eterna.
 XXVIII Domingo del Tiempo Ordinario (C):

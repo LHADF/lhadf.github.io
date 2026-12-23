@@ -245,7 +245,7 @@ SANTA INÉS, virgen y mártir:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - El Señor la eligió y la predestinó.
-  ant_magnificat: 'Inés, con las manos extendidas, oraba, diciendo: «Ayúdame, Padre santo; estoy acercándome a ti, a quién tanto he amado, a quien siempre he deseado y buscado.»'
+  ant_magnificat: 'Inés, con las manos extendidas, oraba, diciendo: «Ayúdame, Padre santo; estoy acercándome a ti, a quien tanto he amado, a quien siempre he deseado y buscado.»'
   preces:
     intro: 'Alabemos con gozo a Cristo, que elogió a los que permanecen vírgenes a causa del reino de Dios, y supliquémosle, diciendo:'
     preces:
@@ -523,7 +523,7 @@ SANTA ÁGUEDA, virgen y mártir:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - Oh Dios, nos pusiste a prueba, pero nos has dado respiro.
-  ant_magnificat: Señor Jesús, maestro bueno, te doy gracias por que me has hecho vencer los tormentos de mis verdugos; haz, Señor, que llegue felizmente a la felicidad de tu reino eterno.
+  ant_magnificat: Señor Jesús, maestro bueno, te doy gracias porque me has hecho vencer los tormentos de mis verdugos; haz, Señor, que llegue felizmente a la felicidad de tu reino eterno.
   preces:
     intro: 'En esta hora en la que el Señor, cenando con sus discípulos, presentó al Padre su propia vida que luego entregó en la cruz, aclamemos al Rey de los mártires, diciendo:'
     preces:
@@ -921,7 +921,7 @@ LA ANUNCIACIÓN DEL SEÑOR:
     salmo: salmo-109-1-5-7
   - ant: No temas, María, porque has encontrado gracia ante Dios. Concebirás en tu seno y darás a luz un hijo; y se llamará Hijo del Altísimo.
     salmo: salmo-129
-  - ant: Aquí está la esclava del Señor, hágase en mí según su palabra.
+  - ant: Aquí está la esclava del Señor, hágase en mí según tu palabra.
     salmo: cantico-col-1-12-20
   lectura:
     ref: 1Jn 1, 1-3a
@@ -1341,11 +1341,11 @@ SAN MATÍAS, apóstol:
   comun: Del Común de apóstoles.
   himno: Tristes estaban los apóstoles
   salmodia:
-  - ant: Vosotros sois los que habéis perseverado conmigo en mis pruebas. Aleluia
+  - ant: Vosotros sois los que habéis perseverado conmigo en mis pruebas. Aleluia.
     salmo: salmo-115
-  - ant: Yo estoy en medio de vosotros como el que sirve. Aleluia
+  - ant: Yo estoy en medio de vosotros como el que sirve. Aleluia.
     salmo: salmo-125
-  - ant: Ya no os llamo siervos, a vosotros os llamo amigos, porque todo lo que he oído a mi Padre os lo he dado a conocer. Aleluia
+  - ant: Ya no os llamo siervos, a vosotros os llamo amigos, porque todo lo que he oído a mi Padre os lo he dado a conocer. Aleluia.
     salmo: cantico-ef-1-3-10
   lectura:
     ref: Ef 4, 11-13
@@ -2604,7 +2604,7 @@ LA TRANSFIGURACIÓN DEL SEÑOR:
   salmodia:
   - ant: Jesús tomó consigo a Pedro, a Santiago y a su hermano Juan, y los llevó aparte a un alto monte, y se transfiguró en su presencia.
     salmo: salmo-109-1-5-7
-  - ant: 'Una nube brillante los envolvió y de la nube salió una voz que dijo: «Éste es mi Hijo amado, en quién tengo mis complacencias».'
+  - ant: 'Una nube brillante los envolvió y de la nube salió una voz que dijo: «Éste es mi Hijo amado, en quien tengo mis complacencias».'
     salmo: salmo-120
   - ant: 'Cuando bajaban del monte, les dio Jesús esta orden: «A nadie deis a conocer esta visión hasta que el Hijo del hombre resucite de entre los muertos». Aleluia.'
     salmo: cantico-1tm-3-16
@@ -3561,7 +3561,7 @@ SAN VICENTE DE PAÚL, presbítero:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - El Señor es justo y ama la justicia.
-  ant_magnificat: «Lo que hicisteis con uno de mis humildes hermanos, conmigo lo hicísteis», dice el Señor.
+  ant_magnificat: «Lo que hicisteis con uno de mis humildes hermanos, conmigo lo hicisteis», dice el Señor.
   preces:
     intro: 'Pidamos a Dios Padre, fuente de toda santidad, que con la intercesión y el ejemplo de los santos nos ayude, y digamos:'
     preces:
@@ -4769,7 +4769,7 @@ INMACULADA CONCEPCIÓN DE LA SANTÍSIMA VIRGEN MARIA:
   fecha: 12-08
   himno: Mística Rosa de intocados pétalos
   salmodia:
-  - ant: Toda hermosa eres, María, y en tí no se encuentra la mancha original.
+  - ant: Toda hermosa eres, María, y en ti no se encuentra la mancha original.
     salmo: salmo-121
   - ant: Tú eres la gloria de Jerusalén; tú, la alegría de Israel; tú, el orgullo de nuestra raza.
     salmo: salmo-126
@@ -4813,7 +4813,7 @@ LA INMACULADA CONCEPCIÓN DE LA SANTÍSIMA VIRGEN MARIA:
   fecha: 12-08
   himno: Mística Rosa de intocados pétalos
   salmodia:
-  - ant: Toda hermosa eres, María, y en tí no se encuentra la mancha original.
+  - ant: Toda hermosa eres, María, y en ti no se encuentra la mancha original.
     salmo: salmo-121
   - ant: Tú eres la gloria de Jerusalén; tú, la alegría de Israel; tú, el orgullo de nuestra raza.
     salmo: salmo-126

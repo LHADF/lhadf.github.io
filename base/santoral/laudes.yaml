@@ -181,7 +181,7 @@ SANTA INÉS, virgen y mártir:
   inv_ant: Venid, adoremos al Señor, rey de las vírgenes.
   himno: Nos apremia el amor, vírgenes santas
   salmodia:
-  - ant: Mi Señor Jesucristo ha puestro en mi dedo un anillo nupcial y sobre mi cabeza ha colocado una corona de esposa.
+  - ant: Mi Señor Jesucristo ha puesto en mi dedo un anillo nupcial y sobre mi cabeza ha colocado una corona de esposa.
     salmo: salmo-62-2-9
   - ant: Estoy desposada con aquel a quien sirven los ángeles y cuya belleza admiran el sol y la luna.
     salmo: cantico-dn-3-57-88-56
@@ -1262,7 +1262,7 @@ SANTOS FELIPE Y SANTIAGO, apóstoles:
     salmo: salmo-62-2-9
   - ant: Tanto tiempo hace que estoy con vosotros y ¿no me acabas de conocer? Felipe, el que me ve ve también a mi Padre. Aleluia.
     salmo: cantico-dn-3-57-88-56
-  - ant: 'No se aflija vuestro corazón: tened fe viva en Dios y tenedla también en mi; en la casa de mi Padre hay muchas moradas. Aleluia.'
+  - ant: 'No se aflija vuestro corazón: tened fe viva en Dios y tenedla también en mí; en la casa de mi Padre hay muchas moradas. Aleluia.'
     salmo: salmo-149
   lectura:
     ref: Ef 2, 19-22
@@ -2086,7 +2086,7 @@ SANTOS PEDRO Y PABLO, APÓSTOLES:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - Consagraron sus vidas al servicio de nuestro Señor Jesucristo.
-  ant_benedictus: 'Dijo Simón Pedro: «Señor, ¿a quién vamos a ir? Tu tienes palabras de vida eterna. Y nosotros hemos creído y sabemos que tú eres el Santo de Dios.» Aleluia.'
+  ant_benedictus: 'Dijo Simón Pedro: «Señor, ¿a quién vamos a ir? Tú tienes palabras de vida eterna. Y nosotros hemos creído y sabemos que tú eres el Santo de Dios.» Aleluia.'
   preces:
     intro: 'Oremos, hermanos, a Cristo, el Señor, que quiso edificar su Iglesia sobre el cimiento de los apóstoles y profetas, y digámosle confiados:'
     preces:
@@ -3123,7 +3123,7 @@ SANTA MÓNICA:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - Dios la socorre al despuntar la aurora.
-  ant_benedictus: La escuchaste, Señor, cuando, regando con sus lágrimas la tierra, acudía a tí en la oración.
+  ant_benedictus: La escuchaste, Señor, cuando, regando con sus lágrimas la tierra, acudía a ti en la oración.
   preces:
     intro: 'Unidos, hermanos, a las mujeres santas, aclamemos a Jesús, nuestro Salvador, y supliquémosle diciendo:'
     preces:
@@ -3530,7 +3530,7 @@ SAN MATEO, apóstol y evangelista:
     - Gloria al Padre, y al Hijo, y al Espíritu Santo.
   - - R
     - Los nombrarás príncipes sobre toda la tierra.
-  ant_benedictus: 'Jesús vio a un hombre, llamado Mateo, sentado ante la mesa de cobro de los impuestos, y le dijo: «sígueme»; él se levantó y lo siguió.'
+  ant_benedictus: 'Jesús vio a un hombre, llamado Mateo, sentado ante la mesa de cobro de los impuestos, y le dijo: «Sígueme»; él se levantó y lo siguió.'
   preces:
     intro: 'Demos gracias a nuestro Padre que está en los cielos, porque por medio de los apóstoles nos ha dado parte en la herencia de los elegidos, y aclamémosle diciendo:'
     preces:
