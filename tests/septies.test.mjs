@@ -958,6 +958,7 @@ test('base: sin «¡» en lugar de «i» (errata de la extracción del libro)', 
     else if (e.name.endsWith('.yaml')) readFileSync(u, 'utf8').split('\n').forEach((l, i) => {
       // pegado a una letra («m¡», «de¡») o palabras que empiezan con «i» («¡mitad», «¡mito», «¡da»)
       if (/\p{L}¡|¡(?:mit|da\b|nclus|nmens|gual|glesia\b)/u.test(l)) malos.push(e.name + ':' + (i + 1));
+      if (/(?<!\p{L})(?:dió|tí)(?!\p{L})/u.test(l)) malos.push(e.name + ':' + (i + 1));   // tildes de más (23/12/2026)
     }); } };
   recorrer(dir);
   assert.deepEqual(malos, []);
