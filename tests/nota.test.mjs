@@ -30,10 +30,16 @@ test('la cuerda suena en La y se corre de a medio tono, hasta una quinta', () =>
   assert.equal(N.alt(99), 7); assert.equal(N.alt(undefined), 0);
 });
 
-test('la cuerda repetida se abrevia a tres pulsos; en los himnos, no', () => {
+test('la cuerda repetida se abrevia a tres pulsos; en himnos y antífonas, no', () => {
   const sec = [[55, 1, 0, 1, 0], ...[2, 3, 4, 5, 6].map(k => [60, 1, 0, k, 0]), [62, 1, 0, 7, 0], [60, 2, 0, 8, 0], [null, 1, 0]];
   const f = a => N.pasos(sec, a).map(p => `${p.h}:${p.d}`).join(' ');
   assert.equal(f(true), '55:1 60:1 60:1 60:1 62:1 60:2 null:1');
   assert.equal(f(false), '55:1 60:1 60:1 60:1 60:1 60:1 62:1 60:2 null:1');
   assert.equal(N.pasos(sec, true)[1].luz.length, 5);
+});
+
+test('la entonación llega hasta el asterisco', () => {
+  const g = readFileSync(new URL('../base/gregoriano/salva-nos.gabc', import.meta.url), 'utf8');
+  assert.equal(N.hastaAsterisco(g), 4);   // SAlva nos: sol, la-do, do
+  assert.equal(N.hastaAsterisco('%%(c4) A(g)men.(h)'), 0);
 });

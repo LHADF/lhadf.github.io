@@ -319,7 +319,7 @@ function marcas(s){ // ℣ ℟ * † ✠ en rojo
 /* ---------- Partituras (Exsurge, igual que el Cantoral) ---------- */
 let _id=0; const GAB=new Map();
 // sal: partitura de la salmodia (los acentos del modo van en 700, docs/diseno.md)
-function partituraHTML(gabc, glosa, drop=true, sal=false, lengua='la', himno=false){ const id='g'+(++_id); GAB.set(id,{gabc,glosa,drop,himno}); return `<div class="partitura${sal?' sal-p':''}" lang="${lengua}" data-g="${id}"><p class="cargando">Preparando la partitura…</p></div>`; }
+function partituraHTML(gabc, glosa, drop=true, sal=false, lengua='la', oir={}){ const id='g'+(++_id); GAB.set(id,{gabc,glosa,drop,oir}); return `<div class="partitura${sal?' sal-p':''}" lang="${lengua}" data-g="${id}"><p class="cargando">Preparando la partitura…</p></div>`; }
 const cacheSvg=new Map();
 function svgDe(id, ancho, tam){ // tam: tamaño de la letra y de la traducción, en unidades de la partitura
   const it=GAB.get(id); if(!it) return Promise.reject();
@@ -495,7 +495,7 @@ function salmoHTML(sal){
       const vs=sal.aleluyas.flatMap(e=>[`Aleluia. † ${e[0]} * Aleluia.`, `${e[1]} * Aleluia, aleluia.`]);
       const lin=(v,i)=>{ const ls=SAL.renglonesVerso(SAL.pautarVerso(v,cod,'es',i===0));
         return ls.map((l,k)=>`<p class="v">${k===ls.length-1?'<span class="k">℟.</span> ':''}${sinSigue(l)}</p>`).join(''); };
-      if(modo==='primer'||modo==='todos') h+=partituraHTML(`name:salmo;\ntono:${cod};\n%%\n${SAL.gabcSalmo(modo==='todos'?vs:vs.slice(0,1),cod,'es',{marcas:true, renglones:true, siguiente:modo==='todos'?null:vs[1]})}`, null, false, true, 'es');
+      if(modo==='primer'||modo==='todos') h+=partituraHTML(`name:salmo;\ntono:${cod};\n%%\n${SAL.gabcSalmo(modo==='todos'?vs:vs.slice(0,1),cod,'es',{marcas:true, renglones:true, siguiente:modo==='todos'?null:vs[1]})}`, null, false, true, 'es', OIR.salmo);
       const desde=(modo==='primer'||modo==='todos')?(modo==='todos'?vs.length:1):0;
       h+=`<div class="versos al19">${sal.aleluyas.map((e,k)=>{ const par=[2*k,2*k+1].filter(i=>i>=desde); return par.length?`<div class="est">${par.map(i=>lin(vs[i],i)).join('')}</div>`:''; }).join('')}</div>`;
     } else {
@@ -523,7 +523,7 @@ function salmoHTML(sal){
     const lista=modo==='todos'?todos.filter(v=>!ESTRIBILLO.test(v)):todos.slice(0,np);
     let g=SAL.gabcSalmo(lista,cod,L,{marcas:true, entonarEn:ent, renglones:true, siguiente:modo==='primer'&&todos[lista.length]&&!ESTRIBILLO.test(todos[lista.length])?todos[lista.length]:null});   // acento en negrita y preparatorias en cursiva, como en el pautado
     if(cruzIni) g=g.replace(/^(\([^)]*\)\s*)/,'$1†() ');   // la † al comienzo de lo que sigue de la antífona
-    h+=partituraHTML(`name:salmo;\ntono:${cod};\n%%\n${g}`, null, false, true, 'es');
+    h+=partituraHTML(`name:salmo;\ntono:${cod};\n%%\n${g}`, null, false, true, 'es', OIR.salmo);
     // traducción de los versos que van en partitura, debajo de ella
     if(interTodos) h+=`<div class="versos inter gl-part">${lista.map((v,i)=>`<p class="v">${glosaVerso(v,interTodos[i]).map((x,k)=>x?`<span class="gl ${k?'h2':'h1'}">${esc(x)}</span>`:'').join('')}</p>`).join('')}</div>`;
     if(modo==='todos') return h;
@@ -639,15 +639,15 @@ function cita(t){ return String(t||'').replace(/(^|[\s;(—–])([123])(?=\p{Lu}
 // La capitular no va en negrita (la G sola); lo que sigue, sí, como lo dice la asamblea; la segunda letra en mayúscula, como «DEus».
 function partituraInvocacion(gabc, glosa){
   const i=gabc.search(/<b>Gl[óo]<\/b>\(/), clave=/%%\s*(\([cf]b?\d\))/.exec(gabc);
-  if(i<0 || !clave) return partituraHTML(gabc, glosa);
+  if(i<0 || !clave) return partituraHTML(gabc, glosa, true, false, 'la', OIR.invocacion);
   const a=gabc.slice(0,i).replace(/\s*\(Z\)\s*$/,'')+'\n';
   const b='name:Gloria Patri;\n%%\n'+clave[1]+' '+gabc.slice(i).replace(/^<b>Gl([óo])<\/b>/,'G<b>L$1</b>');
   const j=glosa ? glosa.findIndex(p=>/^Gl[óo]ria/.test(p[0])) : -1;
-  return partituraHTML(a, j>0?glosa.slice(0,j):glosa) + partituraHTML(b, j>0?glosa.slice(j):null);
+  return partituraHTML(a, j>0?glosa.slice(0,j):glosa, true, false, 'la', OIR.invocacion) + partituraHTML(b, j>0?glosa.slice(j):null, true, false, 'la', OIR.invocacion);
 }
 function vrHTML(sec){
   if((!CANTA() || !sec.gabc) && sec.rec) return recitadoHTML(sec.rec);   // sin partitura: siempre recitado
-  if(S.canto && S.antGreg && sec.gabc) return sec.tono ? partituraInvocacion(sec.gabc, sec.glosa) : partituraHTML(sec.gabc, sec.glosa);
+  if(S.canto && S.antGreg && sec.gabc) return sec.tono ? partituraInvocacion(sec.gabc, sec.glosa) : partituraHTML(sec.gabc, sec.glosa, true, false, 'la', sec.es_k==='inv'||/^name:\s*Domine labia/m.test(sec.gabc) ? OIR.invocacion : {});
   if(BI() && sec.ilv) return `<div class="vr il"><p><span class="k">℣.</span> <span class="segs">${interHTML(sec.ilv)}</span></p><p><span class="k">℟.</span> <span class="segs">${interHTML(sec.ilr)}</span></p></div>`;
   const v=txt(sec.v), r=txt(sec.r);
   const ln=(k,o)=>`<p><span class="k">${k}.</span> ${marcas(o.p)}${o.s?`<span class="gl">${marcas(o.s)}</span>`:''}</p>`;
@@ -671,11 +671,12 @@ function prosaHTML(o, amen, extra, il){
   if(t.s) h+=`<p class="gl">${marcas(t.s)}${amen?' '+esc(txt(amen).s||''):''}</p>`;
   return h;
 }
+let _hastaAnt=0;   // la repetición no lleva asterisco: la misma entonación que la primera vez
 function antHTML(sec){
   const a=sec.rep?antDe(sec.rep):sec; if(!a) return '';
   if(!CANTA() && a.rec) return recitadoHTML(a.rec,'ant');
   // soloCanto: antífona propia en gregoriano (propios.yaml) que va si se canta; recitado, el texto español. Repetida: la de toda la asamblea
-  if(S.canto && S.antGreg && a.gabc && (CANTA() || !a.soloCanto)) return `<div class="ant-greg">${partituraHTML(sec.rep && a.gabcRep ? a.gabcRep : a.gabc, a.glosa)}</div>`;
+  if(S.canto && S.antGreg && a.gabc && (CANTA() || !a.soloCanto)) return `<div class="ant-greg">${partituraHTML(sec.rep && a.gabcRep ? a.gabcRep : a.gabc, a.glosa, true, false, 'la', S.hora==='completas' ? {hasta:_hastaAnt=NotaClave.hastaAsterisco(a.gabc)||_hastaAnt} : {})}</div>`;   // Completas: al escucharla, solo la entonación
   if(BI() && a.il) return `<div class="ant il"><p><span class="n">${esc(a.n||'Ant.')}</span> ${interHTML(a.il)}</p></div>`;
   const t=txt(a.t), cruz=!sec.rep && cruzVale(a), tp=t.p.replace(CRUZ_ANT,'');   // la † solo la primera vez, si vale
   // Antífona de un salmo o cántico, la primera vez: hasta el asterisco la entona uno (texto normal), desde ahí siguen todos
@@ -729,7 +730,7 @@ function himnoHTML(sec){
   }
   // rubGreg: rúbrica del himno gregoriano (si la base la trae); cantado, arriba de la primera nota
   if(!CANTA() && o.rec) return h+(o.rubGreg?`<p class="rub">${esc(o.rubGreg)}</p>`:'')+recitadoHTML(o.rec,'estrofas');
-  if(S.canto && o.gabc) return h+partituraHTML(o.rubGreg ? o.gabc.replace(/(%%[\s\S]*?\)\s*)(\S)/, (m,a,b)=>a+'<alt>¶'+o.rubGreg+'</alt>'+b) : o.gabc, S.trad?o.glosa:null, true, false, 'la', true);   // himno: al escucharlo, frase por frase (src/nota.js)
+  if(S.canto && o.gabc) return h+partituraHTML(o.rubGreg ? o.gabc.replace(/(%%[\s\S]*?\)\s*)(\S)/, (m,a,b)=>a+'<alt>¶'+o.rubGreg+'</alt>'+b) : o.gabc, S.trad?o.glosa:null);
   // Traducción anclada: cada par se ubica en la línea donde aparece su primera palabra latina, en orden
   const glosaLineas=(est,pares)=>{
     const pos=[]; est.forEach((e,ie)=>e.forEach((l,il)=>l.split(/\s+/).forEach(w=>{ const n=normPal(w); if(n) pos.push({n,ie,il}); })));
@@ -822,7 +823,7 @@ function examenHTML(sec){
 }
 function respHTML(sec){
   // Cantado: en gregoriano (si hay melodía para el tiempo); recitado: en español
-  if(CANTA() && sec.gabc) return partituraHTML(sec.gabc, S.trad?sec.glosa:null)+(sec.rub?`<p class="rub">${esc(sec.rub)}</p>`:'');
+  if(CANTA() && sec.gabc) return partituraHTML(sec.gabc, S.trad?sec.glosa:null, true, false, 'la', /^office-part:\s*Antiph/m.test(sec.gabc) ? {} : OIR.responsorio)+(sec.rub?`<p class="rub">${esc(sec.rub)}</p>`:'');
   const es=VES(); const la=sec.l.la, sp=sec.l[es]||sec.l.es79||sec.l.es;
   const P= S.lengua==='es'? sp : la; const Sx= S.lengua==='bi'? (sec.lit? sec.lit.map((x,i)=>[la[i][0],x]) : sp) : null;
   return `<div class="vr">${P.map((x,i)=>x[0]==='rub' ? `<p class="rub">${esc(x[1])}</p>` : `<p${x[0]==='V'?' class="pv"':''}><span class="k">${x[0]==='V'?'℣':'℟'}.</span> ${x[0]==='R'?'<b>'+marcas(x[1])+'</b>':marcas(x[1])}${Sx&&Sx[i]?`<span class="gl">${marcas(Sx[i][1])}</span>`:''}</p>`).join('')}</div>`;
@@ -943,7 +944,7 @@ function horaHTML(){
       case 'himno': h+=himnoHTML(sec); break;
       case 'invop': if(CANTA()) h+=`<div class="opciones" role="group" aria-label="Invitatorio">${[['greg','Gregoriano'],['es','En español']].map(([v,n])=>`<button data-act="invit" data-v="${v}" aria-pressed="${INV()===v}">${n}</button>`).join('')}</div>`; break;
       case 'invgreg': h+=`<div class="ant-greg">${partituraHTML(sec.ant.gabc, S.trad?sec.ant.glosa:null)}</div><p class="rub">La antífona se repite después de cada estrofa.</p>`
-        +sec.estrofas.map(e=>partituraHTML(e.gabc, S.trad?e.glosa:null, false)).join(''); break;
+        +sec.estrofas.map(e=>partituraHTML(e.gabc, S.trad?e.glosa:null, false, false, 'la', OIR.invocacion)).join(''); break;
       case 'ant': h+=antHTML(sec)+otrasSalmoHTML(r, secAct, sec); break;
       case 'salmoinv': {   // Salmo 94 del invitatorio: en estrofas, con capitular, «Venid, postrémonos por tierra» en versalitas
         // y la antífona repetida después de cada estrofa (después de la última, la repetición que sigue al salmo)
@@ -980,14 +981,14 @@ function horaHTML(){
           const cod=tonoDe(sec), lista=S.salmos==='todos'?sec.versos:S.salmos==='pautado'?[]:sec.versos.slice(0,1);
           h+=`<div class="salmo-h"><div class="cab"><span class="t">${esc(sec.titulo)}</span>${selectorModo(sec)}</div></div>`;
           // con la capitular del gregoriano (en la partitura) o, si no hay partitura, en el primer verso
-          if(lista.length) h+=partituraHTML(versalitasGabc(`name:cantico;\ntono:${cod};\n%%\n${SAL.gabcSalmo(lista,cod,'la',{entonarTodos:true, marcas:true, renglones:true, siguiente:sec.versos[lista.length]})}`), S.trad&&sec.inter?lista.flatMap((v,i)=>sec.inter[i]||[]):null, true, true);
+          if(lista.length) h+=partituraHTML(versalitasGabc(`name:cantico;\ntono:${cod};\n%%\n${SAL.gabcSalmo(lista,cod,'la',{entonarTodos:true, marcas:true, renglones:true, siguiente:sec.versos[lista.length]})}`), S.trad&&sec.inter?lista.flatMap((v,i)=>sec.inter[i]||[]):null, true, true, 'la', OIR.salmo);
           const resto=sec.versos.slice(lista.length);
           if(resto.length) h+=`<div class="versos${S.trad?' inter':''}">${versosMarcados(resto.map(v=>SAL.marcadoVerso(SAL.pautarVerso(v,cod,'la',true))),S.trad&&sec.inter?sec.inter.slice(lista.length):null, !lista.length)}</div>`;
           break;
         }
         h+=`<div class="salmo-h"><span class="t">${esc(sec.titulo)}</span></div>`
           +(!sec.gabc ? `<div class="versos${S.trad?' inter':''}">${versosMarcados(sec.versos,S.trad?sec.inter:null,true)}</div>`   // sin partitura (Benedictus): todo pautado
-            : CANTA() ? partituraHTML(sec.gabc.replace(/initial-style:\s*0;?\n?/,''), S.trad?sec.glosa:null, true, true)   // Nunc dimíttis: acentos del modo en 700, como el pautado; capitular del gregoriano
+            : CANTA() ? partituraHTML(sec.gabc.replace(/initial-style:\s*0;?\n?/,''), S.trad?sec.glosa:null, true, true, 'la', OIR.salmo)   // Nunc dimíttis: acentos del modo en 700, como el pautado; capitular del gregoriano
               +`<div class="versos${S.trad?' inter':''}">${versosMarcados(sec.versos,S.trad?sec.inter:null)}</div>`
             : `<div class="versos${S.trad?' inter':''}">${versosMarcados([sec.verso1,...sec.versos],S.trad?[sec.inter1,...sec.inter]:null,true)}</div>`); break;
       case 'preces': {

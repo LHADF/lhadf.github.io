@@ -1,18 +1,18 @@
 /* ---------- La nota de la clave (en prueba, rama prueba-nota-clave; 22/12/2026) ----------
    Mantener apretada la clave de un tetragrama hace sonar la primera nota de ese renglón, para tomar la nota antes de cantar, y
-   abre al lado un cartel chico con cinco controles en cruz: en el centro, escuchar o parar (toca desde ese renglón hasta el
-   final de la pieza; en los himnos, hasta la primera pausa, y con otro toque sigue; las notas repetidas de la cuerda se abrevian); arriba y abajo, la altura, de a medio tono; a la izquierda y a la derecha, más lento y más rápido.
+   abre al lado un cartel chico con cinco controles en cruz: en el centro, escuchar o parar (ver «OIR»); arriba y abajo, la altura, de a medio tono; a la izquierda y a la derecha, más lento y más rápido.
    El cartel queda abierto al soltar y se cierra al tocar afuera. Con la clave apretada, deslizar hacia arriba o hacia abajo
    también cambia la altura. La altura (S.notaAlt) y la velocidad (S.notaVel) valen para todas las piezas y se recuerdan.
 
-   Altura. El tetragrama no fija la altura real: se fija la de la cuerda (la dominante del modo), por defecto en La
-   (220 Hz), así todas las piezas quedan en una altura cómoda y las del mismo modo no saltan. La cuerda se sabe:
+   Es una ayuda para entonar, no para aprender la pieza: toca un tramo y se detiene; otro toque sigue con el que viene.
+
+   Altura. El tetragrama no fija la altura real: se fija la de la cuerda (la dominante del modo), por defecto en La, así todas las piezas quedan en una altura cómoda y las del mismo modo no saltan. La cuerda se sabe:
    - en la salmodia, por el tono (encabezado «tono:» del GABC);
    - en lo demás, por el modo, si la pieza termina en la final de ese modo (o en su cofinal);
    - si termina en otra nota (Salva nos, En clara vox), es la nota de la cuerda de ese modo que haya en la pieza;
    - sin modo (la invocación, el Nunc dimíttis), la nota que más se repite, o la que diga el encabezado «cuerda:» del GABC
      (una letra): el Ángelus, para que sus cuatro partes queden a la misma altura.
-   Las alturas van en semitonos (como MIDI): La = 57. */
+   Las alturas van en semitonos (como MIDI): La = 57 (220 Hz); suena una octava más arriba, en el registro de la flauta. */
 const NotaClave=(()=>{
   // modo: [final, semitonos de la final a la cuerda]
   const MODOS={1:[2,7],2:[2,3],3:[4,8],4:[4,5],5:[5,7],6:[5,4],7:[7,7],8:[7,5]};
@@ -48,12 +48,26 @@ const NotaClave=(()=>{
     }
     return out;
   }
+  // Cuántas notas hay antes del primer asterisco (la entonación); 0 si no lo tiene
+  function hastaAsterisco(gabc){
+    const c=gabc.slice(gabc.indexOf('%%')+2).replace(/\([cf]b?\d\)/,''), i=c.indexOf('*'); if(i<0) return 0;
+    return (c.slice(0,i).match(/\([^)]*\)/g)||[]).reduce((n,g)=>n+(g.replace(/\[[^\]]*\]/g,'').replace(/[a-m][xy#]/g,'').match(/[a-m]/gi)||[]).length,0);
+  }
   const alt=x=>Math.max(-TOPE,Math.min(TOPE,Math.round(+x||0)));
   const real=(nota,cda,a)=>nota-cda+LA+alt(a);           // altura que suena
   const hz=n=>440*Math.pow(2,(n-69)/12);
-  return {pasos, vel, factor, pulso, TOPEV, cuerda, real, hz, alt, TOPE, LA, tetra:n=>TETRA[clase(n)], nombre:n=>REAL[clase(n)]};
+  return {hastaAsterisco, pasos, vel, factor, pulso, TOPEV, cuerda, real, hz, alt, TOPE, LA, tetra:n=>TETRA[clase(n)], nombre:n=>REAL[clase(n)]};
 })();
 if(typeof module!=='undefined' && module.exports) module.exports=NotaClave;
+
+// Cómo se escucha cada pieza: corte, la pausa más chica en la que se detiene (en pulsos, como en «secuencia»); abrevia, si las
+// notas repetidas de la cuerda duran solo tres pulsos; hasta, si termina en la nota de ese número. Sin nada (himnos, antífonas y
+// lo demás): se detiene en cada pausa, aunque sea chica, y en el asterisco, y no abrevia.
+const OIR={
+  invocacion:{abrevia:true, corte:1.6},    // por partes: hasta la barra entera o la doble
+  responsorio:{abrevia:true, corte:2.2},   // hasta la doble barra
+  salmo:{abrevia:true, corte:2.2},         // salmos y cánticos evangélicos: el verso
+};
 
 // Guarda en cada renglón del SVG la nota que da su clave, y en el SVG, la cuerda (quedan en el HTML que se reutiliza)
 function anotarNotas(svg, score, gabc){
@@ -89,7 +103,7 @@ function secuencia(score){
       } else if(n.isDivider && sec.length){
         const p=es(n,'Virgula')?.3 : es(n,'QuarterBar')?.5 : es(n,'HalfBar')||es(n,'DominicanBar')?1 : es(n,'FullBar')?1.6 : 2.2;
         if(sec[sec.length-1][0]==null) sec[sec.length-1][1]=Math.max(p,sec[sec.length-1][1]); else sec.push([null,p,r]);
-      }
+      } else if(sec.length && sec[sec.length-1][0]!=null && (n.lyrics||[]).some(l=>/\*/.test(l.originalText||l.text||''))) sec.push([null,.5,r]);   // asterisco sin barra
     }
   });
   while(sec.length && sec[sec.length-1][0]==null) sec.pop();
@@ -112,8 +126,18 @@ function zonasClave(svg){
   });
 }
 
-/* Sonido: un timbre de flauta de órgano, sostenido, hecho con Web Audio (sin archivos). */
-const NT={ctx:null, osc:null, gan:null, g:null, espera:0, duerme:0, act:null};
+/* Sonido: un timbre de flauta, suave y claro, hecho con Web Audio (sin archivos). Cada nota es un sonido aparte: al cambiar, uno
+   se apaga mientras el otro entra, sin deslizarse de una altura a la otra. */
+const NT={ctx:null, voz:null, g:null, espera:0, duerme:0, act:null, onda:null};
+function nuevaVoz(c, n, t){
+  if(!NT.onda || NT.onda.c!==c) NT.onda={c, w:c.createPeriodicWave(new Float32Array(6), new Float32Array([0,1,.2,.09,.02,.008]), {disableNormalization:true})};
+  const o=c.createOscillator(), g=c.createGain(), v=c.createOscillator(), vg=c.createGain();
+  o.setPeriodicWave(NT.onda.w); o.frequency.value=NotaClave.hz(n+12);
+  g.gain.setValueAtTime(0,t); g.gain.setTargetAtTime(.24,t,.022);
+  v.frequency.value=4.8; vg.gain.setValueAtTime(0,t); vg.gain.setTargetAtTime(4,t+.45,.3); v.connect(vg).connect(o.detune);   // vibrato apenas, en las notas largas
+  o.connect(g).connect(c.destination); o.start(t); v.start(t);
+  return {n, fin(t, tau=.022){ t=Math.max(t,c.currentTime); g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0,t,tau); o.stop(t+tau*9); v.stop(t+tau*9); }};
+}
 function sonidoCtx(){
   if(!NT.ctx){ const A=window.AudioContext||window.webkitAudioContext; if(!A) return null; NT.ctx=new A(); }
   return NT.ctx;
@@ -129,37 +153,36 @@ document.addEventListener('click',habilitarSonido,true);
 // Sin sonar nada, el audio se suspende (batería) y devuelve la sesión al sistema
 function dormirSonido(){
   clearTimeout(NT.duerme);
-  NT.duerme=setTimeout(()=>{ if(NT.osc || !NT.ctx) return; NT.ctx.suspend().catch(()=>{}); try{ if(navigator.audioSession) navigator.audioSession.type='auto'; }catch(e){} },600);
+  NT.duerme=setTimeout(()=>{ if(NT.voz || !NT.ctx) return; NT.ctx.suspend().catch(()=>{}); try{ if(navigator.audioSession) navigator.audioSession.type='auto'; }catch(e){} },600);
 }
 function sonar(n){
   const c=sonidoCtx(); if(!c) return;
   clearTimeout(NT.duerme);
-  if(NT.osc){ NT.osc.frequency.setTargetAtTime(NotaClave.hz(n), c.currentTime, .015); return; }
   // en el iPhone, que suene aunque esté en silencio (como un video): solo mientras dura la nota
-  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  if(!NT.voz) try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
   if(c.state!=='running') c.resume().catch(()=>{});
-  const o=c.createOscillator(), g=c.createGain();
-  if(!NT.onda) NT.onda=c.createPeriodicWave(new Float32Array(8), new Float32Array([0,1,.5,.3,.14,.08,.05,.03]));
-  o.setPeriodicWave(NT.onda); o.frequency.value=NotaClave.hz(n);
-  g.gain.setValueAtTime(0,c.currentTime); g.gain.setTargetAtTime(.3,c.currentTime,.03);
-  o.connect(g).connect(c.destination); o.start(); NT.osc=o; NT.gan=g;
+  if(NT.voz) NT.voz.fin(c.currentTime);
+  NT.voz=nuevaVoz(c, n, c.currentTime);
 }
 function callar(){
-  const o=NT.osc, g=NT.gan, c=NT.ctx; NT.osc=NT.gan=null; if(!o) return;
-  g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0,c.currentTime,.05); o.stop(c.currentTime+.35);
-  dormirSonido();
+  const v=NT.voz; NT.voz=null; if(!v) return;
+  v.fin(NT.ctx.currentTime,.05); dormirSonido();
 }
 let _breve=0;
 function sonarBreve(n, ms=900){ clearTimeout(_breve); sonar(n); _breve=setTimeout(callar,ms); }
 
 
-/* Reproducción: un solo sonido que cambia de nota. Cada nota se agenda un instante antes, con el reloj del audio. */
+/* Reproducción. Cada nota se agenda un instante antes, con el reloj del audio. */
 const TOCA={on:false, sec:null, i:0, t:0, timer:0, svg:null, cda:0, luz:[]};
 function apagarLuz(){ TOCA.luz.forEach(x=>x.classList.remove('suena')); TOCA.luz=[]; }
-// Pasos que se tocan desde un renglón (o desde un índice). En lo que no es himno, las notas repetidas de la cuerda se abrevian
+// Pasos que se tocan desde un renglón (o desde un índice). 
 function pasosDe(p){
   const sec=JSON.parse(p.svg.dataset.sec||'[]'), i=sec.findIndex(x=>x[2]>=p.renglon && x[0]!=null);
-  return i<0 ? [] : NotaClave.pasos(sec.slice(i), !p.himno);
+  if(i<0) return [];
+  // solo la entonación (hasta el asterisco), si el renglón empieza dentro de ella
+  let fin=sec.length;
+  if(p.oir.hasta) for(let k=0,n=0;k<sec.length;k++) if(sec[k][0]!=null && ++n===p.oir.hasta){ if(k>=i) fin=k+1; break; }
+  return NotaClave.pasos(sec.slice(i,fin), !!p.oir.abrevia);
 }
 function encender(luz){
   apagarLuz(); const L=TOCA.svg ? TOCA.svg.querySelectorAll('g.chantLine') : [];
@@ -169,43 +192,42 @@ function encender(luz){
 function tocar(){
   const p=PANEL; if(!p.svg) return;
   const sec=p.pasos||(p.pasos=pasosDe(p)); if(!sec.length) return;
-  const i=p.sigue||0;   // en un himno, la frase que sigue; en lo demás, el comienzo
+  const i=p.sigue||0;   // el tramo que sigue
   clearTimeout(_breve); callar();
   const c=sonidoCtx(); if(!c) return;
   Object.assign(TOCA,{on:true, sec, i, svg:p.svg, cda:p.cuerda});
   const empezar=()=>{ if(!TOCA.on || TOCA.sec!==sec) return; TOCA.t=c.currentTime+.06; tocarPaso(); };
-  sonar(NotaClave.real(sec[i].h,p.cuerda,S.notaAlt));
+  clearTimeout(NT.duerme); try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
   if(c.state==='running') empezar(); else c.resume().then(empezar,()=>parar());
   panelDibujar();
 }
 function tocarPaso(){
   if(!TOCA.on) return;
   if(!TOCA.svg.isConnected){ cerrarPanel(); return; }
-  const x=TOCA.sec[TOCA.i], c=NT.ctx, t=Math.max(TOCA.t,c.currentTime), g=NT.gan;
-  if(!x || !g){ esperarFrase(0); return; }
-  if(x.h==null && PANEL.himno){ esperarFrase(TOCA.i+1); return; }   // himno: se detiene en cada pausa, aunque sea chica
-  if(x.h==null) g.gain.setTargetAtTime(0,t,.04);
+  const x=TOCA.sec[TOCA.i], c=NT.ctx, t=Math.max(TOCA.t,c.currentTime);
+  if(!x){ esperarTramo(0); return; }
+  if(x.h==null && x.d>=(PANEL.oir.corte||0)){ esperarTramo(TOCA.i+1); return; }
+  if(x.h==null){ if(NT.voz) NT.voz.fin(t,.04); NT.voz=null; }
   else {
-    if(!x.liga){   // se vuelve a articular: apenas, si la nota cambia; más, si se repite en otra sílaba
-      const ant=TOCA.sec[TOCA.i-1], igual=ant && ant.h===x.h;
-      if(igual) g.gain.setTargetAtTime(.07,Math.max(c.currentTime,t-.035),.012);
-      NT.osc.frequency.setTargetAtTime(NotaClave.hz(NotaClave.real(x.h,TOCA.cda,S.notaAlt)),t,.008);
-      g.gain.setTargetAtTime(.3,t,.02);
+    if(!x.liga || !NT.voz){   // si la nota se repite en otra sílaba, la anterior se corta un instante antes
+      const h=NotaClave.real(x.h,TOCA.cda,S.notaAlt);
+      if(NT.voz) NT.voz.fin(NT.voz.n===h ? t-.05 : t);
+      NT.voz=nuevaVoz(c,h,t);
     }
     encender(x.luz);
   }
   TOCA.t=t+x.d*NotaClave.pulso(S.notaVel); TOCA.i++;
-  TOCA.timer=setTimeout(tocarPaso, Math.max(0,(TOCA.t-c.currentTime)*1000-45));
+  TOCA.timer=setTimeout(tocarPaso, Math.max(0,(TOCA.t-c.currentTime)*1000-70));
 }
-// Al terminar una frase del himno (o la pieza): calla y deja lista la que sigue, con su primera nota en rojo y en el cartel
-function esperarFrase(i){
+// Al terminar un tramo (o la pieza): calla y deja listo el que sigue, con su primera nota en rojo y en el cartel
+function esperarTramo(i){
   parar(); const x=PANEL.pasos && PANEL.pasos[i]; if(!x || !PANEL.el) return;
   PANEL.sigue=i; PANEL.nota=x.h; if(i) encender(x.luz); panelDibujar();
 }
 function parar(){ if(!TOCA.on) return; TOCA.on=false; clearTimeout(TOCA.timer); apagarLuz(); callar(); panelDibujar(); }
 
 /* Cartel con los controles en cruz. Va en la página (no fijo): se desplaza con la partitura. */
-const PANEL={el:null, svg:null, renglon:0, nota:0, cuerda:0, dice:0};
+const PANEL={el:null, svg:null, renglon:0, nota:0, cuerda:0, oir:{}, dice:0};
 const ICO_NT={
   // altura: sostenido y bemol; velocidad: las flechas del desplazamiento automático, acostadas (una, lento; tres, rápido)
   sube:'<path d="M9.5 5v15M14.5 4v15M6.5 10.2l11-2.4M6.5 16.2l11-2.4"/>', baja:'<path d="M9 3.5v16c3.2-1.7 6.2-4 6.2-6.6 0-3-3.6-3.3-6.2-.9"/>',
@@ -219,7 +241,7 @@ function abrirPanel(clave, g, svg){
     +[['sube','Más agudo'],['lento','Más lento'],['tocar','Escuchar'],['rapido','Más rápido'],['baja','Más grave']].map(([k,t])=>`<button class="nota-b nota-${k}" data-nota-b="${k}" aria-label="${t}">${icoNT(k)}</button>`).join('')+`</div>`;
   document.body.appendChild(v);
   Object.assign(PANEL,{el:v, svg, renglon:[...svg.querySelectorAll('g.chantLine')].indexOf(g), nota:+g.dataset.nota, cuerda:+svg.dataset.cuerda,
-    himno:!!(GAB.get(svg.parentNode.dataset.g)||{}).himno, pasos:null, sigue:0});
+    oir:(GAB.get(svg.parentNode.dataset.g)||{}).oir||{}, pasos:null, sigue:0});
   panelDibujar();
   // a la derecha de la clave, para que el dedo no lo tape, y arriba del renglón; si no hay lugar, debajo
   const b=clave.getBoundingClientRect(), r=g.getBoundingClientRect(), barra=$('#top'), tope=(barra?Math.max(0,barra.getBoundingClientRect().bottom):0)+6, h=v.offsetHeight;
@@ -241,7 +263,7 @@ function cerrarPanel(){ parar(); apagarLuz(); clearTimeout(PANEL.dice); if(PANEL
 function ponerAltura(v){
   v=NotaClave.alt(v); if(v===NotaClave.alt(S.notaAlt)) return false;
   S.notaAlt=v;
-  if(TOCA.on){ const x=TOCA.sec[TOCA.i-1]; if(x && x.h!=null && NT.osc) NT.osc.frequency.setTargetAtTime(NotaClave.hz(NotaClave.real(x.h,TOCA.cda,v)),NT.ctx.currentTime,.015); }
+  if(TOCA.on){ const x=TOCA.sec[TOCA.i-1]; if(x && x.h!=null && NT.voz) sonar(NotaClave.real(x.h,TOCA.cda,v)); }
   panelDibujar(); return true;
 }
 document.addEventListener('click',e=>{
