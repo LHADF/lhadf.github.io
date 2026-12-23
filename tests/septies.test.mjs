@@ -964,6 +964,15 @@ test('base: sin «¡» en lugar de «i» (errata de la extracción del libro)', 
   assert.deepEqual(malos, []);
 });
 
+test('24 de diciembre, Laudes: antífonas 1 y 3 como en sync; Ex 15 «temible»; Sal 79 «Les diste» (Juana, 23/12/2026)', () => {
+  const a = LA.armar('2026-12-24', '').secciones.filter(s => s.k === 'ant' && s.t).map(s => s.t.es);
+  assert.equal(a[0], 'Tú Belén, tierra de Judá, de ningún modo eres la menor, porque de ti saldrá un jefe, que gobernará a mi pueblo Israel.');
+  assert.equal(a[2], '«Mañana será el día de vuestra salvación», dice el Señor de los ejércitos.');
+  const sal = ctx.window.LAUDES.salmos;
+  assert.match(sal['cantico-ex-15-1-4-8-13-17-18'].texto.join('\n'), /temible por tus proezas/);
+  assert.match(sal['salmo-79'].texto.join('\n'), /Les diste a comer llanto/);
+});
+
 test('base: antífonas con signo final y sin las erratas de sync corregidas el 23/12/2026', () => {
   const malos = [], ver = (o, p) => {
     if (typeof o === 'string') { const t = o.replace(/ †$/, ''); if (t && !/[.!?»]$/.test(t)) malos.push(p + ': ' + t.slice(-40)); }
