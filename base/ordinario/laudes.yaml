@@ -79,3 +79,12 @@ conclusion:
 - V: El Señor nos bendiga, nos guarde de todo mal y nos lleve a la vida eterna.
 - R: Amén.
 - texto: Of La Tr Sx Nn Vs Cm
+# Rúbrica después del responsorio breve de Laudes y de Vísperas (también las I) en las grandes solemnidades: las que siguen
+# al Triduo en la tabla de los días litúrgicos. (El Domingo de Pascua no tiene responsorio breve.) Nombres del calendario.
+responsorio_rubrica:
+  texto: También se pueden usar otros cantos de la misma índole del responsorio breve.
+  dias:
+  - Natividad del Señor
+  - Epifanía del Señor
+  - Ascensión del Señor
+  - Domingo de Pentecostés

@@ -35,24 +35,24 @@ El mismo modo para todos los salmos y cánticos de la hora y para el cántico ev
 Tipos de sílaba: **F** (fuerte: la acentuada de su palabra), **D** (débil: inmediatamente antes o después de una fuerte), **N** (neutra: átona no pegada a una acentuada, también la de una palabra átona: «ma-» de majestad, «de» en «estrado de tus pies»). Las neutras se acentúan como último recurso (CRU, 18/11/2026).
 
 1. Mirar del final hacia el comienzo.
-2. El acento, en la penúltima o en la antepenúltima; nunca más atrás; en la última solo si no se puede en otra.
+2. El acento, en la penúltima o en la antepenúltima; nunca más atrás ni, en español, en la última.
 3. No acentuar sílabas débiles.
-4. Evitar en lo posible acentuar la última.
+4. En español, nunca acentuar la última (Juana, 24/12/2026).
 5. Período de 2 a 3 sílabas por acento.
 
 Finales (posiciones desde el final: −1 la última): −2 F o N → −2 (…fd, «con ira»); −2 D y −3 F o N → −3 (…fdf, «tendrás razón»; …ndf, «sinceridad»); nunca antes de −3.
 
 **…ddf en la mediante (CRU, 22/11/2026):**
 - Si un pronombre tónico (yo, tú, él, mí, ti, sí) en −1 o −4, tomado como neutro, deja una neutra en −3 o −2, se acentúa esa: «¿No fui yo, **el** Señor?», «ansia **de** ti», «confío **en** ti».
-- Mediante de los modos de un acento, aguda final en lo mínimo (Juana, 13/12/2026): la átona de una sílaba ante una aguda de dos lleva el acento («bendecid **al** Señor»); con monosílabo final o aguda de tres o más sílabas, como en la cadencia («mantiene **la** paz», «no **ca**llaré»); solo las agudas de dos sílabas tras una postónica quedan en la aguda («Te doy gracias, Se**ñor**»).
-- Si no: en los modos de un acento en la mediante (2, 4, 5, 8, 6 alt.), la aguda («para juz**gar**», «bendecid al Se**ñor**», «miedo a **Dios**»); en los de dos acentos (1, 3, 6, 7), −2, aunque sea débil («**pa**ra **juz**gar», «servid al Se**ñor** con **te**mor»).
-- Mitad de dos sílabas con la última fuerte: en los modos de un acento la aguda («Se**ñor**»); en los de dos, la primera, sin segundo acento.
+- Si no, nunca en la aguda final (Juana, 24/12/2026). En los modos de un acento en la mediante (2, 4, 5, 8, 6 alt.), la más fuerte de −3 y −2, como en la cadencia: la antepenúltima («bendecid **al** Señor», «no **ca**llaré»), o la penúltima si la antepenúltima sigue al acento de su propia palabra («mantiene **la** paz», «Te doy gracias, **Se**ñor», «para **juz**gar»).
+- En los de dos acentos (1, 3, 6, 7), −2, aunque sea débil («**pa**ra **juz**gar», «servid al Se**ñor** con **te**mor»).
+- Mitad de dos sílabas con la última fuerte: la primera («**Se**ñor»), sin segundo acento.
 
 **Dos fuertes seguidas** (CRU, 22/11/2026): las dos quedan fuertes y se prefiere la acentuación grave, en la mediante, la cadencia y la flexa: «Se**ñor** Dios». (Antes la segunda mandaba y la primera era débil.) En latín sigue mandando la segunda, como en Chant Tools.
 
-**Nunca en la última sílaba: en la cadencia (CRU, 18/11/2026) y en la flexa (19/11/2026).** Donde caería en una aguda (…ddf), se acentúa la antepenúltima («a quién **te**meré», «bendecid **al** Señor»), salvo que sea la sílaba que sigue al acento de su propia palabra: entonces la penúltima («sedienta **de** ti», «se exalta **por** Dios»). Así la cadencia termina siempre en la nota final del modo. En el Gloria, «Amén» se canta como llana: «de los *si*glos. **A**mén».
+**Nunca en la última sílaba: en la cadencia (CRU, 18/11/2026), en la flexa (19/11/2026) y en la mediante (Juana, 24/12/2026).** Donde caería en una aguda (…ddf), se acentúa la antepenúltima («a quién **te**meré», «bendecid **al** Señor»), salvo que sea la sílaba que sigue al acento de su propia palabra: entonces la penúltima («sedienta **de** ti», «se exalta **por** Dios»). Así la cadencia termina siempre en la nota final del modo. En el Gloria, «Amén» se canta como llana: «de los *si*glos. **A**mén».
 
-- **Agudas:** en la mediante (español y latín), cuando la aguda lleva el acento, no se juntan en una sílaba notas que irían en sílabas distintas: la última lleva la nota del acento y se omiten las que seguían (forma B del Liber). En la cadencia y la flexa en español la última nunca lleva el acento (ver arriba). En la flexa latina, si el acento cae en la última, esa sílaba baja.
+- **Agudas:** en la mediante latina, cuando la aguda lleva el acento, no se juntan en una sílaba notas que irían en sílabas distintas: la última lleva la nota del acento y se omiten las que seguían (forma B del Liber). En español la última nunca lleva el acento (ver arriba). En la flexa latina, si el acento cae en la última, esa sílaba baja.
 - **Modos de dos acentos** (1, 3, 6 y 7 en la mediante; 5 y 7 en la terminación): período de 2 sílabas, 3 como máximo, como en el gregoriano latino y en Chant Tools (jgabc). El primer acento va en una fuerte a 2 sílabas, si no a 3; si el intervalo entre acentos es mayor, como último recurso en una neutra a 2 o a 3; si tampoco hay, a 2 aunque sea débil (acento ficticio, como hace Chant Tools: «in progénies **et** pro**gé**nies»).
 - **Flexa:** baja un grado desde la cuerda; desde do o desde fa (semitono), una tercera menor.
 - **Entonación:** en el primer verso de cada salmo; en el cántico evangélico, en cada verso.

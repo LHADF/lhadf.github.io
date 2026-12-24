@@ -1211,3 +1211,21 @@ test('Ángelus y Regína cæli: todo el latín con traducción; la glosa de cada
     }
   }
 });
+
+// ---------- Correcciones del 24/12/2026 ----------
+test('grandes solemnidades: rúbrica después del responsorio breve en Laudes y Vísperas', () => {
+  const rub = (h, f) => { const s = ctx.window[h].armar(f, 'ARG').secciones, i = s.findIndex(x => x.k === 'resp'); return i >= 0 && s[i + 1].k === 'rub' && /misma índole del responsorio breve\.$/.test(s[i + 1].t); };
+  for (const [h, f] of [['Visperas', '2026-12-24'], ['Laudes', '2026-12-25'], ['Visperas', '2026-12-25'], ['Laudes', '2027-01-06'], ['Laudes', '2027-05-06'], ['Laudes', '2027-05-16']]) assert.ok(rub(h, f), h + ' ' + f);
+  for (const [h, f] of [['Laudes', '2026-12-24'], ['Laudes', '2026-12-29'], ['Visperas', '2027-07-06']]) assert.ok(!rub(h, f), h + ' ' + f);
+});
+test('Is 66: «como un río la paz» sigue en la cadencia, en renglón aparte', () => {
+  const vs = CP._.versosDe(LD.salmos['cantico-is-66-10-14a'].texto).versos;
+  assert.ok(vs.includes('Porque así dice el Señor: * «Yo haré derivar hacia ella ¶ como un río la paz,'));
+  assert.ok(vs.includes('como un torrente en crecida, * las riquezas de las naciones.'));
+});
+test('Completas: «Indulgéntiam», con ministro ordenado, después de la absolución del Confíteor', () => {
+  const f = CP.armar('2026-12-28', 'ARG').secciones.find(s => s.k === 'examen').formulas.find(x => x.latin);
+  assert.deepEqual([...f.absolucion.map(x => x[0])], ['V', 'R', 'rub', 'V', 'R']);
+  assert.equal(f.absolucion[3][1].map(p => p[0]).join(' '), 'Indulgéntiam, absolutiónem et remissiónem peccatórum nostrórum tríbuat nobis omnípotens et miséricors Dóminus.');
+  assert.ok(f.absolucion[3][1].every(p => p[1]));
+});

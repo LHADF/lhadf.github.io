@@ -1,9 +1,9 @@
 /* Salmodia: silabeo, acentos y pautado de salmos y cánticos en tonos gregorianos (español y latín).
    Tonos tomados de jgabc (B. Bloomfield). Reglas de acentuación de CRU (docs/salmodia.md):
    - Cada sílaba es F (fuerte: la acentuada de su palabra), D (débil: pegada a una fuerte) o N (neutra).
-   - Se mira desde el final. El acento va en la penúltima o en la antepenúltima; nunca más atrás; en la última,
-     solo si no se puede en otra. No se acentúa una débil. Período de 2 a 3 sílabas por acento.
-   - …fd: normal. …fdf y …ndf: en la antepenúltima. …ddf: en la última (aguda suave).
+   - Se mira desde el final. El acento va en la penúltima o en la antepenúltima; nunca más atrás ni, en español, en la
+     última (Juana, 24/12/2026). No se acentúa una débil. Período de 2 a 3 sílabas por acento.
+   - …fd: normal. …fdf y …ndf: en la antepenúltima. …ddf: en la más fuerte de las dos anteriores a la aguda.
    - Sin sinalefa: cada sílaba lleva su nota. No se juntan en una sílaba notas que irían en sílabas distintas
      (con acento en la última, se omiten las notas que seguían al acento). */
 (function(root){
@@ -269,16 +269,15 @@ const AMBIGUOS=new Set(['yo','tú','él','mí','ti','sí']);
 //  Caso ddf (aguda con dos débiles antes):
 //   · cadencia y flexa: nunca la última; la antepenúltima («a quién temeré», «bendecid al Señor»), o la penúltima si la
 //     antepenúltima sigue al acento de su propia palabra («sedienta de ti», «se exalta por Dios»);
-//   · mediante en español (22/11/2026): si un pronombre tónico en −1 o −4, tomado como neutro, deja una neutra en −3 o −2,
-//     el acento va ahí («¿No fui yo, el Señor?», «ansia de ti»); si no, en los modos de un acento, la átona de una
-//     sílaba ante una aguda de dos («bendecid al Señor», «sin maldad»; 13/12/2026); si la última palabra es de una sílaba
-//     o de tres o más, como en la cadencia («miedo a Dios» en «a», «no callaré» en «ca»); si no, la aguda («para juzgar»,
-//     «Te doy gracias, Señor»); en los de dos acentos −2, aunque sea débil («servid al Señor con temor»).
+//   · mediante en español: tampoco la última (Juana, 24/12/2026). Si un pronombre tónico en −1 o −4, tomado como neutro, deja
+//     una neutra en −3 o −2, el acento va ahí («¿No fui yo, el Señor?», «ansia de ti»); si no, en los modos de un acento,
+//     como en la cadencia («bendecid al Señor», «no callaré», «Te doy gracias, Señor» en «Se»); en los de dos acentos, −2,
+//     aunque sea débil («servid al Señor con temor»).
 function acentoFinal(t, cadencia, s, es, dos){
   const n=t.length; if(n===0) return {p:-1,regla:''}; if(n===1) return {p:0,regla:'f'};
   if(t[n-1]==='F'){
     if(t[n-2]==='F') return {p:n-2, regla:'ff'};
-    if(n<3) return (cadencia||dos)? {p:n-2, regla:'df·'} : {p:n-1, regla:'df'};
+    if(n<3) return (cadencia||dos||es)? {p:n-2, regla:'df·'} : {p:n-1, regla:'df'};
     if(t[n-3]==='F') return {p:n-3, regla:'fdf'};   // esdrújula: «tendrás razón»
     if(t[n-3]==='N') return {p:n-3, regla:'ndf'};   // esdrújula suave: «sinceridad»
     if(cadencia){
@@ -293,23 +292,15 @@ function acentoFinal(t, cadencia, s, es, dos){
         if(t2[n-2]==='N') return {p:n-2, regla:'ddf n'};
       }
     }
-    // un acento: si la antepenúltima es una átona de una sílaba (al, el, del, la, a, de, y…) ante una aguda de dos sílabas,
-    // el acento va en ella, como en la cadencia («bendecid al Señor» en «al», «es grande en Sión» en «en»; Juana, 13/12/2026);
-    // si no, la aguda suave
-    if(!dos && es && s && s[n-3] && s[n-3].mono && s[n-3].atona && s[n-2].iw===s[n-1].iw && s[n-3].iw!==s[n-2].iw
-       && (n<4 || s[n-4].iw!==s[n-3].iw)) return {p:n-3, regla:'ddf átona'};
-    // un acento, para que la aguda final quede en lo mínimo (Juana, 13/12/2026): si la última palabra es de una sílaba
-    // («mantiene la paz») o de tres o más («Sión no callaré»), como en la cadencia: la antepenúltima, o la penúltima si
-    // la antepenúltima sigue al acento de su propia palabra («mantiene la paz» en «la», «no hay bienestar» en «bie»).
-    // Las agudas de dos sílabas tras una postónica siguen en la aguda («Te doy gracias, Señor»).
+    // Nunca en la aguda final, tampoco en la mediante (Juana, 24/12/2026): la más fuerte de −3 y −2. En los modos de un acento,
+    // como en la cadencia: la antepenúltima («bendecid al Señor» en «al», «no callaré» en «ca»), o la penúltima si la
+    // antepenúltima sigue al acento de su propia palabra («mantiene la paz» en «la», «Te doy gracias, Señor» en «Se»).
+    // En los de dos acentos, la penúltima, para que el primer acento caiga bien («servid al Señor con temor» en «ñor» y «te»).
     if(!dos && es && s){
-      const nl=s.filter(x=>x.iw===s[n-1].iw).length;
-      if(nl===1 || nl>=3){
-        const postonica = s[n-4] && s[n-4].f && s[n-4].iw===s[n-3].iw;
-        return postonica ? {p:n-2, regla:'ddf mono'} : {p:n-3, regla:nl===1?'ddf mono':'ddf larga'};
-      }
+      const postonica = s[n-4] && s[n-4].f && s[n-4].iw===s[n-3].iw;
+      return postonica ? {p:n-2, regla:'ddf··'} : {p:n-3, regla:'ddf·'};
     }
-    return dos ? {p:n-2, regla:'ddf··'} : {p:n-1, regla:'ddf'};   // dos acentos: −2; uno: aguda suave
+    return (dos || es) ? {p:n-2, regla:'ddf··'} : {p:n-1, regla:'ddf'};   // en latín, como Chant Tools
   }
   if(t[n-2]==='F') return {p:n-2, regla:'fd'};      // normal: «con ira»
   if(n>=3 && t[n-3]==='F') return {p:n-3, regla:'f··'};   // esdrújula: «cánticos»

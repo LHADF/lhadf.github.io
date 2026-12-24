@@ -516,9 +516,11 @@ function verso(g){
 }
 // Estrofa marcada a mano en la base (algún renglón termina en « *» o « †»): manda lo marcado. Cada verso: los renglones
 // hasta el que termina en « *» (los que terminan en « †» llevan flexa; los demás, sin signo, van en renglón aparte: « ¶ »)
-// y, después, un renglón (al final de la estrofa, todos los que queden).
+// y, después, un renglón (al final de la estrofa, todos los que queden). Un renglón que termina en « ¶» sigue en el de abajo,
+// dentro de la misma mitad («Yo haré derivar hacia ella ¶ como un río la paz», Is 66; Juana, 24/12/2026).
 const MARCA=/\s+[*†]$/;
 function versosMarcados(ls){
+  ls=ls.join('\n').replace(/\s+¶\n/g,' ¶ ').split('\n');
   const out=[]; let i=0;
   while(i<ls.length){
     let j=i; while(j<ls.length && !/\s\*$/.test(ls[j])) j++;
@@ -640,7 +642,7 @@ function armar(fecha, region){
   const EX=O.examen;
   S.push({k:'examen', pleg:'examen', es:true, invitacion:EX.invitacion, absolucion:pares(EX.absolucion),
     formulas:EX.formulas.map(f=>f.latin
-      ? {id:f.id, titulo:f.titulo, latin:true, todos:f.todos.map(pr), absolucion:f.absolucion.map(e=>{ const k=Object.keys(e)[0]; return [k, pr(e[k])]; })}
+      ? {id:f.id, titulo:f.titulo, latin:true, todos:f.todos.map(pr), absolucion:f.absolucion.map(e=>{ const k=Object.keys(e)[0]; return [k, k==='rub'?e[k]:pr(e[k])]; })}
       : {id:f.id, titulo:f.titulo, todos:f.todos||null, versos:f.versos?pares(f.versos):null})});
 
   sec('himno','Himno');

@@ -285,7 +285,7 @@ def laudes():
     mapa, sin = vincular_santoral(SaL)
     bn = GL['benedictus']
     datos = {
-        'salterio': SL, 'tiempo': TL, 'santoral': SaL, 'himnos': HL, 'latinos': himnos_latinos('laudes'), 'ordinario': OL, 'salmos': salmos,
+        'salterio': SL, 'tiempo': TL, 'santoral': SaL, 'himnos': HL, 'latinos': himnos_latinos('laudes'), 'ordinario': OL, 'salmos': salmos, 'responsorio_rubrica': OL['responsorio_rubrica'],
         'mapa': mapa, 'sin_vincular': sin, 'adf': adf_y_comunes('laudes', SaL)[0], 'dos': dos_comunes(), 'comunes': adf_y_comunes('laudes', SaL)[1],
         'gregoriano': {
             'invitatorio': {'gabc': gabc(GL['invitatorio']['partitura']), 'traduccion': pares(GL['invitatorio']['traduccion'])},
@@ -413,7 +413,8 @@ def visperas():
     usados = {g['salmo'] for capa in ([e for w in SV.values() for e in w.values()], TV.values(), SaV.values()) for e in capa for g in (e.get('salmodia') or [])} | salmos_comunes('visperas')
     salmos = {k: v for k, v in ((os.path.basename(f)[:-5], leer(f)) for f in sorted(glob.glob(os.path.join(B, 'salmos', '*.yaml')))) if k in usados}
     mapa, sin = vincular_santoral(SaV)
-    datos = {'salterio': SV, 'tiempo': TV, 'santoral': SaV, 'himnos': HV, 'latinos': himnos_latinos('visperas'), 'salmos': salmos, 'mapa': mapa, 'sin_vincular': sin, 'adf': adf_y_comunes('visperas', SaV)[0], 'dos': dos_comunes(), 'comunes': adf_y_comunes('visperas', SaV)[1],
+    datos = {'salterio': SV, 'tiempo': TV, 'santoral': SaV, 'himnos': HV, 'latinos': himnos_latinos('visperas'), 'salmos': salmos,
+             'responsorio_rubrica': leer(os.path.join(B, 'ordinario', 'laudes.yaml'))['responsorio_rubrica'], 'mapa': mapa, 'sin_vincular': sin, 'adf': adf_y_comunes('visperas', SaV)[0], 'dos': dos_comunes(), 'comunes': adf_y_comunes('visperas', SaV)[1],
              'gregoriano': {**comunes_latin(GL), 'himnos': himnos_gregorianos('visperas'),
                             'cantico': {'titulo': MG['titulo'], 'ref': MG['ref'], 'versos': MG['versos'], 'traduccion_versos': [pares(v) for v in MG['traduccion_versos']]}}}
     destino = os.path.join(RAIZ, 'src', 'carga', 'visperas.js')

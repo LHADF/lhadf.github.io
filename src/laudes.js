@@ -268,6 +268,8 @@ function armar(hora, fecha, region){
   } else {
     sec('responsorio','Responsorio breve');
     S.push({k:'resp', es:true, l:{es:pas ? X.sinGloriaResp(P.responsorio) : P.responsorio}});
+    // grandes solemnidades: se puede cantar otra cosa de la misma índole (rúbrica del libro; Juana, 24/12/2026)
+    const RR=L.responsorio_rubrica; if(RR && RR.dias.includes(hoy.n)) S.push({k:'rub', t:RR.texto});
   }
 
   sec('cantico','Cántico evangélico',{ref:GL.cantico.ref});

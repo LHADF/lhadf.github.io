@@ -59,7 +59,7 @@ test('reglas de CRU para el acento del metro (modos de un acento)', () => {
   assert.equal(acentoMetro('Señor, no me corrijas con ira'), 'i');                    // …fd
   assert.equal(acentoMetro('En la sentencia tendrás razón'), 'drás');                  // fdf: esdrújula
   assert.equal(acentoMetro('En su boca no hay sinceridad'), 'ce');                     // ndf: esdrújula suave
-  assert.equal(acentoMetro('en el trono que ha colocado para juzgar'), 'gar');         // ddf con dos débiles: aguda suave
+  assert.equal(acentoMetro('en el trono que ha colocado para juzgar'), 'juz');         // ddf: nunca la aguda (Juana, 24/12/2026); «-ra» es postónica
   assert.equal(acentoMetro('no tengo miedo a Dios'), 'a');                             // ddf con monosílabo final: como la cadencia (Juana, 13/12/2026; antes la aguda)
   assert.equal(acentoMetro('a cantar sus cánticos'), 'cán');                           // esdrújula
   for (const cod of ['2D', '4g', '5a', '8G']) assert.equal(acentoMetro('En su boca no hay sinceridad', cod), 'ce');
@@ -73,12 +73,14 @@ test('dos fuertes seguidas: las dos fuertes, acentuación grave (CRU, 22/11/2026
   assert.deepEqual(S.clasificar(S.plano(S.palabras('mar, oh Deus', 'la')), 'la'), ['F', 'D', 'F', 'D']);   // en latín manda la segunda
 });
 
-test('agudas en la mediante (CRU, 22/11/2026): un acento, la aguda sin juntar notas; dos acentos, −2; pronombre tónico como neutro', () => {
+test('agudas en la mediante: nunca en la última (Juana, 24/12/2026); dos acentos, −2; pronombre tónico como neutro', () => {
   const ac = (v, cod) => { const h = S.pautarVerso(v, cod, 'es', false).med; return h.sils.filter((x, i) => h.res[i].rol === 'acc').map(x => x.t).join(' '); };
   for (const cod of ['1g', '2D', '3a', '4g', '5a', '6F', '7a', '8G']) {
     const T = S.tono(cod), um = S.pautarVerso('para juzgar * y nada más.', cod, 'es', false).med.res.at(-1);
     if (T.med.acc.length > 1) { assert.equal(ac('para juzgar * y nada más.', cod), 'pa juz', cod); continue; }   // dos acentos: −2
-    assert.equal(um.rol, 'acc'); assert.equal(um.nota, T.med.acc.at(-1).n, cod);   // un acento: la última, con la nota del acento, sola
+    assert.equal(ac('para juzgar * y nada más.', cod), 'juz', cod);   // un acento: también −2, y la aguda, con la nota final
+    assert.equal(um.nota, T.med.acc.at(-1).fijas.at(-1), cod);
+    assert.equal(ac('Señor, * y nada más.', cod), 'Se', cod);         // dos sílabas
   }
   assert.equal(ac('servid al Señor con temor, * y nada más.', '8G'), 'con');   // átona de una sílaba ante aguda de dos (13/12/2026; antes «mor»)
   assert.equal(ac('servid al Señor con temor, * y nada más.', '3a'), 'ñor te');
@@ -237,7 +239,7 @@ test('todos los salmos y cánticos de Laudes y Vísperas, en los ocho modos', ()
         const acc = h.res.map((r, i) => r.rol === 'acc' ? i : -1).filter(i => i >= 0);
         if (k >= 3 && h.regla !== 'corta' && (!acc.length || acc.at(-1) < k - 3)) mal.push(`${id} ${cod}: acento fuera de las tres últimas: ${v}`);
         if (acc.length && t[acc.at(-1)] === 'D' && h.regla !== 'sin F' && !/^ddf[· ]/.test(h.regla)) mal.push(`${id} ${cod}: acento en débil: ${v}`);
-        if (h === pv.ter && k >= 2 && h.res[k - 1].rol === 'acc') mal.push(`${id} ${cod}: cadencia con acento en la última: ${v}`);
+        if (k >= 2 && h.res[k - 1].rol === 'acc') mal.push(`${id} ${cod}: acento en la última: ${v}`);   // en ninguna mitad (24/12/2026)
         if (h.sils.some(x => !/[aeiouáéíóúüy]/i.test(x.t))) mal.push(`${id}: sílaba sin vocal: ${v}`);
       }
       const g = S.gabcVerso(pv);
@@ -340,7 +342,7 @@ test('mediante de un acento: la átona de una sílaba antes de una aguda de dos 
   for (const cod of ['6altF', '2D', '8G']) {
     assert.equal(acentoMetro('Ángeles del Señor, bendecid al Señor', cod), 'al');
     assert.equal(acentoMetro('Dios fiel, sin maldad', cod), 'sin');
-    assert.equal(acentoMetro('Te doy gracias, Señor', cod), 'ñor');     // «gracias»: la antepenúltima es postónica
+    assert.equal(acentoMetro('Te doy gracias, Señor', cod), 'Se');      // «gracias»: la antepenúltima es postónica (Juana, 24/12/2026)
     assert.equal(acentoMetro('El Señor es grande en Sión', cod), 'en');
   }
   assert.equal(acentoMetro('Ángeles del Señor, bendecid al Señor', '1g').split(' ').pop(), 'Se');   // dos acentos: −2, como antes
@@ -350,7 +352,7 @@ test('mediante de un acento: la aguda final en lo mínimo (Juana, 13/12/2026)', 
   assert.equal(acentoMetro('y mantiene la paz'), 'la');          // monosílabo final: la átona
   assert.equal(acentoMetro('de Sión no callaré'), 'ca');         // aguda de tres o más: la antepenúltima
   assert.equal(acentoMetro('y no hay bienestar'), 'bie');
-  assert.equal(acentoMetro('Te doy gracias, Señor'), 'ñor');     // aguda de dos tras postónica: sigue en la aguda
+  assert.equal(acentoMetro('Te doy gracias, Señor'), 'Se');      // aguda de dos tras postónica: la penúltima (24/12/2026)
 });
 
 test('estrofa impar: el grupo de tres no corta una oración (Juana, 21/12/2026)', () => {

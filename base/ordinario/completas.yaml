@@ -133,6 +133,22 @@ examen:
       - ætérnam. = eterna.
     - R:
       - Amen. = Amén.
+    - rub: 'Con ministro ordenado:'
+    - V:
+      - Indulgéntiam, = El perdón,
+      - absolutiónem = la absolución
+      - et = y
+      - remissiónem = la remisión
+      - peccatórum = de los pecados
+      - nostrórum = nuestros
+      - tríbuat = conceda
+      - nobis = a nosotros
+      - omnípotens = el todopoderoso
+      - et = y
+      - miséricors = misericordioso
+      - Dóminus. = Señor.
+    - R:
+      - Amen. = Amén.
   absolucion:
   - V: El Señor todopoderoso tenga misericordia de nosotros, perdone nuestros pecados y nos lleve a la vida eterna.
   - R: Amén.
