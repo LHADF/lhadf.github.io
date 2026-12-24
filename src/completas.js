@@ -246,7 +246,7 @@ const ANT_POSP=new Set('mío mía míos mías tuyo tuya tuyos tuyas suyo suya su
 const ANT_ANTEP=new Set(('solo sola solos solas único única únicos únicas gran buen buena buenos buenas mal mala santo '
   +'pequeño pequeña pequeños pequeñas ilustre ilustres inmenso inmensa verdadero verdadera verdaderos verdaderas dichoso dichosa dichosos dichosas '
   +'precioso preciosa excelso excelsa bienaventurado bienaventurada nuevo nueva hermoso hermosa glorioso gloriosa sagrado sagrada santísimo santísima').split(' '));
-const ANT_LOCUCIONES=new Set(['ten piedad','tened piedad','espíritu santo']);
+const ANT_LOCUCIONES=new Set(['ten piedad','tened piedad','espíritu santo','doctor admirable','doctora admirable']);
 const ANT_COPULA=new Set('es son sea sean será serán eres fue fueron era está están estaba'.split(' '));
 function asteriscoAnt(t){
   const ws=[]; t.replace(/\S+/g,(w,i)=>{ ws.push({w, i, f:i+w.length}); return w; });
@@ -264,7 +264,7 @@ function asteriscoAnt(t){
   if(k>0 && k<ws.length-1 && !corta(ws[k].w) && ANT_ANTEP.has(lim(ws[k].w))){ const s=lim(ws[k+1].w); if(!ANT_ATONAS.has(s) && !ANT_COPULA.has(s)) k++; }
   // el posesivo pospuesto, con su sustantivo («Dios mío *»; nuestro, vuestro: solo si cierran la frase, «Señor nuestro,»)
   if(k<ws.length-1 && !corta(ws[k].w)){ const s=ws[k+1].w; if(ANT_POSP.has(lim(s)) && (!/^(nuestr|vuestr)/.test(lim(s)) || corta(s))) k++; }
-  // locuciones que no se dividen (Juana, 1/12/2026): «Ten piedad *», «El Espíritu Santo *»
+  // locuciones que no se dividen (Juana, 1/12/2026): «Ten piedad *», «El Espíritu Santo *»; «Oh doctor admirable, *» (23/12/2026)
   if(k<ws.length-1 && !corta(ws[k].w) && ANT_LOCUCIONES.has(lim(ws[k].w)+' '+lim(ws[k+1].w))) k++;
   return k<ws.length-1 ? ws[k].f : -1;
 }

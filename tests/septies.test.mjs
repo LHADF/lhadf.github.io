@@ -973,6 +973,16 @@ test('24 de diciembre, Laudes: antífonas 1 y 3 como en sync; Ex 15 «temible»;
   assert.match(sal['salmo-79'].texto.join('\n'), /Les diste a comer llanto/);
 });
 
+test('correcciones del 23/12/2026: Ef 1, 4 «consagrados»; «Oh doctor admirable, *»; san Pedro Canisio; elisiones de Iesu, Redémptor ómnium', () => {
+  assert.ok(!/fuésemos santos/.test(JSON.stringify([ctx.window.LAUDES, ctx.window.VISPERAS, ctx.window.OFICIO, ctx.window.INTERMEDIA])));
+  const corta = t => t.slice(0, CP._.asteriscoAnt(t));
+  assert.equal(corta('Oh doctor admirable, luz de la Iglesia santa, san Pedro, fiel cumplidor de la ley.'), 'Oh doctor admirable,');
+  assert.equal(corta('Oh doctora admirable, luz de la Iglesia santa.'), 'Oh doctora admirable,');
+  assert.ok(!/doctora? admirable[^"]*bienaventurado/.test(JSON.stringify(ctx.window.VISPERAS)));
+  const g = readFileSync(new URL('../base/gregoriano/iesu-redemptor-omnium.gabc', import.meta.url), 'utf8');
+  for (const x of ['an(h)t{<e>e</e>}(g)', 'rá(g)t{<e>a</e>}(g)', 'Pa(g)tr{<e>e</e>}(g)']) assert.ok(g.includes(x), x);
+});
+
 test('base: antífonas con signo final y sin las erratas de sync corregidas el 23/12/2026', () => {
   const malos = [], ver = (o, p) => {
     if (typeof o === 'string') { const t = o.replace(/ †$/, ''); if (t && !/[.!?»]$/.test(t)) malos.push(p + ': ' + t.slice(-40)); }
