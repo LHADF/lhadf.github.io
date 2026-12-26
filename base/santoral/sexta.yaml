@@ -759,18 +759,9 @@ SAN ESTEBAN, protomártir:
     - ¿Qué podrá hacerme un mortal?
   oracion: Concédenos, Señor, imitar las virtudes de san Esteban, cuya entrada en la gloria celebramos; y, así como él supo rogar por sus mismos perseguidores, sepamos nosotros amar a nuestros enemigos. Por Cristo nuestro Señor.
 SAN JUAN, apóstol y evangelista:
-  grado: Fiesta
+  grado: Solemnidad   # en ADF (26/12/2026); antífona, lectura y versículo, del Común de apóstoles
   fecha: 12-27
   himno: Este mundo del hombre, en que él se afana
-  ant: María conservaba todas estas cosas, meditándolas en su corazón.
-  lectura:
-    ref: Hch 5, 12a. 14
-    texto: Los apóstoles hacían muchos signos y prodigios en medio del pueblo, y crecía el número de los creyentes, hombres y mujeres, que se adherían al Señor.
-  versiculo:
-  - - V
-    - Guardé los preceptos del Señor.
-  - - R
-    - Las normas y mandatos que me ordenó.
   oracion: Dios nuestro, que nos descubriste los arcanos de tu Verbo por medio del apóstol san Juan, concédenos alcanzar una debida comprensión de todo aquello que él ha hecho llegar a nuestros oídos. Por Cristo nuestro Señor.
 LOS SANTOS INOCENTES, mártires:
   grado: Fiesta

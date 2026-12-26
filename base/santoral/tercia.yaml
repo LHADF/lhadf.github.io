@@ -624,18 +624,9 @@ SAN ESTEBAN, protomártir:
     - Y puso sobre su cabeza la corona de vencedor.
   oracion: Concédenos, Señor, imitar las virtudes de san Esteban, cuya entrada en la gloria celebramos; y, así como él supo rogar por sus mismos perseguidores, sepamos nosotros amar a nuestros enemigos. Por Cristo nuestro Señor.
 SAN JUAN, apóstol y evangelista:
-  grado: Fiesta
+  grado: Solemnidad   # en ADF (26/12/2026); antífona, lectura y versículo, del Común de apóstoles
   fecha: 12-27
   himno: El trabajo, Señor, de cada día
-  ant: José y María, la madre de Jesús, estaban maravillados de lo que se decía de él.
-  lectura:
-    ref: 2Co 5, 19b-20
-    texto: Dios nos ha confiado el mensaje de la reconciliación. Por eso nosotros actuamos como enviados de Cristo, y es como si Dios mismo os exhortara por medio nuestro. En nombre de Cristo os pedimos que os reconciliéis con Dios.
-  versiculo:
-  - - V
-    - A toda la tierra alcanza su pregón.
-  - - R
-    - Y hasta los límites del orbe su lenguaje.
   oracion: Dios nuestro, que nos descubriste los arcanos de tu Verbo por medio del apóstol san Juan, concédenos alcanzar una debida comprensión de todo aquello que él ha hecho llegar a nuestros oídos. Por Cristo nuestro Señor.
 LOS SANTOS INOCENTES, mártires:
   grado: Fiesta

@@ -3866,3 +3866,25 @@ San Silvestre I, papa:
         - Pues todos sois uno en Cristo Jesús.
   laudes:
     ant_benedictus: No sois vosotros los que habláis, sino el Espíritu de vuestro Padre quien habla por vosotros.
+San Juan, apóstol y evangelista:
+  # Solemnidad en ADF (patrono principal): I y II Vísperas con las antífonas de Laudes; los salmos y lo demás, del Común
+  # de apóstoles; la oración, la de Laudes (Juana, 26/12/2026). Nada de la octava de Navidad.
+  fuente: 'Juana, 26/12/2026: antífonas de Laudes en las I y II Vísperas (rúbrica del libro para la solemnidad, tomo I); lo demás, del Común de apóstoles.'
+  comun_libro: apostoles
+  oracion: 'Dios nuestro, que nos descubriste los arcanos de tu Verbo por medio del apóstol san Juan, concédenos alcanzar una debida comprensión de todo aquello que él ha hecho llegar a nuestros oídos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.'
+  visperas1:
+    salmodia:
+    - ant: 'El Señor eligió a Juan, el apóstol y evangelista que conservó su castidad virginal, y lo distinguió entre los demás con una gran predilección.'
+      salmo: salmo-116
+    - ant: 'Este es Juan, el apóstol virgen, a quien Cristo en la cruz le encomendó su Madre Virgen.'
+      salmo: salmo-147
+    - ant: 'El discípulo a quien Jesús amaba exclamó: «¡Es el Señor!» Aleluia.'
+      salmo: cantico-ef-1-3-10
+  visperas:
+    salmodia:
+    - ant: 'El Señor eligió a Juan, el apóstol y evangelista que conservó su castidad virginal, y lo distinguió entre los demás con una gran predilección.'
+      salmo: salmo-115
+    - ant: 'Este es Juan, el apóstol virgen, a quien Cristo en la cruz le encomendó su Madre Virgen.'
+      salmo: salmo-125
+    - ant: 'El discípulo a quien Jesús amaba exclamó: «¡Es el Señor!» Aleluia.'
+      salmo: cantico-ef-1-3-10

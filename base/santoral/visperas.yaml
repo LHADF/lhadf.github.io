@@ -5015,48 +5015,6 @@ SAN ESTEBAN, protomártir:
     respuesta: Líbranos, Señor, de todo mal.
   padrenuestro_intro: 'Ya que Cristo con su nacimiento ha hecho de todos nosotros los hijos de Dios, acudamos a nuestro Padre, diciendo:'
   oracion: Concédenos, Dios todopoderoso, que el nacimiento de tu Hijo en nuestra carne mortal nos libre de la antigua servidumbre del pecado que pesa aún sobre nosotros. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
-SAN JUAN, apóstol y evangelista:
-  grado: Fiesta
-  fecha: 12-27
-  himno: Norabuena vengáis al mundo
-  salmodia:
-  - ant: Eres príncipe desde el día de tu nacimiento, entre esplendores sagrados; yo mismo te engendré, como rocío, antes de la aurora.
-    salmo: salmo-109-1-5-7
-  - ant: Del Señor viene la misericordia y la redención copiosa.
-    salmo: salmo-129
-  - ant: En el principio, antes de los siglos, la Palabra era Dios, y hoy esta Palabra ha nacido como Salvador del mundo.
-    salmo: cantico-col-1-12-20
-  lectura:
-    ref: Rm 8, 3b-4
-    texto: Dios envió a su propio Hijo, sometido a una existencia semejante a la de la carne de pecado. Así dictó sentencia de condenación contra el pecado, que ejercía su poder en la vida según la carne. De este modo la exigencia y el fin de la ley tuvieron cumplimiento en nosotros, que no vivimos la vida puramente natural según la carne, sino la vida sobrenatural según el espíritu.
-  responsorio:
-  - - V
-    - La Palabra se hizo carne. Aleluia, aleluia.
-  - - R
-    - La Palabra se hizo carne. Aleluia, aleluia.
-  - - V
-    - Y puso su morada entre nosotros.
-  - - R
-    - Aleluia, aleluia.
-  - - V
-    - Gloria al Padre, y al Hijo, y al Espíritu Santo.
-  - - R
-    - La Palabra se hizo carne. Aleluia, aleluia.
-  ant_magnificat: 'Por ti, Virgen María, han llegado a su cumplimiento los oráculos de los profetas que anunciaron a Cristo: siendo virgen, concebiste al Hijo de Dios y, permaneciendo virgen, lo engendraste.'
-  preces:
-    intro: 'Oremos, hermanos, a Dios Padre, que por su gran amor hacia nosotros nos ha enviado a su Hijo, y digámosle:'
-    preces:
-    - - Dios de amor y Padre de nuestro Señor Jesucristo, tú que te has compadecido de los que viven en las tinieblas,
-      - escucha las súplicas que te dirigimos por la salvación de todos los hombres.
-    - - Acuérdate, Señor, de tu Iglesia extendida por toda la tierra,
-      - bendice al pueblo cristiano y concédele abundancia de paz.
-    - - Padre de todos los hombres, encamina a los pueblos al conocimiento de Jesucristo
-      - y da a los gobernantes de las naciones la luz de tu Espíritu.
-    - - Tú que proclamaste dichosos a los que mueren en tu paz, haz que la luz eterna brille sobre los que han muerto en Cristo,
-      - para que descansen de sus fatigas y reciban el premio de sus obras.
-    respuesta: Que la gracia de tu Hijo nos acompañe, Señor.
-  padrenuestro_intro: 'A pesar de que en el mundo existe el odio y la división, oremos a aquel que nos ha hermanado en Jesucristo, diciendo:'
-  oracion: Dios todopoderoso, concédenos que, al vernos envueltos en la luz nueva de tu Palabra hecha carne, hagamos resplandecer en nuestras obras la fe que haces brillar en nuestra mente. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos.
 LOS SANTOS INOCENTES, mártires:
   grado: Fiesta
   fecha: 12-28

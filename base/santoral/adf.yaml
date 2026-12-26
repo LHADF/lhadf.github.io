@@ -307,3 +307,6 @@ Santo Tomás Becket, obispo y mártir:
   comun: un-martir
 San Silvestre I, papa:
   comun: pastores
+San Juan, apóstol y evangelista:   # solemnidad en ADF: propio en la base (y antífonas de Vísperas en libro.yaml); lo demás, del común (Juana, 26/12/2026)
+  es: SAN JUAN, apóstol y evangelista
+  comun: apostoles

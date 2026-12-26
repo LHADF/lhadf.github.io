@@ -1229,3 +1229,20 @@ test('Completas: «Indulgéntiam», con ministro ordenado, después de la absolu
   assert.equal(f.absolucion[3][1].map(p => p[0]).join(' '), 'Indulgéntiam, absolutiónem et remissiónem peccatórum nostrórum tríbuat nobis omnípotens et miséricors Dóminus.');
   assert.ok(f.absolucion[3][1].every(p => p[1]));
 });
+
+test('San Juan, apóstol y evangelista: solemnidad por encima de la octava y del domingo; antífonas de Laudes en Vísperas y lo demás del Común de apóstoles (Juana, 26/12/2026)', () => {
+  const W = ctx.window, ants = r => r.secciones.filter(s => s.k === 'ant' && /^a\d$/.test(s.id || '')).map(s => s.t.es);
+  const sal = r => r.secciones.filter(s => s.k === 'salmo').map(s => s.id), orac = r => r.secciones.filter(s => s.k === 'prosa').pop().t.es;
+  for (const [v, d] of [['2026-12-26', '2026-12-27'], ['2027-12-26', '2027-12-27']]) {   // en domingo y entre semana
+    const l = LA.armar(d, ''), v1 = VI.armar(v, ''), v2 = VI.armar(d, '');
+    assert.ok(v1.primeras && !v2.primeras);
+    assert.equal(ants(v1).join('|'), ants(l).join('|')); assert.equal(ants(v2).join('|'), ants(l).join('|')); assert.equal(ants(l).length, 3);
+    assert.equal(sal(v1).join(' '), 'salmo-116 salmo-147 cantico-ef-1-3-10'); assert.equal(sal(v2).join(' '), 'salmo-115 salmo-125 cantico-ef-1-3-10');
+    for (const r of [v1, v2]) { assert.equal(r.dia.nota, 'Del propio y del Común de apóstoles'); assert.equal(orac(r), orac(l)); assert.ok(!/La Palabra se hizo carne|Virgen María, han llegado/.test(JSON.stringify(r.secciones))); }
+    assert.match(orac(l), /^Dios nuestro, que nos descubriste los arcanos/);
+    for (const r of [l, v1, v2]) { const h = r.secciones.find(s => s.k === 'himno'); assert.equal(h.defCantado, 'greg'); assert.equal(h.opciones.find(o => o.id === 'greg').n, 'Exsúltet orbis gáudiis'); }
+    const t = W.Tercia.armar(d, ''); assert.equal(t.dia.nota, 'Del propio y del Común de apóstoles'); assert.match(ants(t)[0], /^Id y proclamad el Evangelio/);
+    assert.match(orac(t), /arcanos/); assert.equal(W.Sexta.armar(d, '').secciones.find(s => s.k === 'resp').l.es[0][1], 'Guardaron los preceptos del Señor.');
+  }
+  assert.match(ants(W.Tercia.armar('2026-05-06', ''))[0], /^Id y proclamad.*Aleluia\.$/);   // Puerta Latina: sin las antífonas de Navidad
+});

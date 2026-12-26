@@ -56,7 +56,9 @@ function capas(L, fecha, sel, campos, hora){
   // Fiesta o solemnidad con propio en la base pero sin todas sus partes (p. ej. una memoria que un calendario eleva):
   // lo que falte, del común que indica el santoral. M: datos de Laudes para la Hora intermedia.
   const M=mayor(ref) ? (L.mayores||{})[ref.n] : null;
-  const CS=(mayor(ref) && (k||M) && L.comunes) ? X.comun(L.comunes, (X.esDoctor(ref.n)&&(adf.comun||'doctores')) || X.comunDe((santo&&santo.comun) || (M&&M.comun)) || adf.comun, ref.n, ref.t==='Pascua') : null;
+  // (con «de», el común de la otra celebración: San Juan ante la Puerta Latina, el de apóstoles; 26/12/2026)
+  const comDe=DE ? ((L.adf||{})[adf.de]||{}).comun : null;
+  const CS=(mayor(ref) && (k||M||comDe) && L.comunes) ? X.comun(L.comunes, (X.esDoctor(ref.n)&&(adf.comun||'doctores')) || X.comunDe((santo&&santo.comun) || (M&&M.comun)) || adf.comun || comDe, ref.n, ref.t==='Pascua') : null;
   // Nota: qué es propio y de dónde sale lo demás (otra celebración, el común o el día)
   const PRh = PR && (hora && hora!=='oficio' ? {...(PR[hora]||{}), oracion:PR.oracion} : PR);
   const nota = DE ? X.notaHora(X.tienePropio(k ? santo0 : PRh), [deTxt]) : adf.como ? X.notaHora(false, [deTxt || X.deCelebracion(adf.como, k && L.santoral[k])]) : null;
