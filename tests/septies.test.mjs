@@ -1236,7 +1236,7 @@ test('Is 66: «como un río la paz» sigue en la cadencia, en renglón aparte', 
 test('Completas: «Indulgéntiam», con ministro ordenado, después de la absolución del Confíteor', () => {
   const f = CP.armar('2026-12-28', 'ARG').secciones.find(s => s.k === 'examen').formulas.find(x => x.latin);
   assert.deepEqual([...f.absolucion.map(x => x[0])], ['V', 'R', 'rub', 'V', 'R']);
-  assert.equal(f.absolucion[3][1].map(p => p[0]).join(' '), 'Indulgéntiam, absolutiónem et remissiónem peccatórum nostrórum tríbuat nobis omnípotens et miséricors Dóminus.');
+  assert.equal(f.absolucion[3][1].map(p => p[0]).join(' '), 'Indulgéntiam, ✠ absolutiónem et remissiónem peccatórum nostrórum tríbuat nobis omnípotens et miséricors Dóminus.');
   assert.ok(f.absolucion[3][1].every(p => p[1]));
 });
 

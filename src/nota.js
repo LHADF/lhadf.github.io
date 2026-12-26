@@ -54,20 +54,23 @@ const NotaClave=(()=>{
     const c=gabc.slice(gabc.indexOf('%%')+2).replace(/\([cf]b?\d\)/,''), i=c.indexOf('*'); if(i<0) return 0;
     return (c.slice(0,i).match(/\([^)]*\)/g)||[]).reduce((n,g)=>n+(g.replace(/\[[^\]]*\]/g,'').replace(/[a-m][xy#]/g,'').match(/[a-m]/gi)||[]).length,0);
   }
+  // Dónde está la primera pausa desde la nota i (en el salmo, la flexa, el metro o el final del verso)
+  function primeraPausa(sec, i){ const k=sec.findIndex((x,j)=>j>i && x[0]==null); return k<0 ? sec.length : k; }
   const alt=x=>Math.max(-TOPE,Math.min(TOPE,Math.round(+x||0)));
   const real=(nota,cda,a)=>nota-cda+LA+alt(a);           // altura que suena
   const hz=n=>440*Math.pow(2,(n-69)/12);
-  return {hastaAsterisco, pasos, vel, factor, pulso, TOPEV, cuerda, real, hz, alt, TOPE, LA, tetra:n=>TETRA[clase(n)], nombre:n=>REAL[clase(n)]};
+  return {hastaAsterisco, primeraPausa, pasos, vel, factor, pulso, TOPEV, cuerda, real, hz, alt, TOPE, LA, tetra:n=>TETRA[clase(n)], nombre:n=>REAL[clase(n)]};
 })();
 if(typeof module!=='undefined' && module.exports) module.exports=NotaClave;
 
 // Cómo se escucha cada pieza: corte, la pausa más chica en la que se detiene (en pulsos, como en «secuencia»); abrevia, si las
-// notas repetidas de la cuerda duran solo tres pulsos; hasta, si termina en la nota de ese número. Sin nada (himnos, antífonas y
+// notas repetidas de la cuerda duran solo tres pulsos; hasta, si termina en la nota de ese número; solo, si termina en la primera pausa. Sin nada (himnos, antífonas y
 // lo demás): se detiene en cada pausa, aunque sea chica, y en el asterisco, y no abrevia.
 const OIR={
   invocacion:{abrevia:true, corte:1.6},    // por partes: hasta la barra entera o la doble
   responsorio:{abrevia:true, corte:2.2},   // hasta la doble barra
-  salmo:{abrevia:true, corte:2.2},         // salmos y cánticos evangélicos: el verso
+  salmo:{abrevia:true, corte:2.2, solo:true},   // salmos: solo hasta la flexa o el metro (el renglón de la clave), y no sigue (Juana, 26/12/2026)
+  cantico:{abrevia:true, corte:2.2},       // cánticos evangélicos en latín: el verso
 };
 
 // Guarda en cada renglón del SVG la nota que da su clave, y en el SVG, la cuerda (quedan en el HTML que se reutiliza)
@@ -183,6 +186,7 @@ function pasosDe(p){
   // solo la entonación (hasta el asterisco), si el renglón empieza dentro de ella
   let fin=sec.length;
   if(p.oir.hasta) for(let k=0,n=0;k<sec.length;k++) if(sec[k][0]!=null && ++n===p.oir.hasta){ if(k>=i) fin=k+1; break; }
+  if(p.oir.solo) fin=NotaClave.primeraPausa(sec,i);
   return NotaClave.pasos(sec.slice(i,fin), !!p.oir.abrevia);
 }
 function encender(luz){
@@ -230,9 +234,9 @@ function parar(){ if(!TOCA.on) return; TOCA.on=false; clearTimeout(TOCA.timer); 
 /* Cartel con los controles en cruz. Va en la página (no fijo): se desplaza con la partitura. */
 const PANEL={el:null, svg:null, renglon:0, nota:0, cuerda:0, oir:{}, dice:0};
 const ICO_NT={
-  // altura: sostenido y bemol; velocidad: las flechas del desplazamiento automático, acostadas (una, lento; tres, rápido)
+  // altura: sostenido y bemol; velocidad: las flechas del desplazamiento automático, acostadas (una, lento; tres, rápido), todas hacia la derecha
   sube:'<path d="M9.5 5v15M14.5 4v15M6.5 10.2l11-2.4M6.5 16.2l11-2.4"/>', baja:'<path d="M9 3.5v16c3.2-1.7 6.2-4 6.2-6.6 0-3-3.6-3.3-6.2-.9"/>',
-  lento:'<path d="M14.5 7l-5 5 5 5"/>', rapido:'<path d="M4.5 7l5 5-5 5M9.5 7l5 5-5 5M14.5 7l5 5-5 5"/>',
+  lento:'<path d="M9.5 7l5 5-5 5"/>', rapido:'<path d="M4.5 7l5 5-5 5M9.5 7l5 5-5 5M14.5 7l5 5-5 5"/>',
   tocar:'<path class="r" d="M8.5 5.8v12.4L18.5 12z"/>', parar:'<rect class="r" x="7" y="7" width="10" height="10" rx="1.5"/>'};
 const icoNT=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO_NT[k]}</svg>`;
 function abrirPanel(clave, g, svg){

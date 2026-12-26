@@ -305,9 +305,11 @@ function capitularLn(ls){
 }
 function capiTxt(t){ const s=String(t||''), m=/^\p{L}/u.exec(s); return m ? capiHTML(m[0])+esc(s.slice(m[0].length)) : esc(s); }
 // Lectura breve con capitular y con la flexa (†) y el metro (*) para salmodiarla (CP._.marcarLectura).
-// Las marcas van solo en el modo cantado; recitada, el texto llano (Juana, 27/11/2026)
+// Las marcas van solo en el modo cantado; recitada, el texto llano (Juana, 27/11/2026).
+// Ocultas por ahora también cantada, hasta que Juana las revise (26/12/2026): MARCAS_LECTURA en false; las pausas se siguen calculando.
+const MARCAS_LECTURA=false;
 function lecturaMarcada(p){
-  const canta=CANTA();
+  const canta=CANTA() && MARCAS_LECTURA;
   // la raya del inciso no se separa de la palabra que abraza (U+2060, unión de palabras)
   const raya=h=>h.replace(/—(?=\p{L})/gu,'—\u2060').replace(/(\p{L}[.,;:!?»]?)—/gu,'$1\u2060—');
   return CP._.marcarLectura(p).map((x,i)=>raya(i?esc(x.t):capiTxt(x.t))+(canta&&x.sg?`&nbsp;<span class="sg">${x.sg}</span>`:'')).join(' ');
@@ -805,7 +807,7 @@ function lecturaLargaHTML(sec){
 }
 function examenHTML(sec){
   const f=sec.formulas.find(x=>x.id===S.examenF)||sec.formulas[0];
-  const br=t=>esc(t).replace(/\n/g,'<br>');
+  const br=t=>marcas(t).replace(/\n/g,'<br>');   // (con la ✠ del Indulgéntiam en rojo)
   const vr=(k,t)=>`<p${k==='V'?' class="pv"':''}><span class="k">${k==='V'?'℣':'℟'}.</span> ${k==='R'?`<b>${br(t)}</b>`:br(t)}</p>`;
   let h=`<div class="opciones desliza" role="group" aria-label="Fórmula">${sec.formulas.map(x=>`<button data-act="examenF" data-v="${x.id}" aria-pressed="${x===f}">${esc(x.titulo)}</button>`).join('')}</div>`;
   h+=`<p>${br(sec.invitacion)}</p>`;
@@ -981,14 +983,14 @@ function horaHTML(){
           const cod=tonoDe(sec), lista=S.salmos==='todos'?sec.versos:S.salmos==='pautado'?[]:sec.versos.slice(0,1);
           h+=`<div class="salmo-h"><div class="cab"><span class="t">${esc(sec.titulo)}</span>${selectorModo(sec)}</div></div>`;
           // con la capitular del gregoriano (en la partitura) o, si no hay partitura, en el primer verso
-          if(lista.length) h+=partituraHTML(versalitasGabc(`name:cantico;\ntono:${cod};\n%%\n${SAL.gabcSalmo(lista,cod,'la',{entonarTodos:true, marcas:true, renglones:true, siguiente:sec.versos[lista.length]})}`), S.trad&&sec.inter?lista.flatMap((v,i)=>sec.inter[i]||[]):null, true, true, 'la', OIR.salmo);
+          if(lista.length) h+=partituraHTML(versalitasGabc(`name:cantico;\ntono:${cod};\n%%\n${SAL.gabcSalmo(lista,cod,'la',{entonarTodos:true, marcas:true, renglones:true, siguiente:sec.versos[lista.length]})}`), S.trad&&sec.inter?lista.flatMap((v,i)=>sec.inter[i]||[]):null, true, true, 'la', OIR.cantico);
           const resto=sec.versos.slice(lista.length);
           if(resto.length) h+=`<div class="versos${S.trad?' inter':''}">${versosMarcados(resto.map(v=>SAL.marcadoVerso(SAL.pautarVerso(v,cod,'la',true))),S.trad&&sec.inter?sec.inter.slice(lista.length):null, !lista.length)}</div>`;
           break;
         }
         h+=`<div class="salmo-h"><span class="t">${esc(sec.titulo)}</span></div>`
           +(!sec.gabc ? `<div class="versos${S.trad?' inter':''}">${versosMarcados(sec.versos,S.trad?sec.inter:null,true)}</div>`   // sin partitura (Benedictus): todo pautado
-            : CANTA() ? partituraHTML(sec.gabc.replace(/initial-style:\s*0;?\n?/,''), S.trad?sec.glosa:null, true, true, 'la', OIR.salmo)   // Nunc dimíttis: acentos del modo en 700, como el pautado; capitular del gregoriano
+            : CANTA() ? partituraHTML(sec.gabc.replace(/initial-style:\s*0;?\n?/,''), S.trad?sec.glosa:null, true, true, 'la', OIR.cantico)   // Nunc dimíttis: acentos del modo en 700, como el pautado; capitular del gregoriano
               +`<div class="versos${S.trad?' inter':''}">${versosMarcados(sec.versos,S.trad?sec.inter:null)}</div>`
             : `<div class="versos${S.trad?' inter':''}">${versosMarcados([sec.verso1,...sec.versos],S.trad?[sec.inter1,...sec.inter]:null,true)}</div>`); break;
       case 'preces': {

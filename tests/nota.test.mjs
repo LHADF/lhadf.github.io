@@ -48,3 +48,9 @@ test('apagada por defecto; la altura no se cambia arrastrando (Juana, 24/12/2026
   const mueve = src.slice(src.indexOf("addEventListener('pointermove'"), src.indexOf("addEventListener('pointerup'"));
   assert.ok(!/ponerAltura/.test(mueve));
 });
+
+test('en los salmos se escucha solo hasta la flexa o el metro (Juana, 26/12/2026)', () => {
+  const sec = [[55, 1, 0], [60, 1, 0], [57, 1, 0], [null, .5, 0], [60, 1, 1], [62, 2, 1], [null, 1.6, 1], [60, 1, 2], [55, 2, 2]];
+  assert.equal(N.primeraPausa(sec, 0), 3); assert.equal(N.primeraPausa(sec, 4), 6); assert.equal(N.primeraPausa(sec, 7), 9);
+  assert.match(src, /salmo:\{[^}]*solo:true/); assert.ok(!/cantico:\{[^}]*solo/.test(src));
+});
