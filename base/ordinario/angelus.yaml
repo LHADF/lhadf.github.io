@@ -3,7 +3,8 @@
 # («latín = español», separados por « | »), que sirven a la vez de traducción interlineal en el recitado y de glosa bajo la partitura;
 # `cortes`, palabras latinas por renglón al recitar; `todos`, lo que dice la asamblea (negrita).
 # `partitura`: el bloque se canta con esa partitura (base/gregoriano/); sin partitura, se recita también en el cantado.
-# Ángelus cantado: gregobase 11241 (Harpa Dei). Regína cæli cantado: el de Completas, simple o solemne.
+# Ángelus cantado: gregobase 11241 (Harpa Dei); «Ora pro nobis» y la oración, de la hoja con partitura de Juana (26/12/2026).
+# El Ave María va entera las tres veces (Juana, 26/12/2026). Regína cæli cantado: el de Completas, simple o solemne.
 # Se canta los domingos, fiestas y solemnidades; los demás días, recitado (Juana, 20/12/2026).
 # Versículos: los de siempre del Ángelus y del Regína cæli. Conclusión: «℣. Divínum auxílium máneat semper nobíscum.
 # ℟. Et cum frátribus nostris abséntibus. Amen.» (Juana, 20/12/2026).
@@ -37,7 +38,9 @@ angelus:
           todos: true
           cortes: [5]
           texto: 'Fiat = Hágase | mihi = en mí | secúndum = según | verbum tuum. = tu palabra.'
-        - texto: 'Ave, María… = Dios te salve, María…'
+    - partitura: angelus-ave-maria.gabc
+      capitular: false
+      partes: *ave
     - partitura: angelus-3.gabc
       partes:
         - rol: V
@@ -47,8 +50,12 @@ angelus:
           todos: true
           cortes: [4]
           texto: 'Et = Y | habitávit = habitó | in nobis. = entre nosotros.'
-        - texto: 'Ave, María… = Dios te salve, María…'
-    - partes:
+    - partitura: angelus-ave-maria.gabc
+      capitular: false
+      partes: *ave
+    - partitura: angelus-ora-pro-nobis.gabc
+      capitular: false
+      partes:
         - rol: V
           cortes: [6]
           texto: 'Ora = Ruega | pro nobis, = por nosotros, | sancta = santa | Dei Génetrix. = Madre de Dios.'
@@ -56,7 +63,8 @@ angelus:
           todos: true
           cortes: [5]
           texto: 'Ut = Para que | digni = dignos | efficiámur = seamos hechos | promissiónibus = de las promesas | Christi. = de Cristo.'
-    - partes:
+    - partitura: angelus-oratio.gabc
+      partes:
         - texto: 'Orémus. = Oremos.'
         - cortes: [4, 3, 4, 5, 5, 4, 5]
           texto: 'Grátiam tuam, = Tu gracia, | quǽsumus, = te pedimos, | Dómine, = Señor, | méntibus nostris = en nuestras almas | infúnde; = infunde; | ut qui, = para que los que, | ángelo nuntiánte, = por el anuncio del ángel, | Christi = de Cristo | Fílii tui = tu Hijo | Incarnatiónem = la encarnación | cognóvimus, = hemos conocido, | per passiónem eius = por su pasión | et crucem, = y su cruz, | ad resurrectiónis = de la resurrección | glóriam = a la gloria | perducámur. = seamos llevados. | Per eúmdem = Por el mismo | Christum = Cristo | Dóminum nostrum. = nuestro Señor.'
@@ -78,18 +86,18 @@ angelus:
     - partes:
         - {rol: V, texto: [El ángel del Señor anunció a María.]}
         - {rol: R, todos: true, texto: [Y concibió por obra y gracia del Espíritu Santo.]}
-    - partes:
+    - partes: &ave_es
         - texto: ['Dios te salve, María, llena eres de gracia,', el Señor es contigo., 'Bendita tú eres entre todas las mujeres,', 'y bendito es el fruto de tu vientre, Jesús.']
         - todos: true
           texto: ['Santa María, Madre de Dios,', 'ruega por nosotros, pecadores,', ahora y en la hora de nuestra muerte., Amén.]
     - partes:
         - {rol: V, texto: [He aquí la esclava del Señor.]}
         - {rol: R, todos: true, texto: [Hágase en mí según tu palabra.]}
-        - texto: ['Dios te salve, María…']
+    - partes: *ave_es
     - partes:
         - {rol: V, texto: [Y el Verbo se hizo carne.]}
         - {rol: R, todos: true, texto: [Y habitó entre nosotros.]}
-        - texto: ['Dios te salve, María…']
+    - partes: *ave_es
     - partes:
         - {rol: V, texto: ['Ruega por nosotros, santa Madre de Dios.']}
         - {rol: R, todos: true, texto: [Para que seamos dignos de alcanzar las promesas de Cristo.]}

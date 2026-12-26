@@ -1212,6 +1212,16 @@ test('Ángelus y Regína cæli: todo el latín con traducción; la glosa de cada
   }
 });
 
+test('Ángelus: el Ave María entera las tres veces; «Ora pro nobis» y la oración, en partitura (Juana, 26/12/2026)', () => {
+  const c = { window: {} };
+  vm.runInNewContext(readFileSync(new URL('../src/datos/base.js', import.meta.url), 'utf8'), c);
+  const A = c.window.BASE.angelus.angelus, pl = s => s.replace(/<sp>.*?<\/sp>\.?/g, '').replace(/<[^>]*>|\([^)]*\)|\*/g, '').replace(/\s+/g, ' ').trim();
+  const la = b => b.partes.map(q => q.texto.map(p => p[0]).join(' ')).join(' ');
+  assert.deepEqual([...A.bloques.map(b => la(b).split(' ')[0])], ['Ángelus', 'Ave,', 'Ecce', 'Ave,', 'Et', 'Ave,', 'Ora', 'Orémus.', 'Divínum']);
+  assert.equal(A.espanol.filter(b => /^Dios te salve, María, llena/.test(b.partes[0].texto[0]) && b.partes[1].todos).length, 3);
+  for (const b of A.bloques.slice(0, 8)) assert.equal(pl(b.gabc.split('%%')[1]).replace(/^Angelus/, 'Ángelus'), la(b));   // la letra de cada partitura es la del recitado
+});
+
 // ---------- Correcciones del 24/12/2026 ----------
 test('grandes solemnidades: rúbrica después del responsorio breve en Laudes y Vísperas', () => {
   const rub = (h, f) => { const s = ctx.window[h].armar(f, 'ARG').secciones, i = s.findIndex(x => x.k === 'resp'); return i >= 0 && s[i + 1].k === 'rub' && /misma índole del responsorio breve\.$/.test(s[i + 1].t); };
